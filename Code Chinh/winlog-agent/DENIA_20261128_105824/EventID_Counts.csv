@@ -1,0 +1,319 @@
+﻿"LogName","EventId","Count","FirstSeen","LastSeen","SampleMessage"
+"Microsoft-Windows-PowerShell/Operational","53504","499","11/19/2026 12:18:04 PM","11/28/2026 10:58:35 AM","Windows PowerShell has started an IPC listening thread on process: 31916 in AppDomain: DefaultAppDomain."
+"Microsoft-Windows-PowerShell/Operational","40961","497","11/19/2026 12:18:04 PM","11/28/2026 10:58:34 AM","PowerShell console is starting up"
+"Microsoft-Windows-PowerShell/Operational","40962","494","11/19/2026 12:18:04 PM","11/28/2026 10:58:35 AM","PowerShell console is ready for user input"
+"Microsoft-Windows-PowerShell/Operational","4104","348","11/19/2026 12:18:03 PM","11/28/2026 10:58:35 AM","Creating Scriptblock text (1 of 1):
+@{
+GUID = ""1DA87E53-152B-403E-98DC-74D7B4D63D59""
+Author = ""PowerShell""
+CompanyName = ""Microsoft Corporation""
+Copyright = ""Copyright (c) Microsoft Corporation.""
+ModuleVersion = ""7.0.0.0""
+CompatiblePSEditions = @(""Core"")
+PowerShellVersion = ""3.0""
+CmdletsToE..."
+"Microsoft-Windows-PowerShell/Operational","4100","196","11/19/2026 12:18:31 PM","11/27/2026 9:42:22 PM","Error Message = System error.
+
+
+Context:
+        Severity = Warning
+        Host Name = ConsoleHost
+        Host Version = 5.1.26100.9818
+        Host ID = 0fc4d933-4bcd-474b-9313-42cd3b94976b
+        Host Application = C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -NoLogo -NoPro..."
+"Microsoft-Windows-PowerShell/Operational","8196","32","11/21/2026 7:34:03 PM","11/27/2026 8:00:46 PM","Modifying activity Id and correlating"
+"Microsoft-Windows-PowerShell/Operational","12039","32","11/21/2026 7:34:03 PM","11/27/2026 8:00:46 PM","Modifying activity Id and correlating"
+"Microsoft-Windows-PowerShell/Operational","8197","12","11/21/2026 7:34:03 PM","11/27/2026 8:00:46 PM","Runspace state changed to Closed"
+"Microsoft-Windows-PowerShell/Operational","4103","7","11/19/2026 12:31:33 PM","11/27/2026 9:11:08 PM","CommandInvocation(Add-Type): ""Add-Type""
+ParameterBinding(Add-Type): name=""AssemblyName""; value=""System.IO.Compression.FileSystem""
+
+
+Context:
+        Severity = Informational
+        Host Name = ConsoleHost
+        Host Version = 5.1.26100.9818
+        Host ID = 428c0a02-6b0f-4959-8025-4e6eae..."
+"Microsoft-Windows-PowerShell/Operational","8195","3","11/21/2026 7:34:03 PM","11/27/2026 8:00:43 PM","Opening RunspacePool"
+"Microsoft-Windows-PowerShell/Operational","8194","3","11/21/2026 7:34:03 PM","11/27/2026 8:00:43 PM","Creating RunspacePool object 
+ 	 InstanceId eab7e296-6956-4a7a-8a80-16bdf7374ecb 
+ 	 MinRunspaces 1 
+ 	 MaxRunspaces 1"
+"Microsoft-Windows-PowerShell/Operational","4101","3","11/19/2026 12:18:31 PM","11/27/2026 9:11:56 PM","Error Message = The following error occurred while loading the extended type data file: Error in TypeData ""System.Security.AccessControl.ObjectSecurity"": The member AuditToString is already present.
+Error in TypeData ""System.Security.AccessControl.ObjectSecurity"": The member AccessToString is alread..."
+"Microsoft-Windows-PowerShell/Operational","8193","3","11/21/2026 7:34:03 PM","11/27/2026 8:00:43 PM","Creating Runspace object 
+ 	 Instance Id: 4ca79a9a-f977-4c4a-9b9c-c42f44f27bc4"
+"Security","5379","19148","11/23/2026 11:49:55 PM","11/28/2026 10:56:36 AM","Credential Manager credentials were read.
+
+Subject:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+	Logon ID:		0xE806E7C5
+	Read Operation:		Enumerate Credentials
+
+This event occurs when a user performs a read operation on stored cr..."
+"Security","4625","12363","11/23/2026 11:46:19 PM","11/28/2026 10:57:40 AM","An account failed to log on.
+
+Subject:
+	Security ID:		S-1-0-0
+	Account Name:		-
+	Account Domain:		-
+	Logon ID:		0x0
+
+Logon Type:			3
+
+Account For Which Logon Failed:
+	Security ID:		S-1-0-0
+	Account Name:		ADMIN
+	Account Domain:		-
+
+Failure Information:
+	Failure Reason:		Unknown user ..."
+"Security","4672","768","11/23/2026 11:49:49 PM","11/28/2026 10:56:37 AM","Special privileges assigned to new logon.
+
+Subject:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+	Logon ID:		0xF4CA7E67
+
+Privileges:		SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege..."
+"Security","4624","766","11/23/2026 11:49:49 PM","11/28/2026 10:56:37 AM","An account was successfully logged on.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Logon Information:
+	Logon Type:		7
+	Restricted Admin Mode:	-
+	Remote Credential Guard:	-
+	Virtual Account:		No
+	Elevated Token:		No
+
+Impersona..."
+"Security","4798","758","11/24/2026 4:06:13 AM","11/28/2026 10:56:37 AM","A user's local group membership was enumerated.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+User:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+
+Process Information:..."
+"Security","4740","206","11/23/2026 11:50:26 PM","11/28/2026 10:53:11 AM","A user account was locked out.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Account That Was Locked Out:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-500
+	Account Name:		Administrator
+
+Additional Information:
+	Caller ..."
+"Security","4799","166","11/23/2026 11:49:57 PM","11/28/2026 6:15:08 AM","A security-enabled local group membership was enumerated.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Group:
+	Security ID:		S-1-5-32-551
+	Group Name:		Backup Operators
+	Group Domain:		Builtin
+
+Process Information:
+	Process ID:..."
+"Security","5058","21","11/24/2026 12:01:36 AM","11/28/2026 8:30:28 AM","Key file operation.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Process Information:
+	Process ID:		5756
+	Process Creation Time:	‎2026‎-‎11‎-‎28T01:30:28.700185400Z
+
+Cryptographic Parameters:
+	Provider Name:	Microsoft Software K..."
+"Security","5061","20","11/24/2026 12:01:36 AM","11/28/2026 8:30:28 AM","Cryptographic operation.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Cryptographic Parameters:
+	Provider Name:	Microsoft Software Key Storage Provider
+	Algorithm Name:	AES
+	Key Name:	Microsoft Edgekey1
+	Key Type:	User key.
+
+Cr..."
+"Security","5382","17","11/24/2026 4:06:13 AM","11/28/2026 3:37:39 AM","Vault credentials were read.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+This event occurs when a user reads a stored vault credential."
+"Security","4634","16","11/24/2026 7:59:17 PM","11/28/2026 10:56:37 AM","An account was logged off.
+
+Subject:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+	Logon ID:		0xF4CA7E67
+
+Logon Type:			7
+
+This event is generated when a logon session is destroyed. It may be positively correlated with a logon e..."
+"Security","4648","8","11/24/2026 7:59:17 PM","11/28/2026 10:56:37 AM","A logon was attempted using explicit credentials.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+	Logon GUID:		{00000000-0000-0000-0000-000000000000}
+
+Account Whose Credentials Were Used:
+	Account Name:		Ninym
+	Account Domain:		DENIA..."
+"Security","4797","6","11/27/2026 8:53:32 PM","11/27/2026 8:53:32 PM","An attempt was made to query the existence of a blank password for an account.
+
+Subject:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+	Logon ID:		0xE806E7C5
+
+Additional Information:
+	Caller Workstation:	DENIA
+	Target Account Nam..."
+"Security","4616","3","11/24/2026 10:05:17 PM","11/27/2026 7:58:52 PM","The system time was changed.
+
+Subject:
+	Security ID:		S-1-5-19
+	Account Name:		LOCAL SERVICE
+	Account Domain:		NT AUTHORITY
+	Logon ID:		0x3E5
+
+Process Information:
+	Process ID:	0xa4c
+	Name:		C:\Windows\System32\svchost.exe
+
+Previous Time:		‎2026‎-‎11‎-‎27T12:58:52.745034300Z
+New Time:		..."
+"Security","5059","3","11/27/2026 7:59:01 PM","11/27/2026 8:00:31 PM","Key migration operation.
+
+Subject:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+	Logon ID:		0xE806E7C5
+
+Process Information:
+	Process ID:		17488
+	Process Creation Time:	‎2026‎-‎11‎-‎27T13:00:17.769801700Z
+
+Cryptographic Parame..."
+"Security","4904","2","11/24/2026 8:59:44 PM","11/27/2026 8:18:38 PM","An attempt was made to register a security event source.
+
+Subject :
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Process:
+	Process ID:	0x31c8
+	Process Name:	C:\Windows\System32\VSSVC.exe
+
+Event Source:
+	Source Name:	VSSAudit
+	Event Sourc..."
+"Security","4905","2","11/24/2026 8:59:44 PM","11/27/2026 8:18:38 PM","An attempt was made to unregister a security event source.
+
+Subject
+	Security ID:		S-1-5-18
+	Account Name:		DENIA$
+	Account Domain:		WORKGROUP
+	Logon ID:		0x3E7
+
+Process:
+	Process ID:	0x31c8
+	Process Name:	C:\Windows\System32\VSSVC.exe
+
+Event Source:
+	Source Name:	VSSAudit
+	Event Sourc..."
+"Security","4647","1","11/24/2026 10:05:15 PM","11/24/2026 10:05:15 PM","User initiated logoff:
+
+Subject:
+	Security ID:		S-1-5-21-266674356-1122092739-2904781048-1000
+	Account Name:		Ninym
+	Account Domain:		DENIA
+	Logon ID:		0x211BA34B
+
+This event is generated when a logoff is initiated. No further user-initiated activity can occur. This event can be interpreted ..."
+"Windows PowerShell","600","6109","11/6/2026 9:21:57 PM","11/28/2026 10:58:35 AM","Provider ""Variable"" is Started. 
+
+Details: 
+	ProviderName=Variable
+	NewProviderState=Started
+
+	SequenceNumber=11
+
+	HostName=ConsoleHost
+	HostVersion=5.1.26100.9818
+	HostId=b6b6139a-e155-48c0-bdef-2c45086b48f5
+	HostApplication=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -NoLo..."
+"Windows PowerShell","400","1016","11/6/2026 9:21:16 PM","11/28/2026 10:58:35 AM","Engine state is changed from None to Available. 
+
+Details: 
+	NewEngineState=Available
+	PreviousEngineState=None
+
+	SequenceNumber=13
+
+	HostName=ConsoleHost
+	HostVersion=5.1.26100.9818
+	HostId=b6b6139a-e155-48c0-bdef-2c45086b48f5
+	HostApplication=C:\Windows\System32\WindowsPowerShell\v1.0\p..."
+"Windows PowerShell","403","974","11/6/2026 9:21:17 PM","11/28/2026 10:58:55 AM","Engine state is changed from Available to Stopped. 
+
+Details: 
+	NewEngineState=Stopped
+	PreviousEngineState=Available
+
+	SequenceNumber=97
+
+	HostName=ConsoleHost
+	HostVersion=5.1.26100.9818
+	HostId=b6b6139a-e155-48c0-bdef-2c45086b48f5
+	HostApplication=C:\Windows\System32\WindowsPowerShell\..."
+"Windows PowerShell","800","55","11/6/2026 10:09:38 PM","11/27/2026 9:11:08 PM","Pipeline execution details for command line: Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory(""D:\Nhan_Huynh_Lam\Windows Log.zip"", ""D:\Nhan_Huynh_Lam\Windows Log""); Get-ChildItem -Recurse ""D:\Nhan_Huynh_Lam\Windows Log"" | Select-Object Full..."
+"Windows PowerShell","103","3","11/19/2026 12:18:31 PM","11/27/2026 9:11:56 PM","Settings: The following error occurred while loading the extended type data file: Error in TypeData ""System.Security.AccessControl.ObjectSecurity"": The member AuditToString is already present.
+Error in TypeData ""System.Security.AccessControl.ObjectSecurity"": The member AccessToString is already pres..."

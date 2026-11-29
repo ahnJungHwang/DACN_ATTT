@@ -1,0 +1,39 @@
+﻿Nhat ky xuat tu: DENIA
+Thoi diem xuat : 2026-11-27 21:35:08
+Pham vi        : 7 ngay gan nhat
+Tong su kien   : 36086
+
+--- Gioi han log (Windows mac dinh ~15-20 MB/log) ---
+Security                                           20 MB /     20 MB (100%) | record log: 34416 | da xuat: 34416
+                                                khoang thoi gian da xuat: 11/23/2026 8:56:37 PM -> 11/27/2026 9:20:04 PM
+Microsoft-Windows-PowerShell/Operational           15 MB /     15 MB (100%) | record log: 2031 | da xuat: 620
+                                                khoang thoi gian da xuat: 11/21/2026 8:41:33 AM -> 11/27/2026 9:27:26 PM
+Windows PowerShell                                 15 MB /     15 MB (100%) | record log: 8089 | da xuat: 1050
+                                                khoang thoi gian da xuat: 11/21/2026 8:41:33 AM -> 11/27/2026 9:27:26 PM
+
+--- Event ID pho bien nhat ---
+  Microsoft-Windows-PowerShell/Operational      ID 53504  x 132
+  Microsoft-Windows-PowerShell/Operational      ID 40961  x 131
+  Microsoft-Windows-PowerShell/Operational      ID 40962  x 128
+  Microsoft-Windows-PowerShell/Operational      ID 4104   x 76
+  Microsoft-Windows-PowerShell/Operational      ID 4100   x 64
+  Microsoft-Windows-PowerShell/Operational      ID 8196   x 32
+  Microsoft-Windows-PowerShell/Operational      ID 12039  x 32
+  Microsoft-Windows-PowerShell/Operational      ID 8197   x 12
+  Microsoft-Windows-PowerShell/Operational      ID 8193   x 3
+  Microsoft-Windows-PowerShell/Operational      ID 4103   x 3
+  Microsoft-Windows-PowerShell/Operational      ID 8195   x 3
+  Microsoft-Windows-PowerShell/Operational      ID 8194   x 3
+  Microsoft-Windows-PowerShell/Operational      ID 4101   x 1
+  Security                                      ID 5379   x 19843
+  Security                                      ID 4625   x 12452
+  Security                                      ID 4672   x 660
+  Security                                      ID 4624   x 658
+  Security                                      ID 4798   x 392
+  Security                                      ID 4799   x 172
+  Security                                      ID 4740   x 149
+  Security                                      ID 5058   x 18
+  Security                                      ID 5061   x 17
+  Security                                      ID 4634   x 16
+  Security                                      ID 5382   x 14
+  Security                                      ID 4648   x 8

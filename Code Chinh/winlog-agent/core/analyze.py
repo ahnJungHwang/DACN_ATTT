@@ -1170,11 +1170,35 @@ class SecondOpinion(BaseModel):
     reason: str = Field(min_length=1, description="Giải thích ngắn 1-2 câu")
 
 
-def verify_alert(batch: list[dict], verdict: dict, model: str) -> tuple[bool, str]:
+def verify_alert(
+    batch: list[dict],
+    verdict: dict,
+    model: str,
+    context_events: list[dict] | None = None,
+) -> tuple[bool, str]:
     """
-    Vòng 2 (self-verification): hỏi lại mô hình một câu hẹp hơn về chính các sự kiện nó trích dẫn.
-    Trả về (giữ_ALERT, lý_do). Dùng khi AI là bên duy nhất muốn cảnh báo.
+    Vòng 2 (ReAct Investigation & Self-Verification):
+    Khi AI phát hiện nghi vấn ALERT, kích hoạt ReAct Agent (Thought -> Action Tool Call -> Observation -> Final Verdict)
+    sử dụng 3 công cụ: get_process_tree, get_logon_history, lookup_mitre_technique để tự điều tra ngữ cảnh trước khi kết luận.
     """
+    if os.getenv("ENABLE_REACT_AGENT", "1") == "1":
+        try:
+            try:
+                from core.react_agent import run_react_investigation
+            except ImportError:
+                from react_agent import run_react_investigation
+            keep, why, trace = run_react_investigation(
+                batch=batch,
+                initial_verdict=verdict,
+                model=model,
+                ollama_url=OLLAMA_URL,
+                context_events=context_events or batch,
+            )
+            verdict["react_trace"] = trace
+            return keep, why
+        except Exception:
+            pass
+
     cited = [e for e in batch if e["event_ref"] in set(verdict.get("evidence_refs", []))] or batch
     schema = SecondOpinion.model_json_schema()
     # Prompt động: chỉ nhắc tới loại sự kiện mở rộng khi sự kiện được trích dẫn có loại đó
@@ -1542,23 +1566,24 @@ def analyze_case(
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"Batch {batch_number}: invalid output: {exc}")
 
-    # Vòng tự thẩm định: khi KHÔNG có luật mạnh, AI là bên duy nhất muốn cảnh báo -> hỏi lại để loại báo động giả
-    if not rule_findings.get("strong_stages"):
-        for item in batch_results:
-            v = item["verdict"]
-            if v["label"] != "ALERT":
-                continue
-            batch = batches[item["batch"] - 1]
-            try:
-                keep, why = verify_alert(batch, v, model)
-            except (requests.RequestException, ValueError) as exc:
-                keep, why = True, f"Không chạy được vòng tự thẩm định ({exc}); giữ nguyên kết luận."
-            item["second_opinion"] = {"confirmed": keep, "reason": why}
-            if not keep:
-                v["label"] = "NORMAL"
-                v["detected_stages"] = []
-                v["evidence_refs"] = []
-                v["limitations"] = (list(v.get("limitations", [])) + [f"Vòng tự thẩm định bác bỏ: {why}"])[-2:]
+    # Vòng điều tra ReAct & tự thẩm định: AI tự gọi Tool tra cứu ngữ cảnh (Process Tree, Logon History, MITRE) trước khi kết luận
+    for item in batch_results:
+        v = item["verdict"]
+        if v["label"] != "ALERT":
+            continue
+        batch = batches[item["batch"] - 1]
+        try:
+            keep, why = verify_alert(batch, v, model, context_events=events)
+        except (requests.RequestException, ValueError) as exc:
+            keep, why = True, f"Không chạy được vòng điều tra ReAct ({exc}); giữ nguyên kết luận."
+        item["second_opinion"] = {"confirmed": keep, "reason": why, "react_trace": v.get("react_trace", [])}
+        if keep:
+            v["reason"] = f"{v.get('reason', '')} ({why})".strip()
+        elif not rule_findings.get("strong_stages"):
+            v["label"] = "NORMAL"
+            v["detected_stages"] = []
+            v["evidence_refs"] = []
+            v["limitations"] = (list(v.get("limitations", [])) + [f"ReAct Agent bác bỏ báo động giả: {why}"])[-2:]
 
     status, verdict = combine_batch_results(
         batch_results=batch_results,

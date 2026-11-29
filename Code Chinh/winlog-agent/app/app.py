@@ -407,6 +407,23 @@ def ingest_logs(req: IngestRequest, request: Request):
     label = verdict.get("label", "UNKNOWN")
     print(f"[!] Ket qua AI: {label} ({elapsed:.2f}s)", flush=True)
 
+    # In nhật ký điều tra ReAct Agent (Thought -> Action Tool Call -> Observation) ra Terminal & SIEM
+    for b_item in result.get("batch_results", []):
+        so = b_item.get("second_opinion", {})
+        for r_step in so.get("react_trace", []):
+            if r_step.get("step") in ("Action -> Observation", "Auto-Context"):
+                print(
+                    f"    [ReAct Tool] Thought: {r_step.get('thought', '')[:100]} -> "
+                    f"Call {r_step.get('tool')}('{r_step.get('query')}')",
+                    flush=True,
+                )
+            elif r_step.get("step") == "Final Verdict":
+                print(
+                    f"    [ReAct Final] keep_alert={r_step.get('keep_alert')} | "
+                    f"{r_step.get('final_reason', '')[:140]}",
+                    flush=True,
+                )
+
     siem.record_verdict(req.client_id, req.hostname, verdict, elapsed=round(elapsed, 2), model=req.model)
 
     # Chống trùng: cùng máy + cùng kỹ thuật MITRE trong ALERT_DEDUP_MINUTES phút -> không gửi Telegram lại
