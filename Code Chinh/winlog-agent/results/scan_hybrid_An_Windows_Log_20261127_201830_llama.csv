@@ -1,0 +1,1161 @@
+﻿Thư mục,Lô (Batch),Số sự kiện,Thời gian sự kiện,Sự kiện đầu,Sự kiện cuối,Kết luận AI,Độ tin cậy (%),Kỹ thuật MITRE ATT&CK,Mã bằng chứng,Lập luận chi tiết của AI,Thời gian xử lý (giây)
+An_Windows_Log_20261127_201830,1,17, -> ,E00001,E00017,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,140.17
+An_Windows_Log_20261127_201830,2,18, -> ,E00018,E00035,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.66
+An_Windows_Log_20261127_201830,3,26, -> ,E00036,E00061,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.82
+An_Windows_Log_20261127_201830,4,24, -> ,E00062,E00085,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.84
+An_Windows_Log_20261127_201830,5,26, -> ,E00086,E00111,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.98
+An_Windows_Log_20261127_201830,6,24, -> ,E00112,E00135,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.08
+An_Windows_Log_20261127_201830,7,21, -> ,E00136,E00156,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.93
+An_Windows_Log_20261127_201830,8,25, -> ,E00157,E00181,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.94
+An_Windows_Log_20261127_201830,9,24, -> ,E00182,E00205,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.97
+An_Windows_Log_20261127_201830,10,19, -> ,E00206,E00224,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.99
+An_Windows_Log_20261127_201830,11,19, -> ,E00225,E00243,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.12
+An_Windows_Log_20261127_201830,12,17, -> ,E00244,E00260,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.11
+An_Windows_Log_20261127_201830,13,15, -> ,E00261,E00275,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.14
+An_Windows_Log_20261127_201830,14,16, -> ,E00276,E00291,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,15,26, -> ,E00292,E00317,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.3
+An_Windows_Log_20261127_201830,16,24, -> ,E00318,E00341,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,17,26, -> ,E00342,E00367,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,18,26, -> ,E00368,E00393,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,19,24, -> ,E00394,E00417,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,20,25, -> ,E00418,E00442,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,21,19, -> ,E00443,E00461,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu,4.99
+An_Windows_Log_20261127_201830,22,4, -> ,E00462,E00465,UNKNOWN,0,,,"The provided data appears to be a PowerShell event log, which is a Windows operating system event log that tracks the execution of PowerShell commands. The data includes the timestamp, host, channel, provider, record ID, event ID, event reference, and data. The data is in a binary format and is encoded in a base64 format. The event ID is 600, which indicates that the event is related to the PowerShell engine. The event reference is E00464, which is a unique identifier for the event. The data includes information about the PowerShell engine, such as the version, host version, and host ID. The event is likely related to the execution of a PowerShell command or the startup of the PowerShell engine. The event meaning is not provided in the data. The detected stages are not specified in the data. The evidence references are not provided in the data. The reason for the detection is not specified in the data. The data is truncated after the event ID, so it is not possible to determine the full context of the event. Therefore, the detection result is inconclusive.",8.63
+An_Windows_Log_20261127_201830,23,6, -> ,E00466,E00471,NORMAL,0,Stopped; Available; Started; Started; Started; Started,E00468; E00469; E00470; E00471,"[ReAct bác bỏ báo động giả]: [ReAct Tools: get_process_tree('powershell.exe'), get_logon_history('DESKTOP-211A9TS'), lookup_mitre_technique('T1059.001')] Sự kiện PowerShell khởi động engine bình thường, không có dấu hiệu tấn công",13.07
+An_Windows_Log_20261127_201830,24,7, -> ,E00472,E00478,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu,4.7
+An_Windows_Log_20261127_201830,25,4, -> ,E00479,E00482,ERROR,0,,,Unterminated string starting at: line 1 column 54 (char 53),12.77
+An_Windows_Log_20261127_201830,26,8, -> ,E00483,E00490,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu,5.6
+An_Windows_Log_20261127_201830,27,7, -> ,E00491,E00497,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.33
+An_Windows_Log_20261127_201830,28,6, -> ,E00498,E00503,UNKNOWN,0,,E00498; E00499; E00500; E00501; E00502; E00503,"Có 6 sự kiện PowerShell ScriptBlock được tạo, nhưng không có dấu hiệu tấn công nào khác.",7.2
+An_Windows_Log_20261127_201830,29,7, -> ,E00504,E00510,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.52
+An_Windows_Log_20261127_201830,30,6, -> ,E00511,E00516,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.22
+An_Windows_Log_20261127_201830,31,6, -> ,E00517,E00522,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.14
+An_Windows_Log_20261127_201830,32,6, -> ,E00523,E00528,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.16
+An_Windows_Log_20261127_201830,33,6, -> ,E00529,E00534,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.02
+An_Windows_Log_20261127_201830,34,6, -> ,E00535,E00540,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.04
+An_Windows_Log_20261127_201830,35,6, -> ,E00541,E00546,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.16
+An_Windows_Log_20261127_201830,36,6, -> ,E00547,E00552,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.06
+An_Windows_Log_20261127_201830,37,6, -> ,E00553,E00558,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.02
+An_Windows_Log_20261127_201830,38,7, -> ,E00559,E00565,UNKNOWN,0,,E00559; E00560; E00561; E00562; E00563; E00564; E00565,"Có 7 sự kiện PowerShell ScriptBlock được tạo, nhưng không có dấu hiệu tấn công nào khác trong danh sách.",4.48
+An_Windows_Log_20261127_201830,39,8, -> ,E00566,E00573,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.18
+An_Windows_Log_20261127_201830,40,4, -> ,E00574,E00577,ERROR,0,,,Unterminated string starting at: line 1 column 103 (char 102),12.78
+An_Windows_Log_20261127_201830,41,5, -> ,E00578,E00582,NORMAL,0,PowerShell engine khởi động (HostApplication = dòng lệnh mở PowerShell),E00580; E00581; E00582,"[ReAct bác bỏ báo động giả]: [ReAct Tools: get_process_tree('powershell.exe'), get_logon_history('DESKTOP-211A9TS'), lookup_mitre_technique('T1059.001')] Báo động giả, cần kiểm tra thêm để đảm bảo.",12.47
+An_Windows_Log_20261127_201830,42,12, -> ,E00583,E00594,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu,4.52
+An_Windows_Log_20261127_201830,43,6, -> ,E00595,E00600,UNKNOWN,0,Windows 10; PowerShell,E00599; E00600,PowerShell command execution,3.98
+An_Windows_Log_20261127_201830,44,4, -> ,E00601,E00604,NORMAL,0,Available,E00603; E00604,PowerShell engine khởi động (HostApplication = dòng lệnh mở PowerShell),4.38
+An_Windows_Log_20261127_201830,45,10, -> ,E00605,E00614,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.5
+An_Windows_Log_20261127_201830,46,11, -> ,E00615,E00625,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.08
+An_Windows_Log_20261127_201830,47,4, -> ,E00626,E00629,ERROR,0,,,Unterminated string starting at: line 1 column 54 (char 53),12.85
+An_Windows_Log_20261127_201830,48,5, -> ,E00630,E00634,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu,4.82
+An_Windows_Log_20261127_201830,49,15, -> ,E00635,E00649,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,50,4, -> ,E00650,E00653,UNKNOWN,0,Windows 10; Windows 10 Pro; Windows 10 Enterprise; Windows 10 Home; Windows 10 IoT; Windows 10 IoT Enterprise,E00652; E00653,"The event data indicates that the system is running Windows 10, with a version of 5.1.26100.9818. The event data also mentions the presence of PowerShell, which is a common tool used in Windows systems. The event data does not provide any additional information about the system's configuration or the user's actions. Therefore, the system is likely running Windows 10, with the specified version and PowerShell installed.",7.05
+An_Windows_Log_20261127_201830,51,5, -> ,E00654,E00658,ERROR,0,,,Unterminated string starting at: line 1 column 164 (char 163),12.69
+An_Windows_Log_20261127_201830,52,12, -> ,E00659,E00670,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,53,6, -> ,E00671,E00676,NORMAL,0,Windows 10; Windows 10 Pro; Windows 10 Enterprise; Windows 10 Home; Windows 10 IoT; Windows 10 IoT Enterprise,E00675; E00676,"[ReAct bác bỏ báo động giả]: [ReAct Tools: get_process_tree('powershell.exe'), get_logon_history('DESKTOP-211A9TS'), lookup_mitre_technique('T1059.001')] Báo động giả, cần kiểm tra thêm thông tin để xác định liệu nó có liên quan đến tấn công thực sự hay không.",17.3
+An_Windows_Log_20261127_201830,54,4, -> ,E00677,E00680,NORMAL,0,Available,E00679; E00680,PowerShell engine khởi động (HostApplication = dòng lệnh mở PowerShell),4.44
+An_Windows_Log_20261127_201830,55,10, -> ,E00681,E00690,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.36
+An_Windows_Log_20261127_201830,56,18, -> ,E00691,E00708,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.15
+An_Windows_Log_20261127_201830,57,27, -> ,E00709,E00735,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,4.02
+An_Windows_Log_20261127_201830,58,27, -> ,E00736,E00762,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.91
+An_Windows_Log_20261127_201830,59,24, -> ,E00763,E00786,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.98
+An_Windows_Log_20261127_201830,60,23, -> ,E00787,E00809,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.02
+An_Windows_Log_20261127_201830,61,27, -> ,E00810,E00836,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,4.05
+An_Windows_Log_20261127_201830,62,26, -> ,E00837,E00862,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.79
+An_Windows_Log_20261127_201830,63,21, -> ,E00863,E00883,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.16
+An_Windows_Log_20261127_201830,64,27, -> ,E00884,E00910,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,4.08
+An_Windows_Log_20261127_201830,65,27, -> ,E00911,E00937,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.82
+An_Windows_Log_20261127_201830,66,24, -> ,E00938,E00961,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.14
+An_Windows_Log_20261127_201830,67,29, -> ,E00962,E00990,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.24
+An_Windows_Log_20261127_201830,68,28, -> ,E00991,E01018,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.28
+An_Windows_Log_20261127_201830,69,28, -> ,E01019,E01046,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.18
+An_Windows_Log_20261127_201830,70,26, -> ,E01047,E01072,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.34
+An_Windows_Log_20261127_201830,71,27, -> ,E01073,E01099,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.32
+An_Windows_Log_20261127_201830,72,26, -> ,E01100,E01125,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.32
+An_Windows_Log_20261127_201830,73,35, -> ,E01126,E01160,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.16
+An_Windows_Log_20261127_201830,74,31, -> ,E01161,E01191,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.19
+An_Windows_Log_20261127_201830,75,33, -> ,E01192,E01224,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.2
+An_Windows_Log_20261127_201830,76,27, -> ,E01225,E01251,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,77,30, -> ,E01252,E01281,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.26
+An_Windows_Log_20261127_201830,78,27, -> ,E01282,E01308,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,79,38, -> ,E01309,E01346,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.13
+An_Windows_Log_20261127_201830,80,28, -> ,E01347,E01374,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.2
+An_Windows_Log_20261127_201830,81,27, -> ,E01375,E01401,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.96
+An_Windows_Log_20261127_201830,82,27, -> ,E01402,E01428,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.9
+An_Windows_Log_20261127_201830,83,32, -> ,E01429,E01460,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.06
+An_Windows_Log_20261127_201830,84,40, -> ,E01461,E01500,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.81
+An_Windows_Log_20261127_201830,85,34, -> ,E01501,E01534,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.18
+An_Windows_Log_20261127_201830,86,33, -> ,E01535,E01567,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,87,40, -> ,E01568,E01607,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.91
+An_Windows_Log_20261127_201830,88,34, -> ,E01608,E01641,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.14
+An_Windows_Log_20261127_201830,89,34, -> ,E01642,E01675,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.18
+An_Windows_Log_20261127_201830,90,40, -> ,E01676,E01715,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.08
+An_Windows_Log_20261127_201830,91,32, -> ,E01716,E01747,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.29
+An_Windows_Log_20261127_201830,92,28, -> ,E01748,E01775,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,28.53
+An_Windows_Log_20261127_201830,93,27, -> ,E01776,E01802,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.13
+An_Windows_Log_20261127_201830,94,20, -> ,E01803,E01822,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.1
+An_Windows_Log_20261127_201830,95,27, -> ,E01823,E01849,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,5.0
+An_Windows_Log_20261127_201830,96,35, -> ,E01850,E01884,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,97,34, -> ,E01885,E01918,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.86
+An_Windows_Log_20261127_201830,98,34, -> ,E01919,E01952,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,99,34, -> ,E01953,E01986,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,100,34, -> ,E01987,E02020,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,101,34, -> ,E02021,E02054,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,102,34, -> ,E02055,E02088,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,103,34, -> ,E02089,E02122,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,104,34, -> ,E02123,E02156,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,105,29, -> ,E02157,E02185,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.9
+An_Windows_Log_20261127_201830,106,25, -> ,E02186,E02210,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,107,29, -> ,E02211,E02239,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,108,31, -> ,E02240,E02270,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.52
+An_Windows_Log_20261127_201830,109,34, -> ,E02271,E02304,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,110,34, -> ,E02305,E02338,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,111,34, -> ,E02339,E02372,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,112,33, -> ,E02373,E02405,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,113,33, -> ,E02406,E02438,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,114,34, -> ,E02439,E02472,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.82
+An_Windows_Log_20261127_201830,115,29, -> ,E02473,E02501,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.92
+An_Windows_Log_20261127_201830,116,34, -> ,E02502,E02535,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,117,34, -> ,E02536,E02569,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,118,34, -> ,E02570,E02603,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,119,32, -> ,E02604,E02635,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Các sự kiện đều là đăng nhập thành công hoặcEnumerate Credentials.",5.05
+An_Windows_Log_20261127_201830,120,35, -> ,E02636,E02670,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,121,33, -> ,E02671,E02703,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tất cả các sự kiện đều là đăng nhập thành công.",4.98
+An_Windows_Log_20261127_201830,122,35, -> ,E02704,E02738,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,123,34, -> ,E02739,E02772,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,124,32, -> ,E02773,E02804,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.65
+An_Windows_Log_20261127_201830,125,34, -> ,E02805,E02838,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,126,34, -> ,E02839,E02872,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,127,34, -> ,E02873,E02906,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,128,27, -> ,E02907,E02933,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,129,35, -> ,E02934,E02968,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,130,34, -> ,E02969,E03002,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,131,24, -> ,E03003,E03026,NORMAL,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách sự kiện. Các sự kiện chỉ cho thấy hoạt động đăng nhập bình thường của tài khoản An trên máy tính Desktop-211A9TS.",5.44
+An_Windows_Log_20261127_201830,132,30, -> ,E03027,E03056,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,133,34, -> ,E03057,E03090,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,134,34, -> ,E03091,E03124,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,135,34, -> ,E03125,E03158,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,136,34, -> ,E03159,E03192,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,137,34, -> ,E03193,E03226,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,138,31, -> ,E03227,E03257,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,139,34, -> ,E03258,E03291,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,140,31, -> ,E03292,E03322,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.96
+An_Windows_Log_20261127_201830,141,25, -> ,E03323,E03347,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,142,34, -> ,E03348,E03381,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,143,34, -> ,E03382,E03415,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,4.8
+An_Windows_Log_20261127_201830,144,25, -> ,E03416,E03440,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,145,32, -> ,E03441,E03472,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,146,34, -> ,E03473,E03506,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,147,34, -> ,E03507,E03540,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,148,34, -> ,E03541,E03574,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,149,28, -> ,E03575,E03602,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.89
+An_Windows_Log_20261127_201830,150,28, -> ,E03603,E03630,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,151,26, -> ,E03631,E03656,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,152,26, -> ,E03657,E03682,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.89
+An_Windows_Log_20261127_201830,153,26, -> ,E03683,E03708,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,154,21, -> ,E03709,E03729,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.56
+An_Windows_Log_20261127_201830,155,24, -> ,E03730,E03753,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,156,22, -> ,E03754,E03775,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,157,24, -> ,E03776,E03799,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,158,35, -> ,E03800,E03834,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,159,34, -> ,E03835,E03868,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,160,34, -> ,E03869,E03902,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,161,34, -> ,E03903,E03936,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,162,26, -> ,E03937,E03962,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,163,24, -> ,E03963,E03986,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.96
+An_Windows_Log_20261127_201830,164,25, -> ,E03987,E04011,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.34
+An_Windows_Log_20261127_201830,165,31, -> ,E04012,E04042,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,166,34, -> ,E04043,E04076,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,167,34, -> ,E04077,E04110,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,168,34, -> ,E04111,E04144,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.63
+An_Windows_Log_20261127_201830,169,26, -> ,E04145,E04170,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.83
+An_Windows_Log_20261127_201830,170,31, -> ,E04171,E04201,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.79
+An_Windows_Log_20261127_201830,171,34, -> ,E04202,E04235,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,172,30, -> ,E04236,E04265,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,173,24, -> ,E04266,E04289,NORMAL,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện,4.47
+An_Windows_Log_20261127_201830,174,23, -> ,E04290,E04312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,175,22, -> ,E04313,E04334,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,176,26, -> ,E04335,E04360,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,177,28, -> ,E04361,E04388,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,178,29, -> ,E04389,E04417,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,179,34, -> ,E04418,E04451,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,180,34, -> ,E04452,E04485,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,181,34, -> ,E04486,E04519,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,182,33, -> ,E04520,E04552,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.91
+An_Windows_Log_20261127_201830,183,29, -> ,E04553,E04581,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.76
+An_Windows_Log_20261127_201830,184,34, -> ,E04582,E04615,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,185,31, -> ,E04616,E04646,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,186,23, -> ,E04647,E04669,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,187,26, -> ,E04670,E04695,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.57
+An_Windows_Log_20261127_201830,188,24, -> ,E04696,E04719,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.88
+An_Windows_Log_20261127_201830,189,32, -> ,E04720,E04751,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,190,33, -> ,E04752,E04784,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,191,34, -> ,E04785,E04818,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,192,34, -> ,E04819,E04852,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,193,34, -> ,E04853,E04886,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,194,32, -> ,E04887,E04918,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Các sự kiện đều là đăng nhập thành công.",4.87
+An_Windows_Log_20261127_201830,195,35, -> ,E04919,E04953,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,196,32, -> ,E04954,E04985,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.77
+An_Windows_Log_20261127_201830,197,34, -> ,E04986,E05019,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,198,25, -> ,E05020,E05044,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,199,23, -> ,E05045,E05067,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,200,32, -> ,E05068,E05099,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,201,34, -> ,E05100,E05133,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,202,34, -> ,E05134,E05167,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,203,34, -> ,E05168,E05201,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,204,34, -> ,E05202,E05235,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,205,34, -> ,E05236,E05269,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,206,34, -> ,E05270,E05303,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,207,34, -> ,E05304,E05337,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,208,34, -> ,E05338,E05371,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,209,33, -> ,E05372,E05404,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,210,34, -> ,E05405,E05438,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,211,34, -> ,E05439,E05472,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,212,34, -> ,E05473,E05506,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,213,34, -> ,E05507,E05540,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,214,34, -> ,E05541,E05574,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,215,34, -> ,E05575,E05608,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,216,34, -> ,E05609,E05642,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,217,34, -> ,E05643,E05676,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,218,34, -> ,E05677,E05710,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,219,33, -> ,E05711,E05743,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,220,35, -> ,E05744,E05778,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,221,35, -> ,E05779,E05813,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,222,34, -> ,E05814,E05847,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,223,34, -> ,E05848,E05881,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,224,33, -> ,E05882,E05914,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,225,34, -> ,E05915,E05948,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,226,34, -> ,E05949,E05982,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,227,33, -> ,E05983,E06015,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,228,28, -> ,E06016,E06043,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,229,34, -> ,E06044,E06077,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,230,30, -> ,E06078,E06107,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,231,31, -> ,E06108,E06138,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,232,34, -> ,E06139,E06172,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,233,34, -> ,E06173,E06206,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,234,34, -> ,E06207,E06240,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,235,30, -> ,E06241,E06270,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.64
+An_Windows_Log_20261127_201830,236,34, -> ,E06271,E06304,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,237,31, -> ,E06305,E06335,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,238,35, -> ,E06336,E06370,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,239,34, -> ,E06371,E06404,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,240,28, -> ,E06405,E06432,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,4.89
+An_Windows_Log_20261127_201830,241,35, -> ,E06433,E06467,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,242,29, -> ,E06468,E06496,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.81
+An_Windows_Log_20261127_201830,243,30, -> ,E06497,E06526,NORMAL,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách các sự kiện. Các sự kiện chỉ cho thấy hoạt động bình thường của hệ thống.",5.46
+An_Windows_Log_20261127_201830,244,30, -> ,E06527,E06556,UNKNOWN,0,,,"Danh sách 30 sự kiện Security Auditing liên quan đến việc liệt kê thành viên của nhóm Administrators trên máy tính DESKTOP-211A9TS. Tuy nhiên, không có dấu hiệu tấn công nào trong danh sách các sự kiện này.",5.78
+An_Windows_Log_20261127_201830,245,30, -> ,E06557,E06586,UNKNOWN,0,,,"Danh sách 30 sự kiện Security Auditing liên quan đến việc liệt kê thành viên của nhóm Administrators trên máy tính DESKTOP-211A9TS. Tuy nhiên, không có dấu hiệu tấn công nào trong danh sách các sự kiện này.",5.82
+An_Windows_Log_20261127_201830,246,30, -> ,E06587,E06616,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.96
+An_Windows_Log_20261127_201830,247,25, -> ,E06617,E06641,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.89
+An_Windows_Log_20261127_201830,248,34, -> ,E06642,E06675,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,249,34, -> ,E06676,E06709,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,250,34, -> ,E06710,E06743,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.57
+An_Windows_Log_20261127_201830,251,34, -> ,E06744,E06777,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,252,25, -> ,E06778,E06802,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào được phát hiện trong danh sách sự kiện.",4.75
+An_Windows_Log_20261127_201830,253,23, -> ,E06803,E06825,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về hoạt động tấn công.,4.69
+An_Windows_Log_20261127_201830,254,24, -> ,E06826,E06849,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.58
+An_Windows_Log_20261127_201830,255,25, -> ,E06850,E06874,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.53
+An_Windows_Log_20261127_201830,256,30, -> ,E06875,E06904,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.84
+An_Windows_Log_20261127_201830,257,33, -> ,E06905,E06937,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,258,33, -> ,E06938,E06970,UNKNOWN,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tuy nhiên, có một sự kiện đăng nhập thành công (4624) ngay sau chuỗi >=3 lần 4625. Điều này có thể là một dấu hiệu của việc dò mật khẩu.",5.54
+An_Windows_Log_20261127_201830,259,33, -> ,E06971,E07003,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,260,34, -> ,E07004,E07037,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,261,34, -> ,E07038,E07071,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,262,34, -> ,E07072,E07105,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,263,34, -> ,E07106,E07139,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,264,34, -> ,E07140,E07173,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,265,33, -> ,E07174,E07206,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tất cả các sự kiện đều là đăng nhập thành công.",5.04
+An_Windows_Log_20261127_201830,266,34, -> ,E07207,E07240,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,267,34, -> ,E07241,E07274,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.53
+An_Windows_Log_20261127_201830,268,30, -> ,E07275,E07304,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,269,35, -> ,E07305,E07339,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,270,34, -> ,E07340,E07373,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,271,34, -> ,E07374,E07407,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,272,34, -> ,E07408,E07441,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,273,34, -> ,E07442,E07475,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,274,34, -> ,E07476,E07509,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,275,34, -> ,E07510,E07543,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,276,34, -> ,E07544,E07577,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,277,34, -> ,E07578,E07611,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,278,34, -> ,E07612,E07645,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,279,34, -> ,E07646,E07679,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.61
+An_Windows_Log_20261127_201830,280,34, -> ,E07680,E07713,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.64
+An_Windows_Log_20261127_201830,281,34, -> ,E07714,E07747,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,282,34, -> ,E07748,E07781,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,283,34, -> ,E07782,E07815,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,284,33, -> ,E07816,E07848,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,285,34, -> ,E07849,E07882,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.83
+An_Windows_Log_20261127_201830,286,34, -> ,E07883,E07916,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.58
+An_Windows_Log_20261127_201830,287,34, -> ,E07917,E07950,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,288,34, -> ,E07951,E07984,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.58
+An_Windows_Log_20261127_201830,289,34, -> ,E07985,E08018,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,290,30, -> ,E08019,E08048,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.65
+An_Windows_Log_20261127_201830,291,34, -> ,E08049,E08082,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,292,29, -> ,E08083,E08111,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào được phát hiện trong dữ liệu.",4.72
+An_Windows_Log_20261127_201830,293,24, -> ,E08112,E08135,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,294,30, -> ,E08136,E08165,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,295,34, -> ,E08166,E08199,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,296,29, -> ,E08200,E08228,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào được phát hiện trong dữ liệu.",4.7
+An_Windows_Log_20261127_201830,297,35, -> ,E08229,E08263,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,298,30, -> ,E08264,E08293,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.76
+An_Windows_Log_20261127_201830,299,23, -> ,E08294,E08316,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,300,32, -> ,E08317,E08348,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,301,34, -> ,E08349,E08382,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,302,34, -> ,E08383,E08416,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,303,34, -> ,E08417,E08450,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,304,33, -> ,E08451,E08483,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,305,34, -> ,E08484,E08517,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.8
+An_Windows_Log_20261127_201830,306,34, -> ,E08518,E08551,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,307,34, -> ,E08552,E08585,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,308,34, -> ,E08586,E08619,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.56
+An_Windows_Log_20261127_201830,309,34, -> ,E08620,E08653,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,310,34, -> ,E08654,E08687,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,311,34, -> ,E08688,E08721,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,312,34, -> ,E08722,E08755,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.57
+An_Windows_Log_20261127_201830,313,34, -> ,E08756,E08789,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,314,33, -> ,E08790,E08822,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,315,32, -> ,E08823,E08854,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,316,29, -> ,E08855,E08883,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.63
+An_Windows_Log_20261127_201830,317,28, -> ,E08884,E08911,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,318,34, -> ,E08912,E08945,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,319,32, -> ,E08946,E08977,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,320,27, -> ,E08978,E09004,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,321,34, -> ,E09005,E09038,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,322,34, -> ,E09039,E09072,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,323,34, -> ,E09073,E09106,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,324,31, -> ,E09107,E09137,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.88
+An_Windows_Log_20261127_201830,325,33, -> ,E09138,E09170,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,326,34, -> ,E09171,E09204,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,327,34, -> ,E09205,E09238,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,328,34, -> ,E09239,E09272,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,329,30, -> ,E09273,E09302,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.74
+An_Windows_Log_20261127_201830,330,29, -> ,E09303,E09331,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,331,34, -> ,E09332,E09365,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,332,34, -> ,E09366,E09399,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,333,34, -> ,E09400,E09433,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,334,34, -> ,E09434,E09467,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,335,34, -> ,E09468,E09501,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,336,34, -> ,E09502,E09535,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,337,34, -> ,E09536,E09569,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,338,34, -> ,E09570,E09603,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,339,34, -> ,E09604,E09637,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,340,32, -> ,E09638,E09669,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,341,34, -> ,E09670,E09703,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,342,31, -> ,E09704,E09734,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,343,34, -> ,E09735,E09768,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,344,33, -> ,E09769,E09801,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,345,30, -> ,E09802,E09831,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.83
+An_Windows_Log_20261127_201830,346,34, -> ,E09832,E09865,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,347,29, -> ,E09866,E09894,NORMAL,0,,,"Danh sách các sự kiện đăng nhập thành công, không có dấu hiệu tấn công nào khác.",4.56
+An_Windows_Log_20261127_201830,348,33, -> ,E09895,E09927,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,349,34, -> ,E09928,E09961,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,350,34, -> ,E09962,E09995,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,351,34, -> ,E09996,E10029,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,352,26, -> ,E10030,E10055,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.68
+An_Windows_Log_20261127_201830,353,32, -> ,E10056,E10087,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,354,34, -> ,E10088,E10121,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,355,31, -> ,E10122,E10152,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,356,27, -> ,E10153,E10179,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,357,35, -> ,E10180,E10214,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,358,34, -> ,E10215,E10248,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,359,34, -> ,E10249,E10282,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,360,31, -> ,E10283,E10313,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,361,24, -> ,E10314,E10337,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,4.97
+An_Windows_Log_20261127_201830,362,28, -> ,E10338,E10365,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.39
+An_Windows_Log_20261127_201830,363,22, -> ,E10366,E10387,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.36
+An_Windows_Log_20261127_201830,364,26, -> ,E10388,E10413,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,365,22, -> ,E10414,E10435,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,366,23, -> ,E10436,E10458,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,367,22, -> ,E10459,E10480,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,368,29, -> ,E10481,E10509,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,369,22, -> ,E10510,E10531,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,370,26, -> ,E10532,E10557,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,371,24, -> ,E10558,E10581,NORMAL,0,,,"Danh sách nhóm của một TÀI KHOẢN bị liệt kê (TargetUserName = tài khoản, CallerProcessName = tiến trình gọi) được ghi lại trong nhật ký bảo mật. Tuy nhiên, không có dấu hiệu tấn công nào khác được ghi lại trong nhật ký.",5.67
+An_Windows_Log_20261127_201830,372,31, -> ,E10582,E10612,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,373,33, -> ,E10613,E10645,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,374,34, -> ,E10646,E10679,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.68
+An_Windows_Log_20261127_201830,375,34, -> ,E10680,E10713,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,376,34, -> ,E10714,E10747,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.57
+An_Windows_Log_20261127_201830,377,34, -> ,E10748,E10781,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,378,34, -> ,E10782,E10815,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,379,34, -> ,E10816,E10849,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.58
+An_Windows_Log_20261127_201830,380,30, -> ,E10850,E10879,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,381,33, -> ,E10880,E10912,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,382,34, -> ,E10913,E10946,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.81
+An_Windows_Log_20261127_201830,383,31, -> ,E10947,E10977,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,384,34, -> ,E10978,E11011,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,385,34, -> ,E11012,E11045,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,386,33, -> ,E11046,E11078,UNKNOWN,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tuy nhiên, có một sự kiện đăng nhập thành công (4624) ngay sau chuỗi >=3 lần 4625. Điều này có thể là một dấu hiệu của việc dò mật khẩu.",5.58
+An_Windows_Log_20261127_201830,387,27, -> ,E11079,E11105,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,388,24, -> ,E11106,E11129,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.74
+An_Windows_Log_20261127_201830,389,26, -> ,E11130,E11155,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.73
+An_Windows_Log_20261127_201830,390,28, -> ,E11156,E11183,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.91
+An_Windows_Log_20261127_201830,391,24, -> ,E11184,E11207,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.61
+An_Windows_Log_20261127_201830,392,25, -> ,E11208,E11232,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,393,31, -> ,E11233,E11263,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.86
+An_Windows_Log_20261127_201830,394,34, -> ,E11264,E11297,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,395,34, -> ,E11298,E11331,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,396,34, -> ,E11332,E11365,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,397,23, -> ,E11366,E11388,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện.,4.44
+An_Windows_Log_20261127_201830,398,23, -> ,E11389,E11411,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,399,27, -> ,E11412,E11438,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.71
+An_Windows_Log_20261127_201830,400,24, -> ,E11439,E11462,NORMAL,0,,,Danh sách các sự kiện chỉ cho thấy đăng nhập thành công mà không có dấu hiệu tấn công nào khác.,4.52
+An_Windows_Log_20261127_201830,401,24, -> ,E11463,E11486,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,402,35, -> ,E11487,E11521,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,403,29, -> ,E11522,E11550,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,404,32, -> ,E11551,E11582,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.66
+An_Windows_Log_20261127_201830,405,30, -> ,E11583,E11612,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào cho thấy có dò mật khẩu, đăng nhập thành công, tạo tài khoản backdoor, thực thi mã độc, trinh sát, xoá dấu vết, service đáng ngờ, tạo/bật tài khoản, hoặc scheduled task độc hại.",5.6
+An_Windows_Log_20261127_201830,406,31, -> ,E11613,E11643,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,407,33, -> ,E11644,E11676,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,408,30, -> ,E11677,E11706,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,409,34, -> ,E11707,E11740,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,410,34, -> ,E11741,E11774,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,411,34, -> ,E11775,E11808,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,412,30, -> ,E11809,E11838,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào được phát hiện trong dữ liệu.",4.78
+An_Windows_Log_20261127_201830,413,25, -> ,E11839,E11863,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,414,23, -> ,E11864,E11886,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện.,4.51
+An_Windows_Log_20261127_201830,415,32, -> ,E11887,E11918,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.88
+An_Windows_Log_20261127_201830,416,34, -> ,E11919,E11952,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,417,34, -> ,E11953,E11986,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,418,34, -> ,E11987,E12020,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,419,34, -> ,E12021,E12054,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,420,34, -> ,E12055,E12088,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,421,34, -> ,E12089,E12122,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,422,34, -> ,E12123,E12156,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,423,34, -> ,E12157,E12190,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,424,34, -> ,E12191,E12224,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,425,34, -> ,E12225,E12258,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,426,34, -> ,E12259,E12292,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,427,33, -> ,E12293,E12325,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,428,34, -> ,E12326,E12359,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,429,34, -> ,E12360,E12393,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,430,34, -> ,E12394,E12427,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,431,34, -> ,E12428,E12461,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,432,34, -> ,E12462,E12495,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,433,34, -> ,E12496,E12529,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,434,33, -> ,E12530,E12562,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,435,33, -> ,E12563,E12595,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,436,32, -> ,E12596,E12627,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,437,26, -> ,E12628,E12653,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện,4.49
+An_Windows_Log_20261127_201830,438,26, -> ,E12654,E12679,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,439,23, -> ,E12680,E12702,NORMAL,0,,,"Danh sách nhóm của một TÀI KHOẢN bị liệt kê (TargetUserName = tài khoản, CallerProcessName = tiến trình gọi) được ghi lại trong nhật ký bảo mật trong thời gian dài, nhưng không có dấu hiệu tấn công nào khác.",5.56
+An_Windows_Log_20261127_201830,440,23, -> ,E12703,E12725,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện này.,4.6
+An_Windows_Log_20261127_201830,441,25, -> ,E12726,E12750,NORMAL,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện,4.76
+An_Windows_Log_20261127_201830,442,23, -> ,E12751,E12773,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.39
+An_Windows_Log_20261127_201830,443,23, -> ,E12774,E12796,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,444,31, -> ,E12797,E12827,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,445,30, -> ,E12828,E12857,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,446,34, -> ,E12858,E12891,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,447,34, -> ,E12892,E12925,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,448,34, -> ,E12926,E12959,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,449,34, -> ,E12960,E12993,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,450,34, -> ,E12994,E13027,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,451,34, -> ,E13028,E13061,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.61
+An_Windows_Log_20261127_201830,452,34, -> ,E13062,E13095,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,453,24, -> ,E13096,E13119,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.79
+An_Windows_Log_20261127_201830,454,22, -> ,E13120,E13141,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,455,26, -> ,E13142,E13167,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.7
+An_Windows_Log_20261127_201830,456,23, -> ,E13168,E13190,UNKNOWN,0,,,"Danh sách nhóm của một TÀI KHOẢN bị liệt kê (TargetUserName = tài khoản, CallerProcessName = tiến trình gọi) được ghi lại trong các sự kiện 4798 trong khoảng thời gian 10 phút liên tiếp.",5.48
+An_Windows_Log_20261127_201830,457,33, -> ,E13191,E13223,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,458,34, -> ,E13224,E13257,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.81
+An_Windows_Log_20261127_201830,459,33, -> ,E13258,E13290,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,460,34, -> ,E13291,E13324,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.82
+An_Windows_Log_20261127_201830,461,34, -> ,E13325,E13358,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,462,34, -> ,E13359,E13392,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.64
+An_Windows_Log_20261127_201830,463,34, -> ,E13393,E13426,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,464,34, -> ,E13427,E13460,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,465,34, -> ,E13461,E13494,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.63
+An_Windows_Log_20261127_201830,466,34, -> ,E13495,E13528,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,467,34, -> ,E13529,E13562,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,468,34, -> ,E13563,E13596,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,469,34, -> ,E13597,E13630,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,470,33, -> ,E13631,E13663,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,471,34, -> ,E13664,E13697,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,472,37, -> ,E13698,E13734,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,473,27, -> ,E13735,E13761,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.25
+An_Windows_Log_20261127_201830,474,28, -> ,E13762,E13789,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,475,27, -> ,E13790,E13816,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,476,34, -> ,E13817,E13850,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.85
+An_Windows_Log_20261127_201830,477,34, -> ,E13851,E13884,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,478,34, -> ,E13885,E13918,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,479,30, -> ,E13919,E13948,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.73
+An_Windows_Log_20261127_201830,480,32, -> ,E13949,E13980,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,481,34, -> ,E13981,E14014,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,482,33, -> ,E14015,E14047,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,483,34, -> ,E14048,E14081,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,484,34, -> ,E14082,E14115,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,485,34, -> ,E14116,E14149,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,486,25, -> ,E14150,E14174,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.76
+An_Windows_Log_20261127_201830,487,36, -> ,E14175,E14210,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,488,34, -> ,E14211,E14244,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.86
+An_Windows_Log_20261127_201830,489,34, -> ,E14245,E14278,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,490,34, -> ,E14279,E14312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,491,34, -> ,E14313,E14346,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,492,34, -> ,E14347,E14380,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,493,35, -> ,E14381,E14415,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,494,34, -> ,E14416,E14449,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,495,34, -> ,E14450,E14483,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,496,34, -> ,E14484,E14517,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.63
+An_Windows_Log_20261127_201830,497,30, -> ,E14518,E14547,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.9
+An_Windows_Log_20261127_201830,498,28, -> ,E14548,E14575,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi sự kiện này.,4.61
+An_Windows_Log_20261127_201830,499,25, -> ,E14576,E14600,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện này.,4.97
+An_Windows_Log_20261127_201830,500,29, -> ,E14601,E14629,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,501,28, -> ,E14630,E14657,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi sự kiện này.,5.05
+An_Windows_Log_20261127_201830,502,25, -> ,E14658,E14682,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,5.16
+An_Windows_Log_20261127_201830,503,26, -> ,E14683,E14708,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.97
+An_Windows_Log_20261127_201830,504,35, -> ,E14709,E14743,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,505,34, -> ,E14744,E14777,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,506,29, -> ,E14778,E14806,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.94
+An_Windows_Log_20261127_201830,507,34, -> ,E14807,E14840,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,508,32, -> ,E14841,E14872,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,509,35, -> ,E14873,E14907,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,510,34, -> ,E14908,E14941,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,511,28, -> ,E14942,E14969,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,512,34, -> ,E14970,E15003,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,513,33, -> ,E15004,E15036,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.7
+An_Windows_Log_20261127_201830,514,32, -> ,E15037,E15068,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về hoạt động tấn công.,4.83
+An_Windows_Log_20261127_201830,515,34, -> ,E15069,E15102,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,516,34, -> ,E15103,E15136,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,517,34, -> ,E15137,E15170,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,518,23, -> ,E15171,E15193,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.19
+An_Windows_Log_20261127_201830,519,7, -> ,E15194,E15200,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.53
+An_Windows_Log_20261127_201830,520,7, -> ,E15201,E15207,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.3
+An_Windows_Log_20261127_201830,521,7, -> ,E15208,E15214,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.26
+An_Windows_Log_20261127_201830,522,7, -> ,E15215,E15221,UNKNOWN,0,,E15215; E15216; E15217; E15218; E15219; E15220; E15221,"Có 7 sự kiện PowerShell ScriptBlock được tạo, nhưng không có dấu hiệu tấn công nào khác trong danh sách.",4.25
+An_Windows_Log_20261127_201830,523,7, -> ,E15222,E15228,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.38
+An_Windows_Log_20261127_201830,524,22, -> ,E15229,E15250,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,525,29, -> ,E15251,E15279,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,5.05
+An_Windows_Log_20261127_201830,526,28, -> ,E15280,E15307,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.9
+An_Windows_Log_20261127_201830,527,34, -> ,E15308,E15341,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,528,33, -> ,E15342,E15374,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.93
+An_Windows_Log_20261127_201830,529,23, -> ,E15375,E15397,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi sự kiện này.,4.81
+An_Windows_Log_20261127_201830,530,27, -> ,E15398,E15424,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,531,34, -> ,E15425,E15458,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,532,32, -> ,E15459,E15490,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,533,22, -> ,E15491,E15512,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.1
+An_Windows_Log_20261127_201830,534,27, -> ,E15513,E15539,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,4.0
+An_Windows_Log_20261127_201830,535,27, -> ,E15540,E15566,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.91
+An_Windows_Log_20261127_201830,536,27, -> ,E15567,E15593,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,537,34, -> ,E15594,E15627,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,538,32, -> ,E15628,E15659,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.81
+An_Windows_Log_20261127_201830,539,32, -> ,E15660,E15691,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,540,34, -> ,E15692,E15725,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,541,33, -> ,E15726,E15758,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,542,34, -> ,E15759,E15792,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,543,34, -> ,E15793,E15826,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,544,34, -> ,E15827,E15860,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,545,34, -> ,E15861,E15894,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,546,34, -> ,E15895,E15928,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,547,34, -> ,E15929,E15962,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,548,34, -> ,E15963,E15996,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,549,33, -> ,E15997,E16029,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,550,34, -> ,E16030,E16063,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,551,34, -> ,E16064,E16097,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.58
+An_Windows_Log_20261127_201830,552,34, -> ,E16098,E16131,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,553,34, -> ,E16132,E16165,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,554,34, -> ,E16166,E16199,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,555,34, -> ,E16200,E16233,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,556,34, -> ,E16234,E16267,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,557,34, -> ,E16268,E16301,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,558,32, -> ,E16302,E16333,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,559,35, -> ,E16334,E16368,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,560,34, -> ,E16369,E16402,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,561,30, -> ,E16403,E16432,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,562,34, -> ,E16433,E16466,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,563,33, -> ,E16467,E16499,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,564,34, -> ,E16500,E16533,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,565,34, -> ,E16534,E16567,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,566,34, -> ,E16568,E16601,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,567,34, -> ,E16602,E16635,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.6
+An_Windows_Log_20261127_201830,568,34, -> ,E16636,E16669,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,569,34, -> ,E16670,E16703,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.61
+An_Windows_Log_20261127_201830,570,34, -> ,E16704,E16737,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,571,34, -> ,E16738,E16771,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,572,34, -> ,E16772,E16805,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,573,34, -> ,E16806,E16839,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,574,34, -> ,E16840,E16873,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,575,34, -> ,E16874,E16907,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,576,34, -> ,E16908,E16941,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,577,34, -> ,E16942,E16975,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,578,34, -> ,E16976,E17009,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,579,34, -> ,E17010,E17043,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.76
+An_Windows_Log_20261127_201830,580,34, -> ,E17044,E17077,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,581,34, -> ,E17078,E17111,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,582,34, -> ,E17112,E17145,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,583,34, -> ,E17146,E17179,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,584,34, -> ,E17180,E17213,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,585,34, -> ,E17214,E17247,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.58
+An_Windows_Log_20261127_201830,586,30, -> ,E17248,E17277,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,587,30, -> ,E17278,E17307,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công mạng.,4.84
+An_Windows_Log_20261127_201830,588,34, -> ,E17308,E17341,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,589,34, -> ,E17342,E17375,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,590,34, -> ,E17376,E17409,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,591,31, -> ,E17410,E17440,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.8
+An_Windows_Log_20261127_201830,592,34, -> ,E17441,E17474,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,593,34, -> ,E17475,E17508,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,594,31, -> ,E17509,E17539,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.74
+An_Windows_Log_20261127_201830,595,34, -> ,E17540,E17573,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,596,31, -> ,E17574,E17604,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.87
+An_Windows_Log_20261127_201830,597,35, -> ,E17605,E17639,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,598,34, -> ,E17640,E17673,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,599,31, -> ,E17674,E17704,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,600,34, -> ,E17705,E17738,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,601,34, -> ,E17739,E17772,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.6
+An_Windows_Log_20261127_201830,602,34, -> ,E17773,E17806,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,603,34, -> ,E17807,E17840,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,604,34, -> ,E17841,E17874,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,605,34, -> ,E17875,E17908,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,606,34, -> ,E17909,E17942,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,607,34, -> ,E17943,E17976,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,608,34, -> ,E17977,E18010,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,609,34, -> ,E18011,E18044,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,610,34, -> ,E18045,E18078,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,611,34, -> ,E18079,E18112,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,612,34, -> ,E18113,E18146,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,613,34, -> ,E18147,E18180,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,614,33, -> ,E18181,E18213,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,615,34, -> ,E18214,E18247,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,616,34, -> ,E18248,E18281,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,617,34, -> ,E18282,E18315,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,618,34, -> ,E18316,E18349,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,619,34, -> ,E18350,E18383,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,620,33, -> ,E18384,E18416,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,621,34, -> ,E18417,E18450,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,622,30, -> ,E18451,E18480,UNKNOWN,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tuy nhiên, có một số sự kiện liên quan đến việc mở khóa và đọc khóa bảo mật. Điều này có thể là một dấu hiệu của hoạt động bất thường, nhưng không đủ để kết luận là tấn công.",5.61
+An_Windows_Log_20261127_201830,623,24, -> ,E18481,E18504,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tất cả các sự kiện đều liên quan đến việc đăng nhập và quản lý tài khoản.",5.07
+An_Windows_Log_20261127_201830,624,28, -> ,E18505,E18532,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,625,34, -> ,E18533,E18566,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,626,34, -> ,E18567,E18600,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,627,34, -> ,E18601,E18634,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,628,29, -> ,E18635,E18663,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,629,29, -> ,E18664,E18692,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,630,34, -> ,E18693,E18726,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,631,33, -> ,E18727,E18759,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,632,34, -> ,E18760,E18793,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,633,30, -> ,E18794,E18823,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,634,34, -> ,E18824,E18857,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,635,32, -> ,E18858,E18889,NORMAL,0,,,"Dựa trên thống kê và phân tích các sự kiện trong nhật ký, không có dấu hiệu tấn công nào được phát hiện.",4.97
+An_Windows_Log_20261127_201830,636,32, -> ,E18890,E18921,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.67
+An_Windows_Log_20261127_201830,637,34, -> ,E18922,E18955,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,638,31, -> ,E18956,E18986,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,639,34, -> ,E18987,E19020,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,640,34, -> ,E19021,E19054,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,641,34, -> ,E19055,E19088,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,642,31, -> ,E19089,E19119,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.59
+An_Windows_Log_20261127_201830,643,32, -> ,E19120,E19151,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.84
+An_Windows_Log_20261127_201830,644,34, -> ,E19152,E19185,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,645,31, -> ,E19186,E19216,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,646,34, -> ,E19217,E19250,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,647,33, -> ,E19251,E19283,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.95
+An_Windows_Log_20261127_201830,648,28, -> ,E19284,E19311,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,5.12
+An_Windows_Log_20261127_201830,649,28, -> ,E19312,E19339,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,650,35, -> ,E19340,E19374,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,651,33, -> ,E19375,E19407,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,652,34, -> ,E19408,E19441,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi sự kiện này.,4.72
+An_Windows_Log_20261127_201830,653,34, -> ,E19442,E19475,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,654,25, -> ,E19476,E19500,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.63
+An_Windows_Log_20261127_201830,655,25, -> ,E19501,E19525,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,656,27, -> ,E19526,E19552,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi sự kiện này.,4.92
+An_Windows_Log_20261127_201830,657,35, -> ,E19553,E19587,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,658,34, -> ,E19588,E19621,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.76
+An_Windows_Log_20261127_201830,659,34, -> ,E19622,E19655,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,660,34, -> ,E19656,E19689,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,661,34, -> ,E19690,E19723,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,662,33, -> ,E19724,E19756,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,663,34, -> ,E19757,E19790,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,664,34, -> ,E19791,E19824,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,665,34, -> ,E19825,E19858,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,666,34, -> ,E19859,E19892,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,667,34, -> ,E19893,E19926,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,668,34, -> ,E19927,E19960,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,669,34, -> ,E19961,E19994,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,670,33, -> ,E19995,E20027,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,671,34, -> ,E20028,E20061,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,672,33, -> ,E20062,E20094,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,673,28, -> ,E20095,E20122,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.85
+An_Windows_Log_20261127_201830,674,34, -> ,E20123,E20156,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,675,32, -> ,E20157,E20188,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tuy nhiên, có sự kiện đăng nhập thành công (4624) và đặc quyền đặc biệt được gán khi đăng nhập (4672). Điều này có thể là một dấu hiệu bình thường.",5.41
+An_Windows_Log_20261127_201830,676,28, -> ,E20189,E20216,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,677,34, -> ,E20217,E20250,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,678,34, -> ,E20251,E20284,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,679,34, -> ,E20285,E20318,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,680,29, -> ,E20319,E20347,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,681,23, -> ,E20348,E20370,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,682,26, -> ,E20371,E20396,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.63
+An_Windows_Log_20261127_201830,683,24, -> ,E20397,E20420,NORMAL,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách các sự kiện. Các sự kiện chỉ cho thấy hoạt động đăng nhập bình thường của tài khoản An trên máy tính Desktop-211A9TS.",5.59
+An_Windows_Log_20261127_201830,684,23, -> ,E20421,E20443,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.71
+An_Windows_Log_20261127_201830,685,23, -> ,E20444,E20466,UNKNOWN,0,,,"Danh sách nhóm của một TÀI KHOẢN bị liệt kê (TargetUserName = tài khoản, CallerProcessName = tiến trình gọi) được ghi lại trong các sự kiện 4798 trong khoảng thời gian 6 phút liên tiếp.",5.65
+An_Windows_Log_20261127_201830,686,28, -> ,E20467,E20494,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,687,24, -> ,E20495,E20518,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.84
+An_Windows_Log_20261127_201830,688,22, -> ,E20519,E20540,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,689,28, -> ,E20541,E20568,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.96
+An_Windows_Log_20261127_201830,690,34, -> ,E20569,E20602,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,691,34, -> ,E20603,E20636,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,692,34, -> ,E20637,E20670,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,693,30, -> ,E20671,E20700,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,694,28, -> ,E20701,E20728,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,695,34, -> ,E20729,E20762,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,696,30, -> ,E20763,E20792,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Các sự kiện đều là đăng nhập thành công.",4.88
+An_Windows_Log_20261127_201830,697,23, -> ,E20793,E20815,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi các sự kiện này.,4.67
+An_Windows_Log_20261127_201830,698,29, -> ,E20816,E20844,NORMAL,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách sự kiện. Các sự kiện chỉ cho thấy đăng nhập thành công và hoạt động bình thường.",5.04
+An_Windows_Log_20261127_201830,699,34, -> ,E20845,E20878,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,700,29, -> ,E20879,E20907,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Các sự kiện đều là đăng nhập thành công.",4.94
+An_Windows_Log_20261127_201830,701,35, -> ,E20908,E20942,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,702,34, -> ,E20943,E20976,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.81
+An_Windows_Log_20261127_201830,703,34, -> ,E20977,E21010,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,704,34, -> ,E21011,E21044,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,705,34, -> ,E21045,E21078,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.61
+An_Windows_Log_20261127_201830,706,33, -> ,E21079,E21111,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,707,31, -> ,E21112,E21142,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,708,34, -> ,E21143,E21176,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,709,34, -> ,E21177,E21210,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,710,34, -> ,E21211,E21244,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,711,34, -> ,E21245,E21278,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,712,34, -> ,E21279,E21312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,713,25, -> ,E21313,E21337,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.92
+An_Windows_Log_20261127_201830,714,30, -> ,E21338,E21367,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,715,34, -> ,E21368,E21401,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,716,28, -> ,E21402,E21429,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.66
+An_Windows_Log_20261127_201830,717,24, -> ,E21430,E21453,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,5.04
+An_Windows_Log_20261127_201830,718,26, -> ,E21454,E21479,UNKNOWN,0,,,"Danh sách nhóm của một TÀI KHOẢN bị liệt kê (TargetUserName = tài khoản, CallerProcessName = tiến trình gọi) và sự kiện 4624, 4672, 4798 xuất hiện nhiều lần, nhưng không có dấu hiệu tấn công khác",5.68
+An_Windows_Log_20261127_201830,719,24, -> ,E21480,E21503,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.89
+An_Windows_Log_20261127_201830,720,30, -> ,E21504,E21533,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.68
+An_Windows_Log_20261127_201830,721,34, -> ,E21534,E21567,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.85
+An_Windows_Log_20261127_201830,722,34, -> ,E21568,E21601,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,723,34, -> ,E21602,E21635,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,724,34, -> ,E21636,E21669,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,725,34, -> ,E21670,E21703,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,726,34, -> ,E21704,E21737,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,727,34, -> ,E21738,E21771,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,728,34, -> ,E21772,E21805,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,729,34, -> ,E21806,E21839,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.63
+An_Windows_Log_20261127_201830,730,27, -> ,E21840,E21866,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,731,26, -> ,E21867,E21892,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,732,21, -> ,E21893,E21913,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,733,33, -> ,E21914,E21946,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,734,34, -> ,E21947,E21980,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,735,34, -> ,E21981,E22014,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,736,34, -> ,E22015,E22048,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,737,31, -> ,E22049,E22079,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.54
+An_Windows_Log_20261127_201830,738,34, -> ,E22080,E22113,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,739,31, -> ,E22114,E22144,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,740,31, -> ,E22145,E22175,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.57
+An_Windows_Log_20261127_201830,741,34, -> ,E22176,E22209,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,742,32, -> ,E22210,E22241,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.83
+An_Windows_Log_20261127_201830,743,34, -> ,E22242,E22275,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.76
+An_Windows_Log_20261127_201830,744,34, -> ,E22276,E22309,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,745,34, -> ,E22310,E22343,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,746,30, -> ,E22344,E22373,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.94
+An_Windows_Log_20261127_201830,747,32, -> ,E22374,E22405,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,748,34, -> ,E22406,E22439,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,749,34, -> ,E22440,E22473,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,750,34, -> ,E22474,E22507,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,751,30, -> ,E22508,E22537,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào cho thấy có dò mật khẩu, đăng nhập thành công sau chuỗi >=3 lần 4625, tạo tài khoản backdoor / leo thang, thực thi mã độc / C2, trinh sát, xoá dấu vết, service đáng ngờ, tạo/bật tài khoản, scheduled task. Tuy nhiên, có 4 sự kiện đăng nhập thành công (4624) và 3 sự kiện đặc quyền đặc biệt được gán khi đăng nhập (4672).",6.71
+An_Windows_Log_20261127_201830,752,35, -> ,E22538,E22572,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,753,32, -> ,E22573,E22604,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.6
+An_Windows_Log_20261127_201830,754,32, -> ,E22605,E22636,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,755,34, -> ,E22637,E22670,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,756,34, -> ,E22671,E22704,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,757,34, -> ,E22705,E22738,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,758,26, -> ,E22739,E22764,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,759,26, -> ,E22765,E22790,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,760,26, -> ,E22791,E22816,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.88
+An_Windows_Log_20261127_201830,761,24, -> ,E22817,E22840,NORMAL,0,,,"Dựa trên thống kê và phân tích các sự kiện trong nhật ký, không có dấu hiệu tấn công nào được phát hiện.",5.01
+An_Windows_Log_20261127_201830,762,24, -> ,E22841,E22864,NORMAL,0,,,"Dựa trên thống kê và phân tích các sự kiện, không có dấu hiệu tấn công nào được phát hiện trong dữ liệu.",4.95
+An_Windows_Log_20261127_201830,763,25, -> ,E22865,E22889,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,764,35, -> ,E22890,E22924,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,765,34, -> ,E22925,E22958,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,766,34, -> ,E22959,E22992,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,767,32, -> ,E22993,E23024,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,768,22, -> ,E23025,E23046,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.16
+An_Windows_Log_20261127_201830,769,23, -> ,E23047,E23069,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.27
+An_Windows_Log_20261127_201830,770,16, -> ,E23070,E23085,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.29
+An_Windows_Log_20261127_201830,771,24, -> ,E23086,E23109,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,772,35, -> ,E23110,E23144,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,773,34, -> ,E23145,E23178,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,774,34, -> ,E23179,E23212,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,775,34, -> ,E23213,E23246,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,776,32, -> ,E23247,E23278,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.8
+An_Windows_Log_20261127_201830,777,34, -> ,E23279,E23312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.76
+An_Windows_Log_20261127_201830,778,34, -> ,E23313,E23346,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,779,34, -> ,E23347,E23380,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,780,34, -> ,E23381,E23414,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,781,34, -> ,E23415,E23448,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,782,34, -> ,E23449,E23482,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,783,34, -> ,E23483,E23516,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,784,34, -> ,E23517,E23550,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,785,34, -> ,E23551,E23584,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,786,32, -> ,E23585,E23616,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,787,33, -> ,E23617,E23649,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,788,32, -> ,E23650,E23681,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,789,34, -> ,E23682,E23715,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,790,31, -> ,E23716,E23746,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,791,27, -> ,E23747,E23773,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,792,27, -> ,E23774,E23800,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,4.91
+An_Windows_Log_20261127_201830,793,23, -> ,E23801,E23823,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,794,29, -> ,E23824,E23852,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.78
+An_Windows_Log_20261127_201830,795,31, -> ,E23853,E23883,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.69
+An_Windows_Log_20261127_201830,796,34, -> ,E23884,E23917,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,797,31, -> ,E23918,E23948,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,798,35, -> ,E23949,E23983,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,799,34, -> ,E23984,E24017,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,800,34, -> ,E24018,E24051,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,801,34, -> ,E24052,E24085,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,802,34, -> ,E24086,E24119,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,803,33, -> ,E24120,E24152,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,5.03
+An_Windows_Log_20261127_201830,804,29, -> ,E24153,E24181,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.79
+An_Windows_Log_20261127_201830,805,27, -> ,E24182,E24208,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,806,35, -> ,E24209,E24243,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.82
+An_Windows_Log_20261127_201830,807,34, -> ,E24244,E24277,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,808,27, -> ,E24278,E24304,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,809,32, -> ,E24305,E24336,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.91
+An_Windows_Log_20261127_201830,810,34, -> ,E24337,E24370,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,811,33, -> ,E24371,E24403,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,812,34, -> ,E24404,E24437,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.76
+An_Windows_Log_20261127_201830,813,34, -> ,E24438,E24471,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,814,34, -> ,E24472,E24505,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,815,34, -> ,E24506,E24539,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,816,34, -> ,E24540,E24573,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,817,34, -> ,E24574,E24607,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,818,34, -> ,E24608,E24641,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,819,34, -> ,E24642,E24675,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,820,34, -> ,E24676,E24709,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,821,34, -> ,E24710,E24743,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,822,34, -> ,E24744,E24777,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,823,34, -> ,E24778,E24811,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,824,34, -> ,E24812,E24845,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,825,34, -> ,E24846,E24879,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.78
+An_Windows_Log_20261127_201830,826,34, -> ,E24880,E24913,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,827,30, -> ,E24914,E24943,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,828,31, -> ,E24944,E24974,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.83
+An_Windows_Log_20261127_201830,829,34, -> ,E24975,E25008,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,830,31, -> ,E25009,E25039,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,831,35, -> ,E25040,E25074,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,832,34, -> ,E25075,E25108,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.88
+An_Windows_Log_20261127_201830,833,34, -> ,E25109,E25142,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,834,34, -> ,E25143,E25176,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,835,34, -> ,E25177,E25210,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,836,34, -> ,E25211,E25244,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,837,34, -> ,E25245,E25278,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,838,34, -> ,E25279,E25312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,839,33, -> ,E25313,E25345,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,840,34, -> ,E25346,E25379,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,841,34, -> ,E25380,E25413,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,842,34, -> ,E25414,E25447,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,843,34, -> ,E25448,E25481,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,844,34, -> ,E25482,E25515,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,845,34, -> ,E25516,E25549,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,846,34, -> ,E25550,E25583,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,847,34, -> ,E25584,E25617,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,848,34, -> ,E25618,E25651,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,849,34, -> ,E25652,E25685,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,850,32, -> ,E25686,E25717,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,851,34, -> ,E25718,E25751,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,852,31, -> ,E25752,E25782,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.84
+An_Windows_Log_20261127_201830,853,25, -> ,E25783,E25807,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,854,35, -> ,E25808,E25842,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,855,34, -> ,E25843,E25876,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,856,34, -> ,E25877,E25910,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,857,34, -> ,E25911,E25944,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.92
+An_Windows_Log_20261127_201830,858,27, -> ,E25945,E25971,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.82
+An_Windows_Log_20261127_201830,859,34, -> ,E25972,E26005,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,860,34, -> ,E26006,E26039,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,861,34, -> ,E26040,E26073,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,862,34, -> ,E26074,E26107,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,863,34, -> ,E26108,E26141,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,864,34, -> ,E26142,E26175,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,865,34, -> ,E26176,E26209,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,866,34, -> ,E26210,E26243,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,867,34, -> ,E26244,E26277,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,868,33, -> ,E26278,E26310,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.92
+An_Windows_Log_20261127_201830,869,34, -> ,E26311,E26344,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,870,34, -> ,E26345,E26378,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,871,34, -> ,E26379,E26412,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,872,31, -> ,E26413,E26443,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,873,33, -> ,E26444,E26476,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,874,34, -> ,E26477,E26510,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,875,28, -> ,E26511,E26538,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.59
+An_Windows_Log_20261127_201830,876,34, -> ,E26539,E26572,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,877,33, -> ,E26573,E26605,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tất cả các sự kiện đều là đăng nhập thành công.",4.96
+An_Windows_Log_20261127_201830,878,30, -> ,E26606,E26635,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.81
+An_Windows_Log_20261127_201830,879,34, -> ,E26636,E26669,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,880,34, -> ,E26670,E26703,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,881,34, -> ,E26704,E26737,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,882,30, -> ,E26738,E26767,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào cho thấy có dò mật khẩu, đăng nhập thành công sau chuỗi >=3 lần 4625, tạo tài khoản backdoor / leo thang, thực thi mã độc / C2, trinh sát, xoá dấu vết, service đáng ngờ, tạo/bật tài khoản, scheduled task của Microsoft/phần mềm cập nhật. Tuy nhiên, có nhiều sự kiện cho thấy có đăng nhập thành công, đặc quyền đặc biệt được gán khi đăng nhập, và nhiều tài khoản đăng nhập mạng từ IP nội bộ. Do đó, kết luận là hoạt động bình thường.",7.01
+An_Windows_Log_20261127_201830,883,27, -> ,E26768,E26794,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,884,33, -> ,E26795,E26827,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,885,34, -> ,E26828,E26861,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,886,30, -> ,E26862,E26891,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,887,34, -> ,E26892,E26925,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,888,34, -> ,E26926,E26959,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,889,34, -> ,E26960,E26993,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,890,33, -> ,E26994,E27026,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,891,33, -> ,E27027,E27059,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,892,33, -> ,E27060,E27092,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,5.0
+An_Windows_Log_20261127_201830,893,32, -> ,E27093,E27124,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.89
+An_Windows_Log_20261127_201830,894,34, -> ,E27125,E27158,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,895,28, -> ,E27159,E27186,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào được phát hiện trong dữ liệu.",4.73
+An_Windows_Log_20261127_201830,896,35, -> ,E27187,E27221,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,897,34, -> ,E27222,E27255,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.86
+An_Windows_Log_20261127_201830,898,34, -> ,E27256,E27289,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,899,34, -> ,E27290,E27323,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,900,30, -> ,E27324,E27353,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.77
+An_Windows_Log_20261127_201830,901,34, -> ,E27354,E27387,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,902,34, -> ,E27388,E27421,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,903,33, -> ,E27422,E27454,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,904,34, -> ,E27455,E27488,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,905,30, -> ,E27489,E27518,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.82
+An_Windows_Log_20261127_201830,906,34, -> ,E27519,E27552,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,907,32, -> ,E27553,E27584,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,908,34, -> ,E27585,E27618,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.79
+An_Windows_Log_20261127_201830,909,34, -> ,E27619,E27652,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.82
+An_Windows_Log_20261127_201830,910,34, -> ,E27653,E27686,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,911,34, -> ,E27687,E27720,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,912,30, -> ,E27721,E27750,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.67
+An_Windows_Log_20261127_201830,913,34, -> ,E27751,E27784,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,914,33, -> ,E27785,E27817,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.84
+An_Windows_Log_20261127_201830,915,34, -> ,E27818,E27851,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,916,34, -> ,E27852,E27885,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,917,34, -> ,E27886,E27919,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách sự kiện.",4.88
+An_Windows_Log_20261127_201830,918,34, -> ,E27920,E27953,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,919,34, -> ,E27954,E27987,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,920,34, -> ,E27988,E28021,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,921,29, -> ,E28022,E28050,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.88
+An_Windows_Log_20261127_201830,922,30, -> ,E28051,E28080,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.95
+An_Windows_Log_20261127_201830,923,29, -> ,E28081,E28109,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,924,32, -> ,E28110,E28141,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.68
+An_Windows_Log_20261127_201830,925,34, -> ,E28142,E28175,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.85
+An_Windows_Log_20261127_201830,926,34, -> ,E28176,E28209,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,927,34, -> ,E28210,E28243,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,928,26, -> ,E28244,E28269,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.9
+An_Windows_Log_20261127_201830,929,24, -> ,E28270,E28293,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,930,29, -> ,E28294,E28322,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.9
+An_Windows_Log_20261127_201830,931,34, -> ,E28323,E28356,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,932,34, -> ,E28357,E28390,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,933,34, -> ,E28391,E28424,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,934,34, -> ,E28425,E28458,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,935,34, -> ,E28459,E28492,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,936,34, -> ,E28493,E28526,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,937,33, -> ,E28527,E28559,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,938,33, -> ,E28560,E28592,NORMAL,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tất cả các sự kiện đều là đăng nhập thành công.",4.94
+An_Windows_Log_20261127_201830,939,30, -> ,E28593,E28622,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.86
+An_Windows_Log_20261127_201830,940,34, -> ,E28623,E28656,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,941,34, -> ,E28657,E28690,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.44
+An_Windows_Log_20261127_201830,942,34, -> ,E28691,E28724,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,943,34, -> ,E28725,E28758,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,944,34, -> ,E28759,E28792,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.72
+An_Windows_Log_20261127_201830,945,34, -> ,E28793,E28826,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,946,34, -> ,E28827,E28860,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,947,34, -> ,E28861,E28894,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,948,34, -> ,E28895,E28928,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,949,34, -> ,E28929,E28962,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,950,34, -> ,E28963,E28996,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.5
+An_Windows_Log_20261127_201830,951,34, -> ,E28997,E29030,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.73
+An_Windows_Log_20261127_201830,952,34, -> ,E29031,E29064,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,953,34, -> ,E29065,E29098,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,954,34, -> ,E29099,E29132,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,955,34, -> ,E29133,E29166,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,956,32, -> ,E29167,E29198,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.91
+An_Windows_Log_20261127_201830,957,35, -> ,E29199,E29233,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,4.88
+An_Windows_Log_20261127_201830,958,34, -> ,E29234,E29267,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,959,21, -> ,E29268,E29288,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.04
+An_Windows_Log_20261127_201830,960,27, -> ,E29289,E29315,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.94
+An_Windows_Log_20261127_201830,961,27, -> ,E29316,E29342,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,3.86
+An_Windows_Log_20261127_201830,962,21, -> ,E29343,E29363,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,5.04
+An_Windows_Log_20261127_201830,963,33, -> ,E29364,E29396,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.8
+An_Windows_Log_20261127_201830,964,34, -> ,E29397,E29430,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.7
+An_Windows_Log_20261127_201830,965,34, -> ,E29431,E29464,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,966,34, -> ,E29465,E29498,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.71
+An_Windows_Log_20261127_201830,967,30, -> ,E29499,E29528,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.61
+An_Windows_Log_20261127_201830,968,31, -> ,E29529,E29559,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,969,34, -> ,E29560,E29593,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,970,31, -> ,E29594,E29624,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.84
+An_Windows_Log_20261127_201830,971,34, -> ,E29625,E29658,UNKNOWN,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách sự kiện.",4.92
+An_Windows_Log_20261127_201830,972,34, -> ,E29659,E29692,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.65
+An_Windows_Log_20261127_201830,973,34, -> ,E29693,E29726,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,974,34, -> ,E29727,E29760,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,975,31, -> ,E29761,E29791,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,976,34, -> ,E29792,E29825,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,977,34, -> ,E29826,E29859,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,978,34, -> ,E29860,E29893,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.34
+An_Windows_Log_20261127_201830,979,33, -> ,E29894,E29926,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,980,34, -> ,E29927,E29960,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,981,33, -> ,E29961,E29993,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,982,34, -> ,E29994,E30027,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,983,34, -> ,E30028,E30061,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.29
+An_Windows_Log_20261127_201830,984,34, -> ,E30062,E30095,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,985,34, -> ,E30096,E30129,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,986,34, -> ,E30130,E30163,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,987,34, -> ,E30164,E30197,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,988,34, -> ,E30198,E30231,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,989,34, -> ,E30232,E30265,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,990,34, -> ,E30266,E30299,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,991,34, -> ,E30300,E30333,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,992,34, -> ,E30334,E30367,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,993,29, -> ,E30368,E30396,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.57
+An_Windows_Log_20261127_201830,994,35, -> ,E30397,E30431,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,995,34, -> ,E30432,E30465,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,996,31, -> ,E30466,E30496,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,997,35, -> ,E30497,E30531,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.74
+An_Windows_Log_20261127_201830,998,34, -> ,E30532,E30565,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.56
+An_Windows_Log_20261127_201830,999,34, -> ,E30566,E30599,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,1000,34, -> ,E30600,E30633,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.81
+An_Windows_Log_20261127_201830,1001,24, -> ,E30634,E30657,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hoạt động tấn công.,4.77
+An_Windows_Log_20261127_201830,1002,26, -> ,E30658,E30683,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.9
+An_Windows_Log_20261127_201830,1003,34, -> ,E30684,E30717,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.9
+An_Windows_Log_20261127_201830,1004,34, -> ,E30718,E30751,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,1005,34, -> ,E30752,E30785,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.58
+An_Windows_Log_20261127_201830,1006,34, -> ,E30786,E30819,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,1007,34, -> ,E30820,E30853,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,1008,34, -> ,E30854,E30887,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,1009,34, -> ,E30888,E30921,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,1010,32, -> ,E30922,E30953,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,1011,28, -> ,E30954,E30981,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.55
+An_Windows_Log_20261127_201830,1012,27, -> ,E30982,E31008,NORMAL,0,,,"Dựa trên thống kê, không có dấu hiệu tấn công nào trong danh sách các sự kiện.",4.81
+An_Windows_Log_20261127_201830,1013,31, -> ,E31009,E31039,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.64
+An_Windows_Log_20261127_201830,1014,34, -> ,E31040,E31073,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,1015,32, -> ,E31074,E31105,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,1016,26, -> ,E31106,E31131,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,1017,31, -> ,E31132,E31162,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,1018,34, -> ,E31163,E31196,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,1019,34, -> ,E31197,E31230,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1020,34, -> ,E31231,E31264,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1021,33, -> ,E31265,E31297,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,1022,34, -> ,E31298,E31331,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,1023,34, -> ,E31332,E31365,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1024,34, -> ,E31366,E31399,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1025,34, -> ,E31400,E31433,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1026,34, -> ,E31434,E31467,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,1027,34, -> ,E31468,E31501,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1028,34, -> ,E31502,E31535,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1029,34, -> ,E31536,E31569,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,1030,34, -> ,E31570,E31603,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1031,34, -> ,E31604,E31637,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1032,34, -> ,E31638,E31671,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,1033,34, -> ,E31672,E31705,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,1034,34, -> ,E31706,E31739,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.32
+An_Windows_Log_20261127_201830,1035,34, -> ,E31740,E31773,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1036,34, -> ,E31774,E31807,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,1037,34, -> ,E31808,E31841,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,1038,33, -> ,E31842,E31874,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,1039,33, -> ,E31875,E31907,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,1040,34, -> ,E31908,E31941,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.92
+An_Windows_Log_20261127_201830,1041,34, -> ,E31942,E31975,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.79
+An_Windows_Log_20261127_201830,1042,34, -> ,E31976,E32009,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.91
+An_Windows_Log_20261127_201830,1043,34, -> ,E32010,E32043,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,1044,34, -> ,E32044,E32077,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,1045,33, -> ,E32078,E32110,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.98
+An_Windows_Log_20261127_201830,1046,34, -> ,E32111,E32144,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.73
+An_Windows_Log_20261127_201830,1047,34, -> ,E32145,E32178,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.36
+An_Windows_Log_20261127_201830,1048,34, -> ,E32179,E32212,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,1049,34, -> ,E32213,E32246,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,1050,34, -> ,E32247,E32280,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1051,32, -> ,E32281,E32312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,1052,34, -> ,E32313,E32346,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,1053,34, -> ,E32347,E32380,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1054,34, -> ,E32381,E32414,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.39
+An_Windows_Log_20261127_201830,1055,34, -> ,E32415,E32448,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1056,34, -> ,E32449,E32482,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1057,34, -> ,E32483,E32516,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,1058,34, -> ,E32517,E32550,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.42
+An_Windows_Log_20261127_201830,1059,34, -> ,E32551,E32584,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.76
+An_Windows_Log_20261127_201830,1060,34, -> ,E32585,E32618,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.69
+An_Windows_Log_20261127_201830,1061,30, -> ,E32619,E32648,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.73
+An_Windows_Log_20261127_201830,1062,32, -> ,E32649,E32680,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,1063,34, -> ,E32681,E32714,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.61
+An_Windows_Log_20261127_201830,1064,34, -> ,E32715,E32748,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1065,34, -> ,E32749,E32782,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1066,29, -> ,E32783,E32811,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.78
+An_Windows_Log_20261127_201830,1067,27, -> ,E32812,E32838,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các dấu hiệu tấn công hoặc hoạt động bình thường.,4.77
+An_Windows_Log_20261127_201830,1068,32, -> ,E32839,E32870,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,5.02
+An_Windows_Log_20261127_201830,1069,30, -> ,E32871,E32900,UNKNOWN,0,,,"Danh sách các sự kiện 4799 liên tục xuất hiện trong thời gian ngắn, cho thấy một số lượng lớn thành viên được thêm vào nhóm Administrators từ nhiều tiến trình khác nhau.",5.46
+An_Windows_Log_20261127_201830,1070,30, -> ,E32901,E32930,UNKNOWN,0,,,"Danh sách các sự kiện 4799 liên tục xuất hiện trong thời gian ngắn, cho thấy một số lượng lớn tài khoản được thêm vào nhóm Administrators từ nhiều tiến trình khác nhau.",5.48
+An_Windows_Log_20261127_201830,1071,30, -> ,E32931,E32960,NORMAL,0,,,Danh sách 30 sự kiện Security Auditing liên quan đến việc liệt kê thành viên của nhóm Administrators trên máy tính DESKTOP-211A9TS. Các sự kiện này cho thấy rằng tài khoản DESKTOP-211A9TS đã được thêm vào nhóm Administrators.,5.78
+An_Windows_Log_20261127_201830,1072,28, -> ,E32961,E32988,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.83
+An_Windows_Log_20261127_201830,1073,30, -> ,E32989,E33018,UNKNOWN,0,,,"Danh sách các sự kiện 4799 liên tục xuất hiện trong thời gian ngắn, cho thấy một số lượng lớn tài khoản được thêm vào nhóm Administrators từ các tiến trình khác nhau.",5.68
+An_Windows_Log_20261127_201830,1074,30, -> ,E33019,E33048,UNKNOWN,0,,,"Danh sách các sự kiện 4799 liên tục xuất hiện trong thời gian ngắn, cho thấy một số lượng lớn tài khoản được thêm vào nhóm Administrators từ nhiều tiến trình khác nhau.",5.71
+An_Windows_Log_20261127_201830,1075,30, -> ,E33049,E33078,UNKNOWN,0,,,"Danh sách 30 sự kiện Security Auditing liên quan đến việc liệt kê thành viên của nhóm Administrators trên máy tính DESKTOP-211A9TS. Tuy nhiên, không có dấu hiệu tấn công nào trong danh sách các sự kiện này.",6.08
+An_Windows_Log_20261127_201830,1076,31, -> ,E33079,E33109,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,5.17
+An_Windows_Log_20261127_201830,1077,34, -> ,E33110,E33143,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.75
+An_Windows_Log_20261127_201830,1078,33, -> ,E33144,E33176,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.66
+An_Windows_Log_20261127_201830,1079,35, -> ,E33177,E33211,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,1080,34, -> ,E33212,E33245,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,1081,34, -> ,E33246,E33279,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,1082,33, -> ,E33280,E33312,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,1083,24, -> ,E33313,E33336,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,1084,31, -> ,E33337,E33367,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,1085,34, -> ,E33368,E33401,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong chuỗi sự kiện này.,4.61
+An_Windows_Log_20261127_201830,1086,34, -> ,E33402,E33435,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,1087,34, -> ,E33436,E33469,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1088,34, -> ,E33470,E33503,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1089,28, -> ,E33504,E33531,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,1090,29, -> ,E33532,E33560,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,1091,34, -> ,E33561,E33594,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.57
+An_Windows_Log_20261127_201830,1092,34, -> ,E33595,E33628,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,1093,34, -> ,E33629,E33662,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1094,30, -> ,E33663,E33692,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.59
+An_Windows_Log_20261127_201830,1095,30, -> ,E33693,E33722,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,1096,28, -> ,E33723,E33750,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,1097,34, -> ,E33751,E33784,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,1098,34, -> ,E33785,E33818,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1099,34, -> ,E33819,E33852,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1100,34, -> ,E33853,E33886,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,1101,34, -> ,E33887,E33920,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.32
+An_Windows_Log_20261127_201830,1102,34, -> ,E33921,E33954,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,1103,34, -> ,E33955,E33988,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1104,34, -> ,E33989,E34022,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1105,34, -> ,E34023,E34056,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.33
+An_Windows_Log_20261127_201830,1106,34, -> ,E34057,E34090,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.36
+An_Windows_Log_20261127_201830,1107,34, -> ,E34091,E34124,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,1108,34, -> ,E34125,E34158,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,1109,34, -> ,E34159,E34192,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.52
+An_Windows_Log_20261127_201830,1110,25, -> ,E34193,E34217,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.81
+An_Windows_Log_20261127_201830,1111,29, -> ,E34218,E34246,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.76
+An_Windows_Log_20261127_201830,1112,35, -> ,E34247,E34281,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.89
+An_Windows_Log_20261127_201830,1113,34, -> ,E34282,E34315,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.99
+An_Windows_Log_20261127_201830,1114,28, -> ,E34316,E34343,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.95
+An_Windows_Log_20261127_201830,1115,35, -> ,E34344,E34378,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.97
+An_Windows_Log_20261127_201830,1116,34, -> ,E34379,E34412,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,1117,34, -> ,E34413,E34446,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,1118,34, -> ,E34447,E34480,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.46
+An_Windows_Log_20261127_201830,1119,34, -> ,E34481,E34514,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,1120,34, -> ,E34515,E34548,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.45
+An_Windows_Log_20261127_201830,1121,34, -> ,E34549,E34582,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,1122,34, -> ,E34583,E34616,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.39
+An_Windows_Log_20261127_201830,1123,33, -> ,E34617,E34649,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.53
+An_Windows_Log_20261127_201830,1124,34, -> ,E34650,E34683,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.67
+An_Windows_Log_20261127_201830,1125,34, -> ,E34684,E34717,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1126,34, -> ,E34718,E34751,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.4
+An_Windows_Log_20261127_201830,1127,34, -> ,E34752,E34785,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,1128,34, -> ,E34786,E34819,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,1129,34, -> ,E34820,E34853,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,1130,34, -> ,E34854,E34887,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,1131,34, -> ,E34888,E34921,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1132,34, -> ,E34922,E34955,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.37
+An_Windows_Log_20261127_201830,1133,33, -> ,E34956,E34988,UNKNOWN,0,,,"Dựa trên thống kê, không có sự kiện nào có dấu hiệu tấn công. Tuy nhiên, có một sự kiện đăng nhập thành công (4624) ngay sau chuỗi >=3 lần 4625. Điều này có thể là một dấu hiệu của việc dò mật khẩu.",5.43
+An_Windows_Log_20261127_201830,1134,30, -> ,E34989,E35018,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.49
+An_Windows_Log_20261127_201830,1135,34, -> ,E35019,E35052,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.63
+An_Windows_Log_20261127_201830,1136,28, -> ,E35053,E35080,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.28
+An_Windows_Log_20261127_201830,1137,29, -> ,E35081,E35109,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công.,4.55
+An_Windows_Log_20261127_201830,1138,27, -> ,E35110,E35136,UNKNOWN,0,,,Dữ liệu không đủ căn cứ để kết luận về các hành vi tấn công mạng.,4.79
+An_Windows_Log_20261127_201830,1139,22, -> ,E35137,E35158,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.27
+An_Windows_Log_20261127_201830,1140,33, -> ,E35159,E35191,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,1141,34, -> ,E35192,E35225,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,1142,34, -> ,E35226,E35259,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.29
+An_Windows_Log_20261127_201830,1143,34, -> ,E35260,E35293,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.35
+An_Windows_Log_20261127_201830,1144,36, -> ,E35294,E35329,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.38
+An_Windows_Log_20261127_201830,1145,27, -> ,E35330,E35356,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.23
+An_Windows_Log_20261127_201830,1146,28, -> ,E35357,E35384,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.31
+An_Windows_Log_20261127_201830,1147,27, -> ,E35385,E35411,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.48
+An_Windows_Log_20261127_201830,1148,34, -> ,E35412,E35445,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.84
+An_Windows_Log_20261127_201830,1149,25, -> ,E35446,E35470,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.47
+An_Windows_Log_20261127_201830,1150,20, -> ,E35471,E35490,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.62
+An_Windows_Log_20261127_201830,1151,27, -> ,E35491,E35517,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,4.23
+An_Windows_Log_20261127_201830,1152,27, -> ,E35518,E35544,NORMAL,0,,,Không có dấu hiệu tấn công nào trong danh sách sự kiện.,4.05
+An_Windows_Log_20261127_201830,1153,26, -> ,E35545,E35570,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,3.96
+An_Windows_Log_20261127_201830,1154,28, -> ,E35571,E35598,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.51
+An_Windows_Log_20261127_201830,1155,34, -> ,E35599,E35632,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.77
+An_Windows_Log_20261127_201830,1156,31, -> ,E35633,E35663,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.55
+An_Windows_Log_20261127_201830,1157,34, -> ,E35664,E35697,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.68
+An_Windows_Log_20261127_201830,1158,31, -> ,E35698,E35728,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.41
+An_Windows_Log_20261127_201830,1159,27, -> ,E35729,E35755,UNKNOWN,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,4.43
+An_Windows_Log_20261127_201830,1160,3, -> ,E35756,E35758,NORMAL,0,,,Không có dấu hiệu tấn công nào trong dữ liệu.,1.88
