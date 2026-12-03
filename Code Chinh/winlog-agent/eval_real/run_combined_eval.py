@@ -34,7 +34,8 @@ from run_eval import ai_label_of, rule_labels, wilson  # noqa: E402
 
 CASES_DIR = HERE / "cases"
 FIELDS = ["tool", "case_id", "category", "ground_truth", "pred", "ai_only", "decision_source",
-          "risk_score", "stages", "seconds", "gpu_before", "gpu_after", "error", "noise_guidance", "prompt_fingerprint"]
+          "risk_score", "stages", "seconds", "gpu_before", "gpu_after", "error", "noise_guidance", "prompt_fingerprint",
+          "react_config"]  # react_config: "on/3" = bật ReAct, tối đa 3 lần gọi công cụ (prompt_fingerprint chỉ băm vòng 1)
 LABELS = {"ALERT", "NORMAL", "UNKNOWN", "REVIEW", "NOISE_ONLY", "ERROR"}
 MANUAL_MARKER = "<!-- VIET_TAY: phần từ dòng này trở xuống viết tay, chạy lại --report vẫn giữ nguyên -->"
 UNSCORED_CATS = ("insufficient_evidence", "unlabeled")
@@ -134,8 +135,10 @@ class GpuGuard:
             print(f"    [gpu] {t}°C sau lần gọi -> hạ ngưỡng chờ còn {self.limit}°C", flush=True)
 
     def install(self):
-        for name in ("analyze_batch", "verify_alert"):
-            fn = getattr(A, name)
+        # Canh nhiệt trước MỌI lần gọi mô hình: vòng 1, tự thẩm định cũ và từng lượt của vòng lặp ReAct (react_agent._ask)
+        import react_agent as R
+        for mod, name in ((A, "analyze_batch"), (A, "verify_alert"), (R, "_ask")):
+            fn = getattr(mod, name)
 
             def wrapped(*a, _fn=fn, **k):
                 self.wait()
@@ -143,7 +146,7 @@ class GpuGuard:
                     return _fn(*a, **k)
                 finally:
                     self.after()
-            setattr(A, name, wrapped)
+            setattr(mod, name, wrapped)
 
 
 def run(args) -> None:
@@ -168,9 +171,10 @@ def run(args) -> None:
         GpuGuard(args.gpu_limit).install()
     if not args.no_gpu_guard and any(t in ("qwen", "llama") for t in tools):
         log = open(HERE / f"gpu_log_{args.tag}.csv", "a", encoding="utf-8")
-        sampler = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,temperature.gpu,utilization.gpu",
+        sampler = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,temperature.gpu,utilization.gpu,memory.used",
                                     "--format=csv,noheader", "-l", "1"], stdout=log, stderr=subprocess.DEVNULL)
     guidance, fingerprint = os.getenv("NOISE_GUIDANCE", "1"), A.prompt_fingerprint()
+    react_config = f"{'on' if A.react_enabled() else 'off'}/{os.getenv('REACT_MAX_STEPS', '3')}"
     try:
         noise_only: dict[str, bool] = {}
         with open(out, "a", newline="", encoding="utf-8") as f:
@@ -181,8 +185,10 @@ def run(args) -> None:
                 for c in cases:
                     if (tool, c["case_id"]) in done:
                         continue
+                    ai = tool in ("qwen", "llama")
                     row = {k: "" for k in FIELDS} | {"tool": tool, **c, "noise_guidance": guidance,
-                                                     "prompt_fingerprint": fingerprint if tool in ("qwen", "llama") else ""}
+                                                     "prompt_fingerprint": fingerprint if ai else "",
+                                                     "react_config": react_config if ai else ""}
                     t0 = time.perf_counter()
                     try:
                         if noise_only.setdefault(c["case_id"],
@@ -261,6 +267,25 @@ def unscored_section(rows: list[dict], order: list[str], names: dict[str, str]) 
         md.append(f"| `{cid}` | {r0['category']} | {r0['ground_truth']} | "
                   + " | ".join(by.get((t, cid), "–") for t in order) + " |")
     return md
+
+
+def gpu_log_summary(text: str) -> dict | None:
+    """Tóm tắt gpu_log_<tag>.csv (nvidia-smi mỗi giây: thời điểm, nhiệt độ, % GPU, VRAM). Dòng cũ thiếu cột VRAM vẫn đọc."""
+    temps, utils, vram = [], [], []
+    for line in text.splitlines():
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) < 3 or not parts[1].replace(".", "", 1).isdigit():
+            continue
+        temps.append(float(parts[1]))
+        if (u := parts[2].removesuffix("%").strip()).isdigit():
+            utils.append(int(u))
+        if len(parts) > 3 and (m := parts[3].removesuffix("MiB").strip()).isdigit():
+            vram.append(int(m))
+    if not temps:
+        return None
+    return {"samples": len(temps), "temp_max": max(temps), "temp_mean": round(statistics.mean(temps), 1),
+            "sec_ge_60": sum(t >= 60 for t in temps), "util_mean": round(statistics.mean(utils), 1) if utils else "",
+            "vram_peak": max(vram) if vram else ""}
 
 
 def summary_table(rows: list[dict], order: list[str], names: dict[str, str]) -> tuple[list[str], dict[str, list]]:
@@ -394,12 +419,11 @@ def report(args) -> None:
     md += unscored_section(unscored, order, names)
 
     gpu = HERE / f"gpu_log_{args.tag}.csv"
-    if gpu.exists():
-        temps = [float(x.split(",")[1]) for x in gpu.read_text(encoding="utf-8").splitlines() if x.count(",") >= 2 and x.split(",")[1].strip().replace(".", "", 1).isdigit()]
-        if temps:
-            md += ["", "## 3c. Nhiệt độ GPU khi chạy mô hình", "",
-                   f"- Mẫu mỗi giây: {len(temps)} · cao nhất **{max(temps)}°C** · trung bình {statistics.mean(temps):.1f}°C · "
-                   f"số giây >= 60°C: {sum(t >= 60 for t in temps)}"]
+    if gpu.exists() and (g := gpu_log_summary(gpu.read_text(encoding="utf-8"))):
+        md += ["", "## 3c. Tài nguyên GPU khi chạy mô hình", "",
+               f"- Mẫu mỗi giây: {g['samples']} · nhiệt độ cao nhất **{g['temp_max']}°C**, trung bình {g['temp_mean']}°C · "
+               f"số giây >= 60°C: {g['sec_ge_60']} · GPU dùng trung bình {g['util_mean']}% · "
+               f"VRAM cao nhất {g['vram_peak'] if g['vram_peak'] != '' else 'không ghi'} MiB"]
     old = Path(args.md).read_text(encoding="utf-8") if Path(args.md).exists() else ""
     manual = old[old.index(MANUAL_MARKER):] if MANUAL_MARKER in old else ""  # phần viết tay: giữ nguyên
     Path(args.md).write_text("\n".join(md) + "\n" + ("\n" + manual if manual else ""), encoding="utf-8")

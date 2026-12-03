@@ -251,6 +251,20 @@ class FullLogRunnerTests(unittest.TestCase):
                 row = next(csv.DictReader(f))
         self.assertEqual("0", row["noise_guidance"])
         self.assertEqual(expected, row["prompt_fingerprint"])
+        self.assertEqual("on/3", row["react_config"])  # cấu hình ReAct ghi theo từng dòng (fingerprint chỉ băm vòng 1)
+
+    def test_gpu_guard_checks_temperature_before_every_react_turn(self):
+        import react_agent as R
+        waits, asked = [], []
+        with mock.patch.object(RCE.A, "analyze_batch", lambda *a, **k: None), \
+                mock.patch.object(RCE.A, "verify_alert", lambda *a, **k: None), \
+                mock.patch.object(R, "_ask", lambda *a, **k: asked.append(1)), \
+                mock.patch.object(RCE, "gpu_temp", lambda: waits.append(1) or 40):
+            RCE.GpuGuard(58).install()
+            R._ask("u", "m", [], None)
+            R._ask("u", "m", [], None)
+        self.assertEqual(2, len(asked))
+        self.assertGreaterEqual(len(waits), 2)  # mỗi lượt gọi mô hình trong ReAct đều qua bộ canh nhiệt
 
     def test_resume_refuses_old_header(self):
         with tempfile.TemporaryDirectory() as d:
@@ -353,6 +367,12 @@ class FullLogRunnerTests(unittest.TestCase):
         with mock.patch.object(RCE, "gpu_temp", lambda: next(temps)), mock.patch.object(RCE.time, "sleep", lambda s: None):
             with self.assertRaises(SystemExit):
                 RCE.GpuGuard(58).wait()
+
+    def test_gpu_log_summary_includes_vram(self):
+        text = ("2026/12/03 09:00:00.000, 50, 10 %, 900 MiB\n2026/12/03 09:00:01.000, 66, 95 %, 2650 MiB\n"
+                "2026/12/03 09:00:02.000, 61, 90 %\n")  # dòng cũ không có cột VRAM vẫn đọc được
+        self.assertEqual({"samples": 3, "temp_max": 66.0, "temp_mean": 59.0, "sec_ge_60": 2, "util_mean": 65.0,
+                          "vram_peak": 2650}, RCE.gpu_log_summary(text))
 
     def test_hayabusa_seconds_split_per_case(self):
         import run_hayabusa as RH

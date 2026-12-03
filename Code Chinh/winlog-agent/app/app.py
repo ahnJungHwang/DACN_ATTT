@@ -410,6 +410,8 @@ def ingest_logs(req: IngestRequest, request: Request):
     # In nhật ký điều tra ReAct Agent (Thought -> Action Tool Call -> Observation) ra Terminal & SIEM
     for b_item in result.get("batch_results", []):
         so = b_item.get("second_opinion", {})
+        if so.get("error") or so.get("method") == "error":  # vòng 2 lỗi: không để im lặng (lô vẫn giữ nhãn vòng 1)
+            print(f"    [ReAct LỖI] lô {b_item.get('batch')}: {so.get('error') or so.get('reason', '')}"[:220], flush=True)
         for r_step in so.get("react_trace", []):
             if r_step.get("step") in ("Action -> Observation", "Auto-Context"):
                 print(

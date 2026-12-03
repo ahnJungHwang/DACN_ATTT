@@ -11,7 +11,7 @@ Thư mục dự án sau khi đóng gói sẽ gồm các thành phần chính:
 ```text
 winlog-agent/
 ├── app/                             # 1. AI Server (FastAPI + Local SLM)
-│   └── app.py (+ app1/app2/app3/app_origin)   # API Server nhận log & phân tích
+│   └── app.py   # API Server nhận log & phân tích
 ├── core/
 │   ├── analyze.py                   # Reasoning Engine + Correlation Rules
 │   ├── evaluate.py                  # Đánh giá Benchmark Precision/Recall

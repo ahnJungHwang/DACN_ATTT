@@ -33,6 +33,6 @@ Bảng dưới đây dùng khi đọc các ghi chép cũ hơn (ví dụ nhật k
 | `run_server_https.bat`, `run_client.bat`, ... | `bat\run_server_https.bat`, `bat\run_client.bat`, ... |
 | `client_agent.ps1` | `ps1\client_agent.ps1` |
 | `analyze.py`, `evaluate.py`, `generate_*.py` | `core\analyze.py`, ... |
-| `app.py`, `app1.py`, ... | `app\app.py`, ... (chạy uvicorn với `--app-dir app`) |
+| `app.py` | `app\app.py`, ... (chạy uvicorn với `--app-dir app`) |
 | `siem.py`, `dashboard.py` | `web\backend\...` |
 | `web\index.html` | `web\frontend\index.html` |

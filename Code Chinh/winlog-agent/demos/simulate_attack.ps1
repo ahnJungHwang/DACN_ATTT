@@ -331,7 +331,7 @@ function Run-Demo10 {
 
     Write-Host '======================================================================' -ForegroundColor Green
     Write-Host ' [OK] HOAN TAT DEMO 10!' -ForegroundColor Green
-    Write-Host ' -> ReAct Agent tu dong giai ma Base64 va ket luan NORMAL (0 Bao Gia)!' -ForegroundColor Cyan
+    Write-Host ' -> Ky vong: NORMAL. ReAct chi chay khi vong 1 nghi ngo (ALERT / UNKNOWN); xem ket qua that tren Server / Telegram.' -ForegroundColor Cyan
     Write-Host '======================================================================' -ForegroundColor Green
 }
 

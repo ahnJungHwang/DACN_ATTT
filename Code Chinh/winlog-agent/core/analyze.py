@@ -1124,18 +1124,28 @@ def ground_verdict(verdict: BatchVerdict, batch: list[dict]) -> BatchVerdict:
     n_failed = sum(1 for e in batch if e["event_id"] == 4625)
     notes = []
     if n_failed < 3:
+        # Chỉ chặn kết luận dò / đoán mật khẩu. Không chặn chữ "password" chung chung: 4797 (dò tài khoản mật khẩu
+        # trống) hay 4738 (bỏ yêu cầu mật khẩu) không cần 4625.
         kept = [s for s in verdict.detected_stages
-                if not any(k in s.lower() for k in ("brute", "dò mật khẩu", "password"))]
+                if not any(k in s.lower() for k in BRUTE_STAGE_WORDS)]
         if len(kept) != len(verdict.detected_stages):
             notes.append(f"Loại bỏ kết luận 'dò mật khẩu' của AI vì lô chỉ có {n_failed} sự kiện 4625.")
             verdict.detected_stages = kept
             if not kept:
                 verdict.label = "NORMAL"
 
-    # Kết luận "trinh sát" phải có lệnh trinh sát thật trong lô
+    # Kết luận "trinh sát" phải có dấu vết trinh sát thật trong lô: lệnh trinh sát trong dòng lệnh / script (cả 400
+    # HostApplication, 4103 Payload), hoặc 4798/4799 do net / whoami / powershell / cmd / wmic gọi.
+    # Chỉ xét các sự kiện AI trích dẫn (không có trích dẫn thì cả lô): một 4799 do script quản trị chạy powershell
+    # nằm đâu đó trong lô không được dùng để giữ kết luận trinh sát AI rút ra từ sự kiện khác.
+    cited = [e for e in batch if e["event_ref"] in set(verdict.evidence_refs)] or batch
     has_recon = any(
-        k in ((e["data"].get("CommandLine") or "") + " " + (e["data"].get("ScriptBlockText") or "")).lower()
-        for e in batch for k in RECON_COMMANDS
+        k in " ".join(str(e["data"].get(f) or "") for f in RECON_TEXT_FIELDS).lower()
+        for e in cited for k in RECON_COMMANDS
+    ) or any(
+        e["event_id"] in (4798, 4799)
+        and (e["data"].get("CallerProcessName") or "").lower().rpartition("\\")[2] in RECON_TOOLS
+        for e in cited
     )
     if not has_recon:
         kept = [s for s in verdict.detected_stages
@@ -1157,6 +1167,10 @@ def ground_verdict(verdict: BatchVerdict, batch: list[dict]) -> BatchVerdict:
 
 RECON_COMMANDS = ("whoami", "net user", "net1 user", "net group", "net localgroup", "systeminfo",
                   "nltest", "net view", "quser", "query user", "tasklist", "get-aduser", "get-netdomain")
+RECON_TEXT_FIELDS = ("CommandLine", "ScriptBlockText", "HostApplication", "Payload", "ContextInfo")
+RECON_TOOLS = {"net.exe", "net1.exe", "whoami.exe", "powershell.exe", "pwsh.exe", "wmic.exe"}  # cmd không tự sinh 4798/4799
+BRUTE_STAGE_WORDS = ("brute", "dò mật khẩu", "đoán mật khẩu", "password guessing", "password spray", "spraying",
+                     "t1110", "failed logon")
 
 
 class SecondOpinion(BaseModel):
@@ -1170,6 +1184,10 @@ class SecondOpinion(BaseModel):
     reason: str = Field(min_length=1, description="Giải thích ngắn 1-2 câu")
 
 
+def react_enabled() -> bool:
+    return os.getenv("ENABLE_REACT_AGENT", "1") == "1"
+
+
 def verify_alert(
     batch: list[dict],
     verdict: dict,
@@ -1181,25 +1199,30 @@ def verify_alert(
     Khi AI phát hiện nghi vấn ALERT, kích hoạt ReAct Agent (Thought -> Action Tool Call -> Observation -> Final Verdict)
     sử dụng 3 công cụ: get_process_tree, get_logon_history, lookup_mitre_technique để tự điều tra ngữ cảnh trước khi kết luận.
     """
-    if os.getenv("ENABLE_REACT_AGENT", "1") == "1":
+    if react_enabled():
         try:
             try:
-                from core.react_agent import run_react_investigation
+                import react_agent as _react  # analyze.py được nạp từ core/ -> cùng module với test và app
             except ImportError:
-                from react_agent import run_react_investigation
-            keep, why, trace = run_react_investigation(
+                from core import react_agent as _react
+            keep, why, trace = _react.run_react_investigation(
                 batch=batch,
                 initial_verdict=verdict,
                 model=model,
                 ollama_url=OLLAMA_URL,
                 context_events=context_events or batch,
             )
-            verdict["react_trace"] = trace
+            final = trace[-1] if trace else {}
+            verdict.update(react_trace=trace, react_refs=final.get("malicious_event_refs", []),
+                           react_stages=final.get("detected_stages", []), second_opinion_method="react")
             return keep, why
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001 - ghi lại rồi dùng tự thẩm định cũ, không im lặng
+            verdict["react_error"] = f"{type(exc).__name__}: {exc}"[:300]
+            if verdict.get("label") != "ALERT":  # tự thẩm định cũ chỉ dành cho lô ALERT -> UNKNOWN giữ nguyên
+                raise ValueError(f"ReAct lỗi trên lô {verdict.get('label')}: {verdict['react_error']}") from exc
 
-    cited = [e for e in batch if e["event_ref"] in set(verdict.get("evidence_refs", []))] or batch
+    verdict["second_opinion_method"] = "self_check"
+    cited =[e for e in batch if e["event_ref"] in set(verdict.get("evidence_refs", []))] or batch
     schema = SecondOpinion.model_json_schema()
     # Prompt động: chỉ nhắc tới loại sự kiện mở rộng khi sự kiện được trích dẫn có loại đó
     cited_ids = {e["event_id"] for e in cited}
@@ -1477,6 +1500,49 @@ def resolve_case_dir(case_id: str, data_dir: Path | str | None = None) -> Path:
     return bases[0] / case_id if data_dir is not None else BASE / "data" / case_id
 
 
+def second_opinion_step(v: dict, batch: list[dict], model: str, events: list[dict], rule_findings: dict) -> dict | None:
+    """Vòng 2 cho MỘT lô (dùng chung cho analyze_case và core/local_benchmark.py để bộ đo chạy đúng đường của hệ thống).
+    Lô ALERT: điều tra để loại báo động giả. Lô UNKNOWN (chỉ khi bật ReAct): điều tra để kết luận thay vì bỏ lửng, nhờ đó
+    ReAct còn cứu được ca vòng 1 không chắc chắn (trước 03/12 chỉ chạy với ALERT -> chỉ gỡ được báo nhầm).
+    Quy tắc đổi nhãn (review 03/12):
+    - ReAct xác nhận -> chạy lại ground_verdict trên giai đoạn / bằng chứng của ReAct như vòng 1; qua được mới thành ALERT,
+      không qua thì giữ nguyên nhãn vòng 1 (kết luận của ReAct không có căn cứ).
+    - ReAct không chỉ ra được event_ref của lô (keep=None) hoặc lỗi -> giữ nguyên nhãn vòng 1.
+    - ReAct gỡ lô ALERT -> NORMAL nếu không có luật mạnh (như trước).
+    - ReAct gỡ lô UNKNOWN -> NORMAL chỉ khi luật không thấy tín hiệu nào; còn tín hiệu yếu thì giữ UNKNOWN để
+      combine_batch_results đưa vào REVIEW cho người xem (không để mô hình 3B tự đóng ca).
+    Sửa v tại chỗ; trả về thông tin vòng 2, hoặc None nếu lô không cần vòng 2."""
+    first = v["label"]
+    if first != "ALERT" and not (first == "UNKNOWN" and react_enabled()):
+        return None
+    try:
+        keep, why = verify_alert(batch, v, model, context_events=events)
+    except (requests.RequestException, ValueError) as exc:
+        keep, why = None, f"Không chạy được vòng điều tra ({exc}); giữ nguyên kết luận vòng 1."
+        v["second_opinion_method"] = "error"
+    so = {"first_label": first, "confirmed": keep, "reason": why, "method": v.get("second_opinion_method", ""),
+          "error": v.get("react_error", ""), "react_trace": v.get("react_trace", [])}
+    if so["method"] == "error" or keep is None:
+        return so
+    if keep:
+        stages = (v.get("react_stages") if first == "UNKNOWN" else v.get("detected_stages")) or v.get("react_stages") or []
+        refs = list(dict.fromkeys(v.get("evidence_refs", []) + v.get("react_refs", [])))[:30]
+        grounded = ground_verdict(BatchVerdict(detected_stages=list(stages)[:6], evidence_refs=refs, reason=why or "-",
+                                               label="ALERT", limitations=[]), batch)
+        if grounded.label != "ALERT":
+            so["confirmed"], so["grounding"] = None, list(grounded.limitations)
+            return so
+        v.update(label="ALERT", evidence_refs=grounded.evidence_refs, detected_stages=grounded.detected_stages,
+                 reason=why if first == "UNKNOWN" else f"{v.get('reason', '')} ({why})".strip())
+        return so
+    if rule_findings.get("strong_stages") or (first == "UNKNOWN" and rule_findings.get("stages")):
+        v["limitations"] = (list(v.get("limitations", [])) + [f"ReAct không thấy tấn công, nhưng luật có tín hiệu: {why}"])[-2:]
+        return so
+    v.update(label="NORMAL", detected_stages=[], evidence_refs=[])
+    v["limitations"] = (list(v.get("limitations", [])) + [f"ReAct điều tra: không thấy dấu hiệu tấn công. {why}"])[-2:]
+    return so
+
+
 def analyze_case(
     case_id: str,
     model_key: str = "qwen",
@@ -1567,23 +1633,12 @@ def analyze_case(
             errors.append(f"Batch {batch_number}: invalid output: {exc}")
 
     # Vòng điều tra ReAct & tự thẩm định: AI tự gọi Tool tra cứu ngữ cảnh (Process Tree, Logon History, MITRE) trước khi kết luận
+    # Lô ALERT: điều tra để loại báo động giả. Lô UNKNOWN (chỉ khi bật ReAct): điều tra để kết luận thay vì bỏ lửng,
+    # nhờ đó ReAct còn cứu được ca vòng 1 không chắc chắn (trước 03/12 chỉ chạy với ALERT -> chỉ gỡ được báo nhầm).
     for item in batch_results:
-        v = item["verdict"]
-        if v["label"] != "ALERT":
-            continue
-        batch = batches[item["batch"] - 1]
-        try:
-            keep, why = verify_alert(batch, v, model, context_events=events)
-        except (requests.RequestException, ValueError) as exc:
-            keep, why = True, f"Không chạy được vòng điều tra ReAct ({exc}); giữ nguyên kết luận."
-        item["second_opinion"] = {"confirmed": keep, "reason": why, "react_trace": v.get("react_trace", [])}
-        if keep:
-            v["reason"] = f"{v.get('reason', '')} ({why})".strip()
-        elif not rule_findings.get("strong_stages"):
-            v["label"] = "NORMAL"
-            v["detected_stages"] = []
-            v["evidence_refs"] = []
-            v["limitations"] = (list(v.get("limitations", [])) + [f"ReAct Agent bác bỏ báo động giả: {why}"])[-2:]
+        so = second_opinion_step(item["verdict"], batches[item["batch"] - 1], model, events, rule_findings)
+        if so:
+            item["second_opinion"] = so
 
     status, verdict = combine_batch_results(
         batch_results=batch_results,

@@ -2,9 +2,10 @@
 ReAct Agent (Reasoning + Acting) cho hệ thống WinLog AI SOC.
 
 Thay vì mô hình ngôn ngữ nhỏ (Qwen 2.5 / LLaMA 3.2) chỉ đọc log và phân loại 1 lượt (Single-pass),
-khi phát hiện dấu hiệu nghi vấn, Agent vận hành theo vòng lặp ReAct:
+khi vòng 1 kết luận ALERT hoặc UNKNOWN, Agent vận hành theo vòng lặp ReAct (tối đa REACT_MAX_STEPS lần gọi công cụ,
+mỗi lượt MỘT công cụ, kết quả được đưa lại cho lượt sau):
   1. Thought (Suy nghĩ): Phân tích điểm nghi vấn trong lô log và quyết định cần kiểm tra thêm ngữ cảnh gì.
-  2. Action (Gọi Tool): Chọn 1 đến 3 công cụ tra cứu ngữ cảnh nội bộ:
+  2. Action (Gọi Tool): Chọn MỘT công cụ tra cứu ngữ cảnh nội bộ, hoặc 'final' để kết luận:
      - get_process_tree(query): Truy vết quan hệ tiến trình cha -> tiến trình con, giải mã Base64 nếu là lệnh hợp lệ (VS Code / IDE / Windows).
      - get_logon_history(query): Tra cứu lịch sử đăng nhập thành công (4624), thất bại (4625), tường minh (4648) của User hoặc IP trong toàn bộ phiên.
      - lookup_mitre_technique(query): Tra cứu đặc tả kỹ thuật MITRE ATT&CK và bộ tiêu chí phân biệt Tấn công thật vs Báo động giả (Benign Baseline).
@@ -69,12 +70,58 @@ MITRE_KNOWLEDGE_BASE: dict[str, dict[str, str]] = {
         "true_positive": "Dùng certutil -urlcache -split -f http..., bitsadmin /transfer, mshta vbscript/http, rundll32 javascript để tải hoặc giải mã payload.",
         "false_positive": "Dùng certutil -hashfile để kiểm tra mã băm SHA256 của tệp nội bộ mà không tải từ URL bên ngoài.",
     },
+    "T1069": {
+        "name": "Account / Permission Groups Discovery (T1087 / T1069)",
+        "event_ids": "4798, 4799, 4688, 4104",
+        "true_positive": "net.exe / net1.exe / whoami / PowerShell / cmd / wmic liệt kê tài khoản hoặc nhóm đặc quyền "
+                         "(net localgroup administrators, whoami /groups), kể cả khi đứng một mình.",
+        "false_positive": "Dịch vụ Windows nằm ngay trong C:\\Windows\\System32 (svchost, LogonUI) hoặc phần mềm cài trong "
+                          "Program Files liệt kê nhóm khi khởi động / đăng nhập.",
+    },
+    "T1569.002": {
+        "name": "Lateral Movement: Service Execution / Remote Services (T1569.002 / T1021)",
+        "event_ids": "7045, 4624 (LogonType 3), 4648, 4688",
+        "true_positive": "Dịch vụ mới tên ngẫu nhiên hoặc ImagePath là cmd / powershell / file trong ADMIN$ (kiểu PsExec), "
+                         "kèm đăng nhập mạng LogonType 3 hoặc 4648 dùng thông tin xác thực khác.",
+        "false_positive": "Trình cài đặt phần mềm có chữ ký tạo dịch vụ trỏ vào Program Files.",
+    },
+    "T1053.005": {
+        "name": "Scheduled Task (T1053.005)",
+        "event_ids": "4698, 4688",
+        "true_positive": "schtasks /create hoặc 4698 có lệnh chạy powershell -enc / cmd / file trong Temp, Public, AppData.",
+        "false_positive": "Tác vụ cập nhật của Microsoft, Google, Adobe trỏ vào Program Files.",
+    },
+    "T1070.001": {
+        "name": "Indicator Removal: Clear Windows Event Logs (T1070.001)",
+        "event_ids": "1102, 104, 4688",
+        "true_positive": "Sự kiện 1102 / 104, hoặc lệnh wevtutil cl, Clear-EventLog.",
+        "false_positive": "Gần như không có: xoá nhật ký luôn cần quản trị viên xác nhận.",
+    },
 }
+# "true_positive" / "false_positive" là TIÊU CHÍ DO NHÓM SOẠN dựa trên tài liệu MITRE ATT&CK và Microsoft, không phải nội
+# dung gốc của MITRE -> tool ghi rõ điều này để không trình bày nhầm là tri thức chuẩn.
 
 
 # ==============================================================================
 # 3 CÔNG CỤ ĐIỀU TRA NGỮ CẢNH CỦA REACT AGENT (CONTEXT INVESTIGATION TOOLS)
 # ==============================================================================
+_WRAPPED_CALL = re.compile(r"^\s*(?:get_process_tree|get_logon_history|lookup_mitre_technique)\s*\((.*)\)\s*$", re.S)
+
+
+def clean_query(query: str) -> str:
+    """Mô hình 3B hay ghi cả cú pháp hàm vào query ('get_process_tree('x.exe')') -> chỉ giữ giá trị cần tìm."""
+    q = (query or "").strip()
+    m = _WRAPPED_CALL.match(q)
+    if m:
+        q = m.group(1).strip()
+    return q.strip("'\" ")
+
+
+def _tokens(query: str) -> list[str]:
+    """Tách query thành từ khoá (bỏ dấu phẩy, gạch chéo, ngoặc...), vd '4624, 4625, 4648' -> ['4624', '4625', '4648']."""
+    return [t for t in re.split(r"[\s,;/|()'\"]+", (query or "").lower()) if len(t) > 2]
+
+
 def tool_get_process_tree(query: str, all_events: list[dict]) -> str:
     """
     Tool 1: Truy vết lịch sử tiến trình cha -> tiến trình con (Event 4688 & 4104).
@@ -92,8 +139,8 @@ def tool_get_process_tree(query: str, all_events: list[dict]) -> str:
         child = data.get("NewProcessName") or data.get("ProcessName") or data.get("ServiceName") or "PowerShell/Script"
         cmd = data.get("CommandLine") or data.get("ScriptBlockText") or data.get("ImagePath") or ""
         user = data.get("SubjectUserName") or data.get("TargetUserName") or "-"
-        blob = f"{parent} {child} {cmd} {user} {e.get('event_ref', '')}".lower()
-        if not q or q in blob or any(tok in blob for tok in q.split() if len(tok) > 2):
+        blob = f"{parent} {child} {cmd} {user} {e.get('event_ref', '')} {e.get('event_id', '')}".lower()
+        if not q or q in blob or any(tok in blob for tok in _tokens(q)):
             # Tự động giải mã Base64 nếu có -enc / -EncodedCommand
             decoded_note = ""
             b64_match = re.search(r"(?:-enc|-encodedcommand)\s+([A-Za-z0-9+/=]{16,})", cmd, re.IGNORECASE)
@@ -161,7 +208,7 @@ def tool_get_logon_history(query: str, all_events: list[dict]) -> str:
             u_stat["other"] += 1
 
         blob = f"{user} {ip} {proc} {eid}".lower()
-        if not q or q in blob:
+        if not q or q in blob or any(tok in blob for tok in _tokens(q)):
             details.append(
                 f"- {e.get('event_ref')} [ID {eid}]: User='{user}' | LogonType={ltype} | IP={ip} | Process={proc}"
             )
@@ -190,72 +237,53 @@ def tool_lookup_mitre_technique(query: str) -> str:
         if not q or tech_id.lower() in q or any(w in blob for w in q.split() if len(w) > 2):
             matches.append(
                 f"  • [{tech_id}] {info['name']} (Event ID: {info['event_ids']})\n"
-                f"    - Dấu hiệu TẤN CÔNG THẬT: {info['true_positive']}\n"
-                f"    - Dấu hiệu BÌNH THƯỜNG (Tránh báo giả): {info['false_positive']}"
+                f"    - Tiêu chí TẤN CÔNG (nhóm soạn): {info['true_positive']}\n"
+                f"    - Tiêu chí BÌNH THƯỜNG (nhóm soạn): {info['false_positive']}"
             )
 
     if not matches:
-        # Trả về 3 kỹ thuật phổ biến nhất nếu từ khóa chung chung
-        for tid in ("T1059.001", "T1003", "T1110"):
-            info = MITRE_KNOWLEDGE_BASE[tid]
-            matches.append(
-                f"  • [{tid}] {info['name']}:\n"
-                f"    - Tấn công thật: {info['true_positive']}\n"
-                f"    - Bình thường (Tránh báo giả): {info['false_positive']}"
-            )
+        return (f"Observation [lookup_mitre_technique(query='{query}')]: không có kỹ thuật nào khớp trong bộ tra cứu "
+                f"cục bộ ({', '.join(MITRE_KNOWLEDGE_BASE)}).")
 
     return f"Observation [lookup_mitre_technique(query='{query}')]:\n" + "\n".join(matches[:3])
 
 
 # ==============================================================================
-# SCHEMA VÀ VÒNG LẶP SUY LUẬN REACT (THOUGHT -> ACTION -> OBSERVATION -> VERDICT)
+# SCHEMA VÀ VÒNG LẶP REACT THẬT: THOUGHT -> ACTION -> OBSERVATION -> ... -> FINAL
 # ==============================================================================
-class ReActToolCall(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    tool_name: Literal["get_process_tree", "get_logon_history", "lookup_mitre_technique"] = Field(
-        description="Tên công cụ cần gọi để xác minh ngữ cảnh"
-    )
-    query: str = Field(
-        description="Tham số truy vấn (ví dụ: tên tiến trình 'powershell.exe', tên user, hoặc mã MITRE 'T1059.001')"
-    )
+TOOL_NAMES = ("get_process_tree", "get_logon_history", "lookup_mitre_technique")
+REACT_MAX_STEPS = int(os.getenv("REACT_MAX_STEPS", "3"))
+# Giữ model trong VRAM giữa các lượt của CÙNG một cuộc điều tra (nhiều lượt liên tiếp); analyze_batch vẫn nhả model.
+REACT_KEEP_ALIVE = os.getenv("REACT_KEEP_ALIVE", "1m")
 
 
-class ReActPlan(BaseModel):
-    """Bước 1 của ReAct: AI suy nghĩ (Thought) và chọn công cụ điều tra (Action)."""
+class ReActStep(BaseModel):
+    """Một lượt ReAct: suy nghĩ rồi chọn MỘT hành động (gọi 1 công cụ, hoặc 'final' để kết luận)."""
     model_config = ConfigDict(extra="forbid")
-    thought: str = Field(
-        min_length=1,
-        description="Suy nghĩ của Agent: Điểm nào trong lô log đang gây nghi ngờ và tại sao cần gọi công cụ để kiểm tra thêm?",
+    thought: str = Field(min_length=1, description="Điều gì còn nghi vấn và vì sao chọn hành động này")
+    action: Literal["get_process_tree", "get_logon_history", "lookup_mitre_technique", "final"] = Field(
+        description="Tên công cụ cần gọi, hoặc 'final' khi đã đủ bằng chứng để kết luận"
     )
-    actions: list[ReActToolCall] = Field(
-        min_length=1,
-        max_length=3,
-        description="Danh sách 1-3 công cụ cần gọi để tra cứu ngữ cảnh trước khi kết luận",
-    )
+    query: str = Field(description="Tham số cho công cụ (tên tiến trình, user, IP, mã MITRE); để trống nếu 'final'")
+    keep_alert: bool = Field(description="Chỉ dùng khi action='final': True nếu là tấn công thật")
+    malicious_event_refs: list[str] = Field(max_length=30, description="Chỉ dùng khi 'final': event_ref độc hại")
+    detected_stages: list[str] = Field(max_length=6, description="Chỉ dùng khi 'final': giai đoạn / mã MITRE")
+    final_reason: str = Field(description="Chỉ dùng khi 'final': kết luận 1-2 câu tiếng Việt")
 
 
 class ReActFinalDecision(BaseModel):
-    """Bước 2 của ReAct: Sau khi đọc Observation từ các Tool, AI đưa ra kết luận cuối cùng."""
+    """Lượt cuối bắt buộc kết luận (đã dùng hết số lần gọi công cụ)."""
     model_config = ConfigDict(extra="forbid")
-    thought_after_observation: str = Field(
-        min_length=1,
-        description="Suy luận của Agent sau khi đối chiếu kết quả từ các công cụ (Observation)",
-    )
-    keep_alert: bool = Field(
-        description="True nếu xác nhận có hành vi tấn công thật sự; False nếu là hoạt động hệ thống/người dùng bình thường (báo động giả)"
-    )
-    malicious_event_refs: list[str] = Field(
-        max_length=30,
-        description="Danh sách mã event_ref thực sự độc hại (để trống [] nếu keep_alert=False)",
-    )
-    final_reason: str = Field(
-        min_length=1,
-        description="Kết luận điều tra ngắn gọn 1-2 câu bằng tiếng Việt",
-    )
+    thought: str = Field(min_length=1, description="Suy luận sau khi đối chiếu các quan sát")
+    keep_alert: bool = Field(description="True nếu xác nhận tấn công thật; False nếu là hoạt động bình thường")
+    malicious_event_refs: list[str] = Field(max_length=30, description="event_ref thực sự độc hại ([] nếu False)")
+    detected_stages: list[str] = Field(max_length=6, description="Giai đoạn tấn công / mã MITRE ([] nếu False)")
+    final_reason: str = Field(min_length=1, description="Kết luận điều tra ngắn gọn 1-2 câu bằng tiếng Việt")
 
 
 def execute_tool_call(tool_name: str, query: str, all_events: list[dict]) -> str:
     """Thực thi công cụ do ReAct Agent yêu cầu và trả về Observation."""
+    query = clean_query(query)
     if tool_name == "get_process_tree":
         return tool_get_process_tree(query, all_events)
     if tool_name == "get_logon_history":
@@ -265,158 +293,110 @@ def execute_tool_call(tool_name: str, query: str, all_events: list[dict]) -> str
     return f"Observation: Công cụ '{tool_name}' không tồn tại."
 
 
+def _ask(ollama_url: str, model: str, messages: list[dict], schema_model: type[BaseModel]) -> BaseModel:
+    """Một lượt hỏi mô hình. Lỗi mạng / JSON sai -> ném lỗi (người gọi ghi lại), KHÔNG tự đoán thay mô hình."""
+    resp = requests.post(
+        ollama_url,
+        json={
+            "model": model,
+            "messages": messages,
+            "format": schema_model.model_json_schema(),
+            "stream": False,
+            "keep_alive": REACT_KEEP_ALIVE,
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 512},
+        },
+        timeout=(10, 300),
+    )
+    resp.raise_for_status()
+    content = resp.json().get("message", {}).get("content") or ""
+    try:
+        return schema_model.model_validate_json(content)
+    except Exception as exc:  # pydantic.ValidationError là ValueError
+        raise ValueError(f"ReAct: mô hình trả JSON không hợp lệ: {content[:120]!r}") from exc
+
+
 def run_react_investigation(
     batch: list[dict],
     initial_verdict: dict,
     model: str,
     ollama_url: str,
     context_events: list[dict] | None = None,
+    max_steps: int | None = None,
 ) -> tuple[bool, str, list[dict]]:
     """
-    Thực thi vòng lặp ReAct (Thought -> Action -> Observation -> Final Verdict) để điều tra lô nghi vấn.
-    Trả về: (keep_alert: bool, final_reason: str, react_trace: list[dict])
+    Vòng lặp ReAct cho một lô vòng 1 kết luận ALERT hoặc UNKNOWN: mỗi lượt mô hình chọn MỘT công cụ, kết quả công cụ
+    (Observation) được đưa lại vào hội thoại cho lượt sau; dừng khi mô hình chọn 'final' hoặc hết max_steps lần gọi
+    công cụ (lượt cuối dùng schema chỉ cho phép kết luận). Công cụ tra trong context_events = toàn bộ sự kiện của cửa
+    sổ đang phân tích (khi bật EVENT_WINDOW_SECONDS, gồm cả các sự kiện gần đây của cùng máy trong EventStore).
+    Trả về (keep_alert, lý do, trace): True = mô hình xác nhận VÀ chỉ ra event_ref có thật trong lô; False = mô hình
+    thấy hoạt động bình thường; None = mô hình nói tấn công nhưng không chỉ ra được event_ref nào của lô.
     """
+    max_steps = REACT_MAX_STEPS if max_steps is None else max_steps
     all_events = context_events or batch
     cited_refs = set(initial_verdict.get("evidence_refs", []))
-    cited_events = [e for e in batch if e.get("event_ref") in cited_refs] or batch[:10]
-    stages_str = ", ".join(initial_verdict.get("detected_stages", [])) or "Chưa rõ kỹ thuật"
-    init_reason = initial_verdict.get("reason", "")
+    cited_events = [e for e in batch if e.get("event_ref") in cited_refs] or batch[:12]
+    first = initial_verdict.get("label", "ALERT")
+    stages_str = ", ".join(initial_verdict.get("detected_stages", [])) or "chưa rõ kỹ thuật"
+    situation = ("vòng quét sơ bộ nghi đây là TẤN CÔNG (ALERT)" if first == "ALERT"
+                 else "vòng quét sơ bộ CHƯA kết luận được (UNKNOWN)")
 
+    system = (
+        "Bạn là AI SOC Agent điều tra theo cơ chế ReAct (Reasoning + Acting). "
+        f"Với lô log dưới đây, {situation}. Hãy tự điều tra trước khi kết luận.\n"
+        "Mỗi lượt: viết thought rồi chọn MỘT action:\n"
+        "- get_process_tree(query): tiến trình cha -> con, dòng lệnh đầy đủ, tự giải mã Base64 (-EncodedCommand).\n"
+        "- get_logon_history(query): số lần 4624 / 4625 / 4648 và IP theo user hoặc IP trong cửa sổ đang phân tích.\n"
+        "- lookup_mitre_technique(query): mô tả kỹ thuật MITRE ATT&CK và tiêu chí phân biệt tấn công / bình thường.\n"
+        "- final: khi đã đủ bằng chứng; điền keep_alert, malicious_event_refs, detected_stages, final_reason.\n"
+        f"Được gọi công cụ tối đa {max_steps} lần. Kết quả mỗi công cụ (Observation) sẽ được gửi lại cho bạn.\n"
+        "query CHỈ ghi giá trị cần tìm: tên tiến trình (powershell.exe), tên user, địa chỉ IP, mã sự kiện (4625) hoặc mã "
+        "MITRE (T1059.001); KHÔNG ghi tên công cụ hay dấu ngoặc. Không gọi lại đúng công cụ với cùng query.\n"
+        "QUY TẮC KẾT LUẬN: keep_alert = true KHI VÀ CHỈ KHI quan sát xác nhận hành vi tấn công: công cụ tấn công "
+        "(mimikatz, procdump lsass), tải / chạy mã từ xa (IEX, DownloadString, certutil / bitsadmin http), dò mật khẩu "
+        ">= 3 lần 4625, tạo user kèm thêm vào Administrators, xoá nhật ký, tắt Defender, persistence chạy file lạ, "
+        "trinh sát bằng net / whoami. keep_alert = false nếu quan sát cho thấy hoạt động hợp lệ. malicious_event_refs "
+        "chỉ được là event_ref có trong lô; không bịa sự kiện, lệnh, IP không có trong log."
+    )
+    user = (
+        f"Nghi vấn ban đầu: [{stages_str}] — {initial_verdict.get('reason', '')}\n"
+        f"Các event_ref của LÔ NÀY (malicious_event_refs chỉ được chọn trong danh sách này): "
+        f"{', '.join(e.get('event_ref', '') for e in batch)}\n"
+        f"Sự kiện cần xem trước:\n{json.dumps(cited_events[:12], ensure_ascii=False)}"
+    )
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     trace: list[dict] = []
-
-    # --------------------------------------------------------------------------
-    # BƯỚC 1: THOUGHT & ACTION SELECTION (AI suy nghĩ và gọi công cụ)
-    # --------------------------------------------------------------------------
-    plan_schema = ReActPlan.model_json_schema()
-    step1_system = (
-        "Bạn là AI SOC Agent hoạt động theo cơ chế ReAct (Reasoning + Acting).\n"
-        "Ở vòng quét sơ bộ, lô log này bị nghi ngờ là ALERT. Trước khi đưa ra phán quyết cuối cùng, "
-        "bạn PHẢI suy nghĩ (Thought) và gọi các công cụ (Actions) để kiểm tra ngữ cảnh nhằm tránh báo động giả.\n\n"
-        "CÁC CÔNG CỤ HIỆN CÓ:\n"
-        "1. get_process_tree(query): Truy vết tiến trình cha -> con, xem dòng lệnh đầy đủ và tự động giải mã Base64.\n"
-        "2. get_logon_history(query): Kiểm tra tổng số lần đăng nhập đúng (4624) / sai (4625) / RunAs (4648) của User và IP.\n"
-        "3. lookup_mitre_technique(query): Tra cứu tiêu chí phân biệt Tấn công thật vs Báo động giả theo chuẩn MITRE ATT&CK.\n\n"
-        "Hãy trả về JSON theo đúng schema: " + json.dumps(plan_schema, ensure_ascii=False)
-    )
-    step1_user = (
-        f"Nghi vấn ban đầu: [{stages_str}] — {init_reason}\n"
-        f"Mã sự kiện nghi vấn: {', '.join(sorted(cited_refs))}\n"
-        f"Tóm tắt sự kiện:\n{json.dumps(cited_events[:6], ensure_ascii=False)}"
-    )
-
-    try:
-        resp1 = requests.post(
-            ollama_url,
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": step1_system},
-                    {"role": "user", "content": step1_user},
-                ],
-                "format": plan_schema,
-                "stream": False,
-                "keep_alive": "5m",
-                "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 512},
-            },
-            timeout=(10, 300),
-        )
-        resp1.raise_for_status()
-        plan = ReActPlan.model_validate_json(resp1.json().get("message", {}).get("content") or "{}")
-    except Exception:
-        # Dự phòng tự động chọn bộ 3 công cụ phù hợp với loại sự kiện trong lô
-        eids = {e.get("event_id") for e in cited_events}
-        default_actions = []
-        if eids & {4688, 4104, 7045, 4698}:
-            default_actions.append(ReActToolCall(tool_name="get_process_tree", query="powershell"))
-        if eids & {4624, 4625, 4648, 4720, 4728, 4798, 4799}:
-            default_actions.append(ReActToolCall(tool_name="get_logon_history", query=""))
-        default_actions.append(ReActToolCall(tool_name="lookup_mitre_technique", query=stages_str))
-        plan = ReActPlan(
-            thought=f"Cần xác minh ngữ cảnh tiến trình, lịch sử đăng nhập và tiêu chí MITRE cho nghi vấn '{stages_str}'.",
-            actions=default_actions[:3],
-        )
-
-    # Thực thi các Tool được Agent gọi để thu thập Observations
-    observations: list[str] = []
-    for act in plan.actions:
-        obs_text = execute_tool_call(act.tool_name, act.query, all_events)
-        observations.append(obs_text)
-        trace.append({
-            "step": "Action -> Observation",
-            "thought": plan.thought,
-            "tool": act.tool_name,
-            "query": act.query,
-            "observation": obs_text,
-        })
-
-    # Luôn đảm bảo có tra cứu MITRE và thống kê cơ bản nếu AI mới chỉ gọi 1 tool
-    if not any(a.tool_name == "lookup_mitre_technique" for a in plan.actions):
-        mitre_obs = tool_lookup_mitre_technique(stages_str)
-        observations.append(mitre_obs)
-        trace.append({
-            "step": "Auto-Context",
-            "thought": "Bổ sung tra cứu tiêu chí MITRE ATT&CK để đối chiếu báo động giả.",
-            "tool": "lookup_mitre_technique",
-            "query": stages_str,
-            "observation": mitre_obs,
-        })
-
-    # --------------------------------------------------------------------------
-    # BƯỚC 2: OBSERVATION -> FINAL VERDICT (Đánh giá bằng chứng sau khi có kết quả Tool)
-    # --------------------------------------------------------------------------
-    final_schema = ReActFinalDecision.model_json_schema()
-    step2_system = (
-        "Bạn là Chuyên gia Điều tra SOC Tier-3 vận hành theo cơ chế ReAct.\n"
-        "Bạn vừa gọi các công cụ tra cứu ngữ cảnh (Process Tree, Logon History, MITRE Knowledge Base) và nhận được OBSERVATIONS dưới đây.\n\n"
-        "QUY TẮC PHÁN QUYẾT CUỐI CÙNG:\n"
-        "1. Đặt keep_alert = TRUE (Giữ cảnh báo ALERT) KHI VÀ CHỈ KHI kết quả công cụ xác nhận có hành vi tấn công thật sự: "
-        "công cụ tấn công (mimikatz, procdump lsass), tải mã từ xa (IEX, DownloadString, certutil/bitsadmin http), "
-        "dò mật khẩu >= 3 lần 4625, tạo user kèm thêm vào nhóm Administrators, xoá nhật ký (1102/wevtutil cl), tắt Defender, "
-        "hoặc cài persistence chạy file độc hại.\n"
-        "2. Đặt keep_alert = FALSE (Bác bỏ cảnh báo -> chuyển về NORMAL) nếu kết quả công cụ chỉ ra đây là hoạt động hợp lệ: "
-        "đăng nhập thành công thông thường, mở ứng dụng văn phòng/trình duyệt/VS Code, lệnh chẩn đoán (ipconfig, ping, Get-Process), "
-        "PowerShell khởi động các provider mặc định (Registry, Alias, FileSystem), tiến trình hệ thống TiWorker/svchost cập nhật file, "
-        "hoặc tài khoản máy đọc Credential Manager hợp lệ.\n\n"
-        "Trả về JSON theo đúng schema: " + json.dumps(final_schema, ensure_ascii=False)
-    )
-    obs_joined = "\n\n".join(observations)
-    step2_user = (
-        f"=== SUY NGHĨ BAN ĐẦU (THOUGHT) ===\n{plan.thought}\n\n"
-        f"=== KẾT QUẢ TỪ CÔNG CỤ ĐIỀU TRA (OBSERVATIONS) ===\n{obs_joined}\n\n"
-        f"=== CÁC SỰ KIỆN ĐƯỢC TRÍCH DẪN ===\n{json.dumps(cited_events, ensure_ascii=False)}"
-    )
-
-    resp2 = requests.post(
-        ollama_url,
-        json={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": step2_system},
-                {"role": "user", "content": step2_user},
-            ],
-            "format": final_schema,
-            "stream": False,
-            "keep_alive": "5m",
-            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 512},
-        },
-        timeout=(10, 300),
-    )
-    resp2.raise_for_status()
-    decision = ReActFinalDecision.model_validate_json(resp2.json().get("message", {}).get("content") or "{}")
+    tools_used = 0
+    called: set[tuple[str, str]] = set()
+    while True:
+        if tools_used >= max_steps:
+            decision = _ask(ollama_url, model, messages, ReActFinalDecision)
+            break
+        s = _ask(ollama_url, model, messages, ReActStep)
+        if s.action == "final":
+            decision = s
+            break
+        q = clean_query(s.query)
+        duplicate = (s.action, q.lower()) in called
+        called.add((s.action, q.lower()))
+        if duplicate:  # đo thật 03/12: Qwen gọi y hệt một lệnh 3 lần -> không chạy lại, nhắc chọn việc khác
+            obs = (f"Bạn đã gọi {s.action}('{q}') ở lượt trước, kết quả nằm ở trên. Hãy gọi công cụ khác hoặc tham số "
+                   f"khác, hoặc chọn final.")
+        else:
+            obs = execute_tool_call(s.action, q, all_events)
+        tools_used += 1
+        trace.append({"step": "Action -> Observation", "thought": s.thought, "tool": s.action, "query": q,
+                      "observation": obs, "duplicate": duplicate})
+        messages.append({"role": "assistant", "content": s.model_dump_json()})
+        messages.append({"role": "user", "content": f"Observation:\n{obs}\n\nTiếp tục: chọn hành động tiếp theo."})
 
     valid_refs = {e.get("event_ref") for e in batch}
-    confirmed_refs = [r for r in decision.malicious_event_refs if r in valid_refs]
-    keep = bool(decision.keep_alert and confirmed_refs)
-
-    tools_used_str = ", ".join(f"{t['tool']}('{t['query']}')" for t in trace)
-    formatted_reason = f"[ReAct Tools: {tools_used_str}] {decision.final_reason}"
-
-    trace.append({
-        "step": "Final Verdict",
-        "thought_after_observation": decision.thought_after_observation,
-        "keep_alert": keep,
-        "malicious_event_refs": confirmed_refs,
-        "final_reason": formatted_reason,
-    })
-
-    return keep, formatted_reason, trace
+    confirmed = [r for r in decision.malicious_event_refs if r in valid_refs]
+    # Mô hình nói "tấn công" nhưng không chỉ ra event_ref nào của LÔ này (vd ref của lô khác thấy qua công cụ):
+    # không kết luận được (None) -> người gọi giữ nguyên nhãn vòng 1, KHÔNG coi là đã gỡ báo động.
+    keep = (True if confirmed else None) if decision.keep_alert else False
+    tools_str = ", ".join(f"{t['tool']}('{t['query']}')" for t in trace) or "không gọi công cụ"
+    reason = f"[ReAct {tools_used} công cụ: {tools_str}] {decision.final_reason}"
+    trace.append({"step": "Final Verdict", "thought": decision.thought, "keep_alert": keep,
+                  "malicious_event_refs": confirmed, "detected_stages": list(decision.detected_stages),
+                  "final_reason": reason, "tools_used": tools_used})
+    return keep, reason, trace

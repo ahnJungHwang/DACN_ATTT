@@ -2,16 +2,14 @@
 
 Chứa các phiên bản **AI Server** (ứng dụng FastAPI). Server nhận log từ máy client qua `POST /ingest`, gọi bộ phân tích [`core/analyze.py`](../core/HUONG_DAN_SU_DUNG_core.md) và điều phối cảnh báo qua n8n.
 
-Mỗi lần chỉ chạy **một** phiên bản, chọn bằng biến `APP_MODULE` trong file `.env`.
+Thư mục chỉ còn một bản server là `app.py` (biến `APP_MODULE=app` trong `.env`).
 
 ## Các phiên bản
 
 | File | Mô tả | Giao diện web |
 |---|---|---|
 | `app.py` | **Bản chính, đang dùng (mặc định).** Nhận log → lưu xuống đĩa → gọi n8n theo 2 bước. Nếu không gọi được n8n thì server tự phân tích. | SIEM realtime (`web/backend/siem.py`) |
-| `app1.py` | Bản cũ: chuyển tiếp toàn bộ log sang n8n để n8n điều phối. | SOC Dashboard (`web/backend/dashboard.py`) |
-| `app2.py`, `app3.py` | Các bản thử nghiệm trung gian của luồng n8n 2 bước. Luôn ghi đè file XML của phiên trước, để không phân tích lại log tấn công cũ. | Không có |
-| `app_origin.py` | Bản gốc ban đầu, giữ lại để đối chiếu. | Không có |
+| `app1.py`, `app2.py`, `app3.py`, `app_origin.py` | Các bản cũ / thử nghiệm, đã xoá ngày 29/11 (commit ab74696), xem lại bằng git nếu cần. | — |
 
 ## Cách chạy
 
@@ -29,7 +27,6 @@ Mỗi lần chỉ chạy **một** phiên bản, chọn bằng biến `APP_MODUL
 .venv\Scripts\python.exe -m uvicorn --app-dir app app:app --host 0.0.0.0 --port 8443 --ssl-keyfile key.pem --ssl-certfile cert.pem
 ```
 
-Muốn chạy bản khác thì đổi `app:app` thành `app1:app`, `app2:app`...
 Tham số `--app-dir app` là **bắt buộc**, vì các file server nằm trong thư mục `app/`.
 
 ## Cấu hình `.env` (ở thư mục gốc)
@@ -38,7 +35,7 @@ Copy `.env.example` thành `.env` rồi sửa. Các biến chính:
 
 | Biến | Ý nghĩa |
 |---|---|
-| `APP_MODULE` | Phiên bản server: `app`, `app1`, `app2`... |
+| `APP_MODULE` | Module server, luôn là `app`. |
 | `HTTPS_PORT` | Cổng HTTPS, mặc định `8443`. |
 | `OLLAMA_URL` | Địa chỉ Ollama. |
 | `MAX_BATCH_CHARS` | Số ký tự tối đa mỗi lô gửi cho AI. |

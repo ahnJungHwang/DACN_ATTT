@@ -6,7 +6,7 @@ Giao diện web giám sát của AI Server, chia làm 2 phần:
 web/
 ├── frontend/   index.html     -> trang SIEM (HTML/JS tĩnh) hiển thị trên trình duyệt
 └── backend/    siem.py        -> API + luồng realtime cho trang SIEM (dùng với app.py)
-                dashboard.py   -> SOC Dashboard kiểu cũ (dùng với app1.py)
+                dashboard.py   -> SOC Dashboard kiểu cũ (chỉ app1.py dùng; app1.py đã xoá ngày 29/11 (commit ab74696), xem lại bằng git nếu cần)
 ```
 
 Thư mục `web/` **không chạy riêng**. Nó được gắn vào AI Server trong [`app/`](../app/HUONG_DAN_SU_DUNG_app.md). Muốn xem giao diện thì khởi động server, rồi mở trình duyệt:
@@ -40,7 +40,7 @@ Muốn sửa giao diện thì sửa file này. Không cần khởi động lại
 
 ## `backend/dashboard.py` – SOC Dashboard (bản cũ)
 
-Được `app/app1.py` gắn vào bằng `setup_dashboard(app)`. Ngoài xem kết quả, dashboard này còn cho chạy phân tích ngay trên web.
+Trước đây được `app/app1.py` gắn vào bằng `setup_dashboard(app)` (`app1.py` đã xoá ngày 29/11 (commit ab74696), xem lại bằng git nếu cần). Ngoài xem kết quả, dashboard này còn cho chạy phân tích ngay trên web.
 
 | Địa chỉ | Chức năng |
 |---|---|
@@ -54,4 +54,4 @@ Muốn sửa giao diện thì sửa file này. Không cần khởi động lại
 ## Lưu ý
 
 - Cả hai file backend đều dùng `core/analyze.py` và tự thêm `core/` vào đường dẫn tìm module.
-- Đang dùng bản `app.py` thì giao diện là **SIEM** (`siem.py` + `index.html`). `dashboard.py` chỉ có tác dụng khi chạy `app1.py`.
+- Đang dùng bản `app.py` thì giao diện là **SIEM** (`siem.py` + `index.html`). Hiện không còn bản server nào dùng `dashboard.py`.

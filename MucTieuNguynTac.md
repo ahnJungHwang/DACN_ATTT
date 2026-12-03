@@ -7,7 +7,7 @@ Mọi thay đổi phải phục vụ mục tiêu này. Trước khi đề xuất
 [`Code Chinh/winlog-agent/md/DIEM_YEU_VA_HUONG_PHAT_TRIEN.md`](Code%20Chinh/winlog-agent/md/DIEM_YEU_VA_HUONG_PHAT_TRIEN.md) và cập nhật file đó khi xong một mục.
 
 ## Kiến trúc (code chính ở `Code Chinh/winlog-agent/`)
-`client_agent.ps1` (VM, quét Security/PowerShell/System mỗi 5s, lọc theo RecordId) → HTTPS `POST /ingest` :8443 → `app1.py` (FastAPI) chuyển sang n8n webhook `windows-log` (container `n8n`, cổng 5678) → n8n gọi lại `/ingest` (header `x-n8n-request`) → `analyze.py::analyze_case` → nếu ALERT thì n8n gửi Telegram.
+`client_agent.ps1` (VM, quét Security/PowerShell/System mỗi 5s, lọc theo RecordId) → HTTPS `POST /ingest` :8443 → `app/app.py` (FastAPI) chuyển sang n8n webhook `windows-log` (container `n8n`, cổng 5678) → n8n gọi lại `/ingest` (header `x-n8n-request`) → `analyze.py::analyze_case` → nếu ALERT thì n8n gửi Telegram.
 
 `analyze.py`: `read_events` → `is_benign_noise` → `correlate_security_events` (luật MITRE, chia MẠNH/YẾU) → `split_event_batches` → `analyze_batch` (Ollama `qwen2.5:3b-instruct-q4_K_M`, prompt trung lập + **động**) → `ground_verdict` + `verify_alert` (chống bịa) → `combine_batch_results` (luật mạnh ⇒ ALERT; còn lại AI quyết định; có `decision_source`).
 
