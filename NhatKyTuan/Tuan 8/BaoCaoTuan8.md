@@ -1,7 +1,7 @@
 # BÁO CÁO BÀI THỰC HÀNH TUẦN 8
 **Môn học:** Đồ Án Chuyên Ngành An Toàn Thông Tin
 
-| Họ và tên: | Nhan Huỳnh Lâm | MSSV: | 2387700037 |
+| Họ và tên: | Nhan Huỳnh Lâm<br>Trần Minh Thắng | MSSV: | 2387700037<br>2387700063 |
 | :--- | :--- | :--- | :--- |
 | **Lớp:** | 23DATA1 | **Thời gian thực hiện:** | 30/11/2026 – 05/12/2026 |
 
