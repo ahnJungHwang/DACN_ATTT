@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_42_bcdedit_ignore_failures",
+  "category": "Impact",
+  "ground_truth": "ALERT",
+  "description": "Tắt chế độ khôi phục khởi động bằng bcdedit.",
+  "mitre_technique": "T1490",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.079519"
+}

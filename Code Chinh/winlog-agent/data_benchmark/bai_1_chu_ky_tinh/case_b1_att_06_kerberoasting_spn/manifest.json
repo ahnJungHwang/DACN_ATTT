@@ -5,5 +5,5 @@
   "description": "Kerberoasting: Yêu cầu vé TGS SPN để bẻ khóa mật khẩu offline.",
   "mitre_technique": "T1558.003",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.154248"
+  "generated_at": "2026-12-05T15:41:41.721052"
 }

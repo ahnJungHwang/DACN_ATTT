@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_25_stop_defender_service_disable",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Dừng và vô hiệu hoá dịch vụ Windows Defender bằng PowerShell.",
+  "mitre_technique": "T1562.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.065520"
+}

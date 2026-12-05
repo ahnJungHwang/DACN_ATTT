@@ -101,3 +101,15 @@ Lưu ý khi dùng bảng: chỉ 13 ca tấn công nên khoảng tin cậy rộng
 - Đo lại trên máy 4 GB của Lâm bằng `core/local_benchmark.py` bản mới.
 - Cho bộ đo lưu cả vết điều tra (`react_trace`) để có minh chứng ReAct đầy đủ, thay cho "Minh chứng 1" của tuần 7.
 - Ca 2 (VS Code chạy PowerShell mã hoá) bị luật mạnh báo nhầm: cân nhắc có nới luật khi tiến trình cha là trình soạn mã hay không (luật hiện có 0 báo nhầm trên 51 cửa sổ log thật).
+
+---
+
+## 7. Cập nhật bổ sung ngày 05/12/2026 (RTX 3050 Local & Benchmark 600 ca — Nhân Lâm)
+
+- **Đo lại trên máy RTX 3050 Laptop 4 GB (`NHAN-LAM-LAPTOP`, 05/12/2026):**
+  - Cả Qwen 2.5 3B và LLaMA 3.2 3B đạt **4/5 ca** (cùng sai Ca 2 do luật mạnh `-EncodedCommand`).
+  - **Qwen 2.5 3B:** Vòng 1 TB **3.66 s**, ReAct TB **9.31 s** (4 ca), tổng TB **11.11 s**; VRAM **2307–2309 MiB**, GPU đỉnh **61–72 °C**, CPU đỉnh **40.1–52.5%**.
+  - **LLaMA 3.2 3B:** Vòng 1 TB **7.39 s**, ReAct TB **16.86 s** (4 ca), tổng TB **20.88 s**; VRAM **2289–2293 MiB**, GPU đỉnh **66–71 °C**, CPU đỉnh **64.0–79.3%**.
+- **Benchmark 600 ca (150 Attack + 450 Normal, số đo 05/12/2026):** chi tiết xem `results/BAO_CAO_KET_QUA_600_CA_NHL.md`.
+  - **Qwen 2.5 3B Hybrid:** Precision **100.0%**, Recall **90.0%**, F1 **0.947**, Accuracy **97.5%**, 0 FP, 0 UNKNOWN.
+  - **LLaMA 3.2 3B Hybrid:** Precision **76.6%**, Recall **89.3%**, F1 **0.825**, Accuracy **70.2%**, 41 FP, 128 UNKNOWN/REVIEW.

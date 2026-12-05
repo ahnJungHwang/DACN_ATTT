@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_39_wmic_xsl_remote",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "wmic nạp tệp XSL từ URL ngoài để chạy mã.",
+  "mitre_technique": "T1220",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.077521"
+}

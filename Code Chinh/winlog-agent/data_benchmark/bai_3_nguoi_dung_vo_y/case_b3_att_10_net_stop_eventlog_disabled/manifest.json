@@ -5,5 +5,5 @@
   "description": "Dừng và vô hiệu hóa dịch vụ ghi nhật ký sự kiện Windows EventLog.",
   "mitre_technique": "T1562.002",
   "scenario": "Bài 3",
-  "generated_at": "2026-11-13T09:54:15.574852"
+  "generated_at": "2026-12-05T15:41:42.053519"
 }

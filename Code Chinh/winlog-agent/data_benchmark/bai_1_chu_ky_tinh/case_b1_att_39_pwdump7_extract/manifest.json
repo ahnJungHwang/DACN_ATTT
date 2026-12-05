@@ -5,5 +5,5 @@
   "description": "Pwdump7: Trích xuất trực tiếp mật khẩu băm từ SAM.",
   "mitre_technique": "T1003.002",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.192370"
+  "generated_at": "2026-12-05T15:41:41.751727"
 }

@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_50_sc_create_service_temp_payload",
+  "category": "Persistence",
+  "ground_truth": "ALERT",
+  "description": "Tạo service tự khởi động chạy payload từ thư mục Temp.",
+  "mitre_technique": "T1543.003",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.085821"
+}

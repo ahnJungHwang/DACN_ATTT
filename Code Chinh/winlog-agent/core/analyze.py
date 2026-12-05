@@ -476,6 +476,8 @@ def _norm_cmd(raw: str | None) -> str:
 
 # Thư mục mọi người dùng đều ghi được: file thực thi chạy từ đây là dấu hiệu quen thuộc của mã độc
 _WRITABLE_DIRS = ("\\users\\public\\", "\\windows\\temp\\", "\\appdata\\local\\temp\\", "c:\\temp\\", "\\downloads\\")
+# Như _WRITABLE_DIRS nhưng bỏ Downloads: nhà phát triển build dự án tải về bằng MSBuild là bình thường
+_LOLBIN_DROP_DIRS = ("\\users\\public\\", "\\windows\\temp\\", "\\appdata\\local\\temp\\", "c:\\temp\\")
 # Dịch vụ bảo mật / ghi log: tắt chúng là Impair Defenses
 _SECURITY_SERVICES = ("windefend", "sense", "wdnissvc", "mpssvc", "wscsvc", "eventlog", "sysmon")
 
@@ -700,6 +702,13 @@ def correlate_security_events(events: list[dict]) -> dict:
             or ("regsvr32" in cmd and "scrobj.dll" in cmd)
             or ("mshta" in cmd and "vbscript" in cmd)
             or (cmd.startswith("rundll32") and any(d in raw_cmd for d in _WRITABLE_DIRS))
+            # LOLBin chạy payload (chỉ các mẫu hẹp: cài MSI cục bộ / build dự án thông thường không khớp)
+            or (cmd.startswith("msiexec") and _has_external_url(raw_cmd))
+            or (cmd.startswith("odbcconf") and "regsvr" in cmd)
+            or (cmd.startswith("installutil") and any(d in raw_cmd for d in _WRITABLE_DIRS))
+            or (cmd.startswith("msbuild") and any(d in raw_cmd for d in _LOLBIN_DROP_DIRS))
+            or (cmd.startswith("pcalua") and " -a " in f" {cmd} ")
+            or (cmd.startswith("wmic") and "/format" in cmd and ("http" in cmd or ".xsl" in cmd))
         )
         certutil_decode = "certutil" in cmd and "-decode" in cmd
         lateral_remote = (
@@ -1066,13 +1075,16 @@ def build_system_prompt(schema: dict, correlation_hints: str = "", event_ids: se
         "3. Tạo tài khoản backdoor / leo thang: 'net user ... /add' qua wmic/psexec/từ xa, hoặc 'net localgroup Administrators ... /add'.\n"
         "4. Thực thi mã độc / C2: IEX, DownloadString, Invoke-WebRequest tới URL lạ, -EncodedCommand/-enc, FromBase64String, "
         "mimikatz, procdump/comsvcs nhắm vào lsass, sửa Registry Run, schtasks /create chạy file lạ, "
-        "Set-MpPreference tắt Defender, wevtutil cl / xoá nhật ký, certutil/bitsadmin tải file.\n"
+        "Set-MpPreference tắt Defender, wevtutil cl / xoá nhật ký, certutil/bitsadmin tải file; "
+        "LOLBin chạy payload: msiexec /i tới URL ngoài, odbcconf /a {REGSVR dll}, InstallUtil hoặc MSBuild chạy tệp trong "
+        "Public/Temp, pcalua -a, wmic /format:URL.xsl.\n"
         "5. Trinh sát (MITRE T1033/T1087/T1482): chuỗi whoami, net user, net group, systeminfo, nltest đi cùng dấu hiệu khác.\n"
         f"{ext_signs}\n"
         "HOẠT ĐỘNG BÌNH THƯỜNG (đặt NORMAL nếu chỉ có những thứ này):\n"
         "- Đăng nhập thành công 4624 thông thường; gõ sai mật khẩu 1-2 lần rồi đăng nhập được.\n"
         "- Mở ứng dụng văn phòng/trình duyệt/công cụ (OUTLOOK, EXCEL, WINWORD, chrome, notepad, calc, explorer, VS Code, git, python...).\n"
         "- Lệnh quản trị/chẩn đoán đơn lẻ: ipconfig, ping, hostname, Get-Service, Get-Process, sao lưu, dọn đĩa.\n"
+        "- msiexec /i cài gói MSI cục bộ hoặc từ kho nội bộ; MSBuild / InstallUtil build hoặc cài phần mềm từ thư mục dự án.\n"
         "- Bộ phận IT tạo tài khoản nhân viên mới (net user ... /add) KHÔNG kèm thêm vào nhóm Administrators và không có dấu hiệu khác.\n"
         "- Nhiều tài khoản đăng nhập mạng (LogonType 3) từ IP nội bộ để truy cập thư mục chia sẻ.\n"
         f"{ext_normals}"

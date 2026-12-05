@@ -5,5 +5,5 @@
   "description": "Lợi dụng trình cài đặt mạng CMSTP.exe vượt qua UAC Leo quyền Administrator.",
   "mitre_technique": "T1548.002",
   "scenario": "Bài 3",
-  "generated_at": "2026-11-13T09:54:15.567858"
+  "generated_at": "2026-12-05T15:41:42.045519"
 }

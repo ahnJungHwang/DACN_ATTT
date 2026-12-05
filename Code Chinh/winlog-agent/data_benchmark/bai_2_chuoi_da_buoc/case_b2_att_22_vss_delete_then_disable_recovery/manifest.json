@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_22_vss_delete_then_disable_recovery",
+  "category": "Impact",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi ransomware: xoá shadow copy -> tắt chế độ khôi phục khởi động.",
+  "mitre_technique": "T1490",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.893116"
+}

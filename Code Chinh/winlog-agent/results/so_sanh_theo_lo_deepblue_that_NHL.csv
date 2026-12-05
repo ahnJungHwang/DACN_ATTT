@@ -1,0 +1,5 @@
+﻿Máy / bộ log,Số lô,Số sự kiện,DeepBlueCLI thật: ALERT,DeepBlueCLI thật: NORMAL,Phát hiện gán được,Phát hiện ngoài phạm vi CSV,Phát hiện bị lọc nhiễu,Qwen: ALERT,Qwen: NORMAL,Qwen: UNKNOWN,Qwen: ERROR,LLaMA: ALERT,LLaMA: NORMAL,LLaMA: UNKNOWN,LLaMA: ERROR,DeepBlue mô phỏng: ALERT,Chỉ-luật: ALERT,Cùng ALERT: DeepBlue và Qwen,Chỉ DeepBlue (Qwen không ALERT),Chỉ Qwen (DeepBlue không ALERT),Cùng ALERT: DeepBlue và LLaMA,Chỉ LLaMA (DeepBlue không ALERT)
+NHAN-LAM-LAPTOP 24/11,1406,32959,102,1304,449,0,0,87,867,368,84,0,139,1257,10,89,0,4,98,83,0,0
+An_Windows_Log 27/11,1160,35758,34,1126,133,0,0,3,571,539,47,0,110,1046,4,,,0,34,3,0,0
+DENIA 27/11,1309,36086,1,1308,34,9,0,257,694,337,21,3,176,1129,1,,,0,1,257,0,3
+DENIA 28/11,1867,44560,10,1857,46,0,0,334,1225,292,16,11,463,1393,0,,,3,7,331,3,8

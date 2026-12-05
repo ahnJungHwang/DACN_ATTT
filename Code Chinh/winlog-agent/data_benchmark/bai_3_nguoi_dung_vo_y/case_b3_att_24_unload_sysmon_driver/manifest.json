@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_24_unload_sysmon_driver",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Gỡ driver Sysmon khỏi bộ lọc để mù giám sát.",
+  "mitre_technique": "T1562.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.064519"
+}

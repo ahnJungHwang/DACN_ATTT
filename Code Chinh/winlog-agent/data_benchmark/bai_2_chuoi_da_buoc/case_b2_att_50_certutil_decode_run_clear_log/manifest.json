@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_50_certutil_decode_run_clear_log",
+  "category": "MultiStage",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: certutil giải mã payload base64 -> chạy payload -> xoá nhật ký Security.",
+  "mitre_technique": "T1140 / T1204 / T1070.001",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.912154"
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_49_timestomp_payload",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Sửa thời gian ghi của payload để lẫn vào tệp hệ thống.",
+  "mitre_technique": "T1070.006",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.084820"
+}

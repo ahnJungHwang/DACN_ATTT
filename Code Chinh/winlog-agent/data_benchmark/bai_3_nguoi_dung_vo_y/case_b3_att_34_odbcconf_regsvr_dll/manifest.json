@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_34_odbcconf_regsvr_dll",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "odbcconf nạp DLL độc hại qua tham số REGSVR.",
+  "mitre_technique": "T1218.008",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.072520"
+}

@@ -5,5 +5,5 @@
   "description": "Chiếm quyền sở hữu tệp tin hệ thống nhạy cảm bằng takeown /f.",
   "mitre_technique": "T1222.001",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.184091"
+  "generated_at": "2026-12-05T15:41:41.745106"
 }

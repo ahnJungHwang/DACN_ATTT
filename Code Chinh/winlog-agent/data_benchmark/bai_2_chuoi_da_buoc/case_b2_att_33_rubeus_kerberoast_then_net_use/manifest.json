@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_33_rubeus_kerberoast_then_net_use",
+  "category": "CredentialAccess",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: Rubeus Kerberoast -> truy cập admin share bằng tài khoản vừa lấy.",
+  "mitre_technique": "T1558.003 / T1021.002",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.901134"
+}

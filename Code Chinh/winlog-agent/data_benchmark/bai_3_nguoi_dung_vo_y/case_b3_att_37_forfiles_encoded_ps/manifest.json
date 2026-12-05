@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_37_forfiles_encoded_ps",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "forfiles gián tiếp chạy PowerShell mã hóa.",
+  "mitre_technique": "T1202",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.074519"
+}

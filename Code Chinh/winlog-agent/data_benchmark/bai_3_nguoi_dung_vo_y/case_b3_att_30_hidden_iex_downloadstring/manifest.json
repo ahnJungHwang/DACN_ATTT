@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_30_hidden_iex_downloadstring",
+  "category": "Execution",
+  "ground_truth": "ALERT",
+  "description": "PowerShell ẩn cửa sổ chạy IEX DownloadString từ URL ngoài.",
+  "mitre_technique": "T1059.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.069519"
+}

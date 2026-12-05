@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_20_clear_eventlog_cmdlet",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Xoá nhật ký Security bằng cmdlet Clear-EventLog.",
+  "mitre_technique": "T1070.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.061519"
+}

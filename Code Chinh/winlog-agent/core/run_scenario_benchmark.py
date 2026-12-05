@@ -13,6 +13,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from pathlib import Path
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
@@ -132,7 +133,14 @@ def make_checkpoint(out_dir: Path):
         state[(record["model_key"], record["case_id"])] = record
         tmp = out_dir / "comparison_details.csv.tmp"
         write_csv(tmp, list(state.values()), DETAIL_FIELDS)
-        tmp.replace(out_dir / "comparison_details.csv")
+        for attempt in range(10):  # Windows (antivirus/indexer) đôi khi khóa file đích vài giây
+            try:
+                tmp.replace(out_dir / "comparison_details.csv")
+                return
+            except PermissionError:
+                if attempt == 9:
+                    raise
+                time.sleep(1)
 
     return save
 
@@ -223,10 +231,10 @@ def main():
     parser.add_argument("--output-dir", default="results/benchmark600", help="Thư mục xuất kết quả + cache")
     parser.add_argument("--force-rerun", action="store_true", help="Bỏ qua cache, suy luận lại toàn bộ")
     parser.add_argument("--max-gpu-temp", type=int, default=0,
-                        help="Chờ GPU nguội tới ngưỡng này (°C) trước mỗi lần gọi mô hình. 0 = tắt")
+                        help="Khi GPU >= ngưỡng này (°C): tạm dừng, đợi nguội thêm 10°C rồi chạy tiếp. 0 = tắt")
     args = parser.parse_args()
     if args.max_gpu_temp:
-        pace_model_calls(args.max_gpu_temp)
+        pace_model_calls(args.max_gpu_temp, resume_gap=10)  # dừng ở >= ngưỡng, chạy tiếp khi nguội còn ngưỡng-10°C
 
     models_to_run = list(dict.fromkeys(
         ALIASES.get(m.strip().lower(), m.strip().lower()) for m in args.models.split(",") if m.strip()

@@ -5,5 +5,5 @@
   "description": "Chuỗi: RDP ngoài giờ làm việc (LogonType 10) từ IP lạ -> Cài đặt Schtasks Persistence.",
   "mitre_technique": "T1078.002 / T1053.005",
   "scenario": "Bài 2",
-  "generated_at": "2026-11-13T09:54:15.364699"
+  "generated_at": "2026-12-05T15:41:41.881115"
 }

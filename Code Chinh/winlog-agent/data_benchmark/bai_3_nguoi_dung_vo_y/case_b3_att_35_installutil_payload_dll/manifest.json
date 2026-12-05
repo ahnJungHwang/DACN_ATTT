@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_35_installutil_payload_dll",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "InstallUtil chạy DLL độc hại từ thư mục Public.",
+  "mitre_technique": "T1218.004",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.073519"
+}

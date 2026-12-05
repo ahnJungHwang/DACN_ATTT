@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_38_pcalua_proxy_exec",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "pcalua.exe chạy tệp thực thi từ thư mục Public để né giám sát.",
+  "mitre_technique": "T1202",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.075520"
+}

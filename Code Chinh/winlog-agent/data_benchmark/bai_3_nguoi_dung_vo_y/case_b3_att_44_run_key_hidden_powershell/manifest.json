@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_44_run_key_hidden_powershell",
+  "category": "Persistence",
+  "ground_truth": "ALERT",
+  "description": "Ghi khóa Registry Run chạy PowerShell ẩn khi đăng nhập.",
+  "mitre_technique": "T1547.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.080520"
+}

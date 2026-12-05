@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_21_create_admin_backdoor_user",
+  "category": "MultiStage",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: tạo tài khoản mới -> thêm vào nhóm Administrators làm backdoor.",
+  "mitre_technique": "T1136.001 / T1098",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.893116"
+}

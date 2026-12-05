@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_19_encoded_ps_then_clear_security",
+  "category": "MultiStage",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: PowerShell -EncodedCommand tải mã độc -> xoá nhật ký Security để che dấu vết.",
+  "mitre_technique": "T1059.001 / T1070.001",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.891116"
+}

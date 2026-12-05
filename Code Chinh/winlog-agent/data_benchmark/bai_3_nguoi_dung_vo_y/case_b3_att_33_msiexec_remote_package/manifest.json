@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_33_msiexec_remote_package",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "msiexec cài gói MSI từ URL ngoài ở chế độ im lặng.",
+  "mitre_technique": "T1218.007",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.071518"
+}

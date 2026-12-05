@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_36_msbuild_inline_task",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "MSBuild biên dịch và chạy tệp project độc hại từ thư mục Public.",
+  "mitre_technique": "T1127.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.074519"
+}

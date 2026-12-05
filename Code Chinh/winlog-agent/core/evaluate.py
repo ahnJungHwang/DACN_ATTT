@@ -209,10 +209,15 @@ def classify_result(gt: str, pred: str) -> str:
     return f"{pred} (Khác)"
 
 
-def pace_model_calls(limit: int, abort: int = 78) -> None:
-    """Bọc các hàm gọi mô hình trong analyze.py: chờ GPU <= limit °C trước mỗi lần gọi (bảo vệ laptop)."""
+def pace_model_calls(limit: int, abort: int | None = None, resume_gap: int = 0) -> None:
+    """Bọc các hàm gọi mô hình trong analyze.py: trước mỗi lần gọi, nếu GPU quá nóng thì ĐỢI nguội (bảo vệ laptop).
+
+    resume_gap = 0: đợi tới khi GPU <= limit (hành vi cũ). resume_gap > 0: dừng khi GPU >= limit, đợi tới khi
+    GPU <= limit - resume_gap mới chạy tiếp. Dừng hẳn (SystemExit) nếu >= abort (mặc định max(78, limit + 10))."""
     import subprocess
     import analyze
+
+    abort = abort or max(78, limit + 10)
 
     def gpu_temp() -> int:
         out = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader"],
@@ -223,9 +228,17 @@ def pace_model_calls(limit: int, abort: int = 78) -> None:
         t = gpu_temp()
         if t >= abort:
             raise SystemExit(f"[!] GPU {t}°C >= {abort}°C -> dừng đánh giá để bảo vệ máy.")
-        while t > limit:
+        target = limit - resume_gap
+        if resume_gap and t < limit:
+            return
+        if t <= target:
+            return
+        print(f"[⏸] GPU {t}°C >= {limit}°C -> tạm dừng, đợi nguội tới <= {target}°C...", flush=True)
+        t0 = time.time()
+        while t > target:
             time.sleep(5)
             t = gpu_temp()
+        print(f"[▶] GPU {t}°C -> chạy tiếp (đã đợi {time.time() - t0:.0f}s).", flush=True)
 
     for name in ("analyze_batch", "verify_alert"):
         fn = getattr(analyze, name)

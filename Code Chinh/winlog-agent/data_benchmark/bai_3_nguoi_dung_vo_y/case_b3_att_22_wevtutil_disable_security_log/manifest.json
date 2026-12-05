@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_22_wevtutil_disable_security_log",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Tắt kênh nhật ký Security bằng wevtutil sl /e:false.",
+  "mitre_technique": "T1562.002",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.062520"
+}

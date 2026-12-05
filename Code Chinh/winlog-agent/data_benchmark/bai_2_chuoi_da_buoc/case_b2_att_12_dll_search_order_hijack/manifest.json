@@ -5,5 +5,5 @@
   "description": "Chuỗi: Ghi đè DLL độc hại vào thư mục phần mềm nghiệp vụ để chiếm quyền khi ứng dụng mở.",
   "mitre_technique": "T1574.001",
   "scenario": "Bài 2",
-  "generated_at": "2026-11-13T09:54:15.373016"
+  "generated_at": "2026-12-05T15:41:41.886115"
 }

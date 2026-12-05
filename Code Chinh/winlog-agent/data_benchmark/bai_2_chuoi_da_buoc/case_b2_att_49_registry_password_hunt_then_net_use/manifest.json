@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_49_registry_password_hunt_then_net_use",
+  "category": "CredentialAccess",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: quét Registry tìm mật khẩu -> dùng kết quả truy cập chia sẻ mạng.",
+  "mitre_technique": "T1552.002",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.911138"
+}

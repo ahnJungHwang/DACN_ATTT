@@ -29,7 +29,7 @@ echo   [2] Chay BAI 1: Tung su kien don le va Chu ky tinh (200 ca)
 echo   [3] Chay BAI 2: Chuoi su kien da buoc va Tuong quan hanh vi (200 ca)
 echo   [4] Chay BAI 3: Chong nhan dien nham do nguoi dung vo y (200 ca)
 echo   [5] Chay SIEU TOC 2 Cong cu Rule-based (DeepBlueCLI va Sigma) tren ca 600 ca (~3 giay)
-echo   [6] Chay LIVE truc tiep qua Ollama tren 600 ca (Fresh Inference, ~25-30 phut)
+echo   [6] Chay LIVE truc tiep qua Ollama tren 600 ca (Fresh Inference, ~3.5-4 gio)
 echo.
 
 set opt=1
@@ -80,9 +80,9 @@ goto FINISH
 :RUN_LIVE_OLLAMA
 echo.
 echo [*] Dang chay live truc tiep suy luan qua Ollama tren 600 ca...
-echo [*] Qua trinh nay se mat khoang 25-30 phut tuy toc do GPU...
+echo [*] Qua trinh nay se mat khoang 3.5-4 gio, GPU >= 80 do se tu dung doi nguoi...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models qwen,llama,deepblue,sigma --force-rerun
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models qwen,llama,deepblue,sigma --force-rerun --max-gpu-temp 80
 goto FINISH
 
 :FINISH

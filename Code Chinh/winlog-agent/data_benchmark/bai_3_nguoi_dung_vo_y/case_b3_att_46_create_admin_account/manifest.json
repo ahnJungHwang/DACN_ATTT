@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_46_create_admin_account",
+  "category": "Persistence",
+  "ground_truth": "ALERT",
+  "description": "Tạo tài khoản mới và thêm vào nhóm Administrators.",
+  "mitre_technique": "T1136.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.082527"
+}

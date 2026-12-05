@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_48_utilman_replace_backdoor",
+  "category": "Persistence",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: takeown utilman.exe -> ghi đè bằng cmd.exe làm backdoor màn hình đăng nhập.",
+  "mitre_technique": "T1546.008",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.910136"
+}

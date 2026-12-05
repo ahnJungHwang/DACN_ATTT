@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_17_defender_exclusion_path",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Thêm thư mục Public vào danh sách loại trừ của Defender.",
+  "mitre_technique": "T1562.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.059519"
+}

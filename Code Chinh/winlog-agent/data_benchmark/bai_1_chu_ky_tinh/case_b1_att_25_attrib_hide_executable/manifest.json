@@ -5,5 +5,5 @@
   "description": "Ẩn giấu tệp mã độc bằng thuộc tính System và Hidden qua attrib +h +s.",
   "mitre_technique": "T1564.001",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.177485"
+  "generated_at": "2026-12-05T15:41:41.736591"
 }

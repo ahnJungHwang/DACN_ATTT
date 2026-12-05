@@ -5,5 +5,5 @@
   "description": "Ghi tên DLL độc hại vào AppCertDlls để tự nạp cùng mọi tiến trình.",
   "mitre_technique": "T1546.009",
   "scenario": "Bài 3",
-  "generated_at": "2026-11-13T09:54:15.576680"
+  "generated_at": "2026-12-05T15:41:42.055520"
 }

@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_30_remote_schtask_encoded_ps",
+  "category": "LateralMovement",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: tạo scheduled task từ xa chạy PowerShell mã hóa trên máy chủ khác.",
+  "mitre_technique": "T1053.005",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.899131"
+}

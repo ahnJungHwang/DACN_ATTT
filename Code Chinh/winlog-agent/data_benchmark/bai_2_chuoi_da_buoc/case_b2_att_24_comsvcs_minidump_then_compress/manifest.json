@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_24_comsvcs_minidump_then_compress",
+  "category": "MultiStage",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: comsvcs.dll MiniDump lsass -> nén tệp dump để tuồn ra ngoài.",
+  "mitre_technique": "T1003.001 / T1560",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.894114"
+}

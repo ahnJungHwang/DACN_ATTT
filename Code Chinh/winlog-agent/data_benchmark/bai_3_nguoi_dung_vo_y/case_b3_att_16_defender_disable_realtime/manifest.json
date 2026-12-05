@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_16_defender_disable_realtime",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Tắt Windows Defender Realtime Monitoring bằng Set-MpPreference.",
+  "mitre_technique": "T1562.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.058520"
+}

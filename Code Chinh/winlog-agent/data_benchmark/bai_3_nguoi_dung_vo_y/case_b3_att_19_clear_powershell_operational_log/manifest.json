@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_19_clear_powershell_operational_log",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Xoá nhật ký Microsoft-Windows-PowerShell/Operational để che dấu lệnh đã chạy.",
+  "mitre_technique": "T1070.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.060519"
+}

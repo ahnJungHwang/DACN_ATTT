@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_28_firewall_off_then_enable_rdp",
+  "category": "MultiStage",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: tắt Windows Firewall mọi profile -> bật Remote Desktop qua Registry.",
+  "mitre_technique": "T1562.004 / T1021.001",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.898131"
+}

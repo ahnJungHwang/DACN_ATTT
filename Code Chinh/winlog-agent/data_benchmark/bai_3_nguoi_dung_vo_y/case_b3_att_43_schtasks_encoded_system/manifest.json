@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_43_schtasks_encoded_system",
+  "category": "Persistence",
+  "ground_truth": "ALERT",
+  "description": "Tạo scheduled task chạy PowerShell mã hóa mỗi 5 phút với quyền SYSTEM.",
+  "mitre_technique": "T1053.005",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.079519"
+}

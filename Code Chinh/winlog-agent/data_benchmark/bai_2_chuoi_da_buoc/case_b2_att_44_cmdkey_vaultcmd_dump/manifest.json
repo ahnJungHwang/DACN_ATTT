@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_44_cmdkey_vaultcmd_dump",
+  "category": "CredentialAccess",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: liệt kê thông tin đăng nhập đã lưu bằng cmdkey và vaultcmd -> dùng để kết nối admin share.",
+  "mitre_technique": "T1555.004",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.908134"
+}

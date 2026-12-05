@@ -5,5 +5,5 @@
   "description": "Metasploit: Thực thi reverse TCP meterpreter payload trong powershell.",
   "mitre_technique": "T1059.001",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.200325"
+  "generated_at": "2026-12-05T15:41:41.758729"
 }

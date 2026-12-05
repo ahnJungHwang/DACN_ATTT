@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_42_defender_exclusion_then_copy_payload",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: loại trừ thư mục khỏi Defender -> tải payload vào chính thư mục đó.",
+  "mitre_technique": "T1562.001 / T1105",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.907131"
+}

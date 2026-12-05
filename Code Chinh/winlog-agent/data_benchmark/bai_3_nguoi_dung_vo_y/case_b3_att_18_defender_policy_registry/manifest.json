@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_18_defender_policy_registry",
+  "category": "DefenseEvasion",
+  "ground_truth": "ALERT",
+  "description": "Tắt Defender qua chính sách Registry DisableAntiSpyware.",
+  "mitre_technique": "T1562.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.059519"
+}

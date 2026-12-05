@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_29_encoded_command_iex",
+  "category": "Execution",
+  "ground_truth": "ALERT",
+  "description": "PowerShell -EncodedCommand giấu lệnh IEX tải mã từ URL ngoài.",
+  "mitre_technique": "T1059.001",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.068518"
+}

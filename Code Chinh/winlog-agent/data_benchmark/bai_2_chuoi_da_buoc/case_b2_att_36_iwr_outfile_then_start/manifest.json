@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_36_iwr_outfile_then_start",
+  "category": "MultiStage",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: Invoke-WebRequest tải exe từ URL ngoài -> Start-Process chạy payload.",
+  "mitre_technique": "T1105 / T1204",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.903131"
+}

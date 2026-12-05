@@ -1,4 +1,7 @@
 # 📊 BÁO CÁO KẾT QUẢ SO SÁNH HIỆU NĂNG MÔ HÌNH SLM
+> **Ghi chú (cập nhật 05/12/2026):** báo cáo này là kết quả của **bộ nhỏ `data01` (40 ca)**, chạy ngày 07/11/2026, và **chưa được chạy lại** với code hiện tại. Đây **không phải** kết quả của benchmark 600 ca.
+> Số liệu benchmark 600 ca mới nhất (Qwen recall 90,0%, F1 0,947; Llama recall 89,3%, F1 0,825) nằm ở [`BAO_CAO_KET_QUA_600_CA_NHL.md`](BAO_CAO_KET_QUA_600_CA_NHL.md). Hai báo cáo dùng bộ dữ liệu, thời điểm và phiên bản code khác nhau nên **không so sánh trực tiếp** được với nhau.
+
 **Thời gian thực nghiệm:** `2026-11-07 15:00:22`  
 **Môi trường suy luận:** Ollama Local API (`http://127.0.0.1:11434/api/chat`)  
 

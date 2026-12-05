@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b3_att_41_wbadmin_delete_catalog",
+  "category": "Impact",
+  "ground_truth": "ALERT",
+  "description": "Xoá catalog sao lưu bằng wbadmin.",
+  "mitre_technique": "T1490",
+  "scenario": "Bài 3",
+  "generated_at": "2026-12-05T15:41:42.078521"
+}

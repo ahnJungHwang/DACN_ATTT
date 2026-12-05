@@ -5,5 +5,5 @@
   "description": "Certutil Decode: Giải mã tệp văn bản Base64 thành payload thực thi exe.",
   "mitre_technique": "T1140",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.157476"
+  "generated_at": "2026-12-05T15:41:41.724587"
 }

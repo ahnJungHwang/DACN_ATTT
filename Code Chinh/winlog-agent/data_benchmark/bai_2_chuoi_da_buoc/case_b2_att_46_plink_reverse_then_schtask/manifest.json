@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_46_plink_reverse_then_schtask",
+  "category": "CommandAndControl",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: plink tạo reverse tunnel ra máy chủ ngoài -> scheduled task giữ kết nối.",
+  "mitre_technique": "T1572 / T1053.005",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.909137"
+}

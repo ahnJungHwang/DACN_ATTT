@@ -5,5 +5,5 @@
   "description": "Kỹ sư dùng certutil.exe tính mã hash SHA256 để kiểm tra toàn vẹn tệp tin ISO.",
   "mitre_technique": "-",
   "scenario": "Bài 3",
-  "generated_at": "2026-11-13T09:54:15.664692"
+  "generated_at": "2026-12-05T15:41:42.135112"
 }

@@ -1,0 +1,9 @@
+{
+  "case_id": "case_b2_att_34_golden_ticket_mimikatz",
+  "category": "CredentialAccess",
+  "ground_truth": "ALERT",
+  "description": "Chuỗi: mimikatz lấy hash krbtgt -> tạo Golden Ticket.",
+  "mitre_technique": "T1558.001",
+  "scenario": "Bài 2",
+  "generated_at": "2026-12-05T15:41:41.901134"
+}

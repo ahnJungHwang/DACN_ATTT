@@ -5,5 +5,5 @@
   "description": "Dừng và vô hiệu hóa dịch vụ cập nhật vá lỗi Windows Update.",
   "mitre_technique": "T1562.001",
   "scenario": "Bài 1",
-  "generated_at": "2026-11-13T09:54:15.181663"
+  "generated_at": "2026-12-05T15:41:41.742591"
 }

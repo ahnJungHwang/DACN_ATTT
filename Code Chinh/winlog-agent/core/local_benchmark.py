@@ -226,6 +226,42 @@ class CsvAppender:
                 w.writeheader()
             w.writerow(row)
 
+import psutil
+
+
+class PeakSampler:
+    """Lấy mẫu nền mỗi `interval` giây trong lúc suy luận, giữ giá trị ĐỈNH của nhiệt độ GPU, % GPU, VRAM và % CPU."""
+
+    def __init__(self, interval: float = 1.0):
+        self.interval = interval
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self.gpu_temp = 0
+        self.gpu_util = 0
+        self.vram = 0
+        self.cpu_util = 0.0
+
+    def _sample(self):
+        g = query_gpu_metrics()
+        self.gpu_temp = max(self.gpu_temp, g["gpu_temp_c"])
+        self.gpu_util = max(self.gpu_util, g["gpu_util_pct"])
+        self.vram = max(self.vram, g["vram_used_mib"])
+        self.cpu_util = max(self.cpu_util, psutil.cpu_percent(interval=None))
+
+    def _run(self):
+        psutil.cpu_percent(interval=None)  # mồi mốc đo đầu tiên
+        while not self._stop.wait(self.interval):
+            self._sample()
+
+    def __enter__(self):
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc):
+        self._stop.set()
+        self._thread.join()
+        self._sample()  # một mẫu cuối để ca ngắn hơn `interval` vẫn có số đo
+
 
 def build_local_test_cases() -> list[dict]:
     """Xây dựng 5 kịch bản tiêu biểu để đo hiệu năng Local và trình diễn ReAct Agent."""
