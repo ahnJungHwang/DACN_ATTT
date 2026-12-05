@@ -408,23 +408,31 @@ def ingest_logs(req: IngestRequest, request: Request):
     print(f"[!] Ket qua AI: {label} ({elapsed:.2f}s)", flush=True)
 
     # In nhật ký điều tra ReAct Agent (Thought -> Action Tool Call -> Observation) ra Terminal & SIEM
+    react_ran = False
     for b_item in result.get("batch_results", []):
-        so = b_item.get("second_opinion", {})
+        so = b_item.get("second_opinion") or {}
+        if not so:
+            continue
+        react_ran = True
+        print(f"    ┌─ [ReAct] Lô {b_item.get('batch')}: vòng 1 = {so.get('first_label')} -> tự điều tra bằng công cụ", flush=True)
         if so.get("error") or so.get("method") == "error":  # vòng 2 lỗi: không để im lặng (lô vẫn giữ nhãn vòng 1)
-            print(f"    [ReAct LỖI] lô {b_item.get('batch')}: {so.get('error') or so.get('reason', '')}"[:220], flush=True)
+            print(f"    │  [LỖI] {so.get('error') or so.get('reason', '')}"[:260], flush=True)
+        n = 0
         for r_step in so.get("react_trace", []):
             if r_step.get("step") in ("Action -> Observation", "Auto-Context"):
-                print(
-                    f"    [ReAct Tool] Thought: {r_step.get('thought', '')[:100]} -> "
-                    f"Call {r_step.get('tool')}('{r_step.get('query')}')",
-                    flush=True,
-                )
+                n += 1
+                obs = " ".join(str(r_step.get("observation", "")).split())
+                print(f"    │  Bước {n}  Thought    : {r_step.get('thought', '')[:200]}", flush=True)
+                print(f"    │          Action     : {r_step.get('tool')}('{r_step.get('query')}')"
+                      f"{'  (gọi trùng, bỏ qua)' if r_step.get('duplicate') else ''}", flush=True)
+                print(f"    │          Observation: {obs[:240]}{'…' if len(obs) > 240 else ''}", flush=True)
             elif r_step.get("step") == "Final Verdict":
-                print(
-                    f"    [ReAct Final] keep_alert={r_step.get('keep_alert')} | "
-                    f"{r_step.get('final_reason', '')[:140]}",
-                    flush=True,
-                )
+                keep = r_step.get("keep_alert")
+                outcome = {True: "XÁC NHẬN tấn công", False: "BÁC BỎ (hoạt động bình thường)"}.get(
+                    keep, "KHÔNG KẾT LUẬN được, giữ nhãn vòng 1")
+                print(f"    └─ Final: {outcome}  |  {r_step.get('final_reason', '')[:200]}", flush=True)
+    if not react_ran:
+        print("    [ReAct] Không kích hoạt: không có lô nghi vấn (ALERT/UNKNOWN) cần điều tra thêm.", flush=True)
 
     siem.record_verdict(req.client_id, req.hostname, verdict, elapsed=round(elapsed, 2), model=req.model)
 

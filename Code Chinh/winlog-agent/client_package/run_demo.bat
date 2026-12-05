@@ -20,13 +20,25 @@ echo   [3] Demo 3: Trich xuat Mat khau Bo nho LSASS - Mimikatz (MITRE T1003)
 echo   [4] Demo 4: Tao Backdoor User ^& Leo thang Quan tri vien (MITRE T1136 / T1098)
 echo   [5] Demo 5: Duy tri Xam nhap Khoi dong Registry Run Key (MITRE T1547.001)
 echo   [6] Demo 6: Chuoi Tan cong Toan dien APT (Full Cyber Kill Chain)
-echo   [7] Khoi chay Attack Simulator nang cao (Tuy chinh tham so)
-echo   [8] Mo thu muc chua cac file .bat doc lap (demos\)
+echo   [7] Demo 7 : LOLBAS Certutil ^& Bitsadmin (T1218)
+echo   [8] Demo 8 : Tat Defender ^& Xoa Shadow Copy (T1562/T1490)
+echo   [9] Demo 9 : Scheduled Task ^& WMI (T1053.005/T1047)
+echo   [10] Demo 10: Ca Bien Kho (VS Code Base64 ^& Certutil SHA256)
+echo   [11] Demo 11: Lanh tinh: IT cai goi MSI noi bo (kiem tra bao nham)
+echo   [12] Demo 12: Lanh tinh: Build du an bang MSBuild
+echo   [13] Demo 13: Lanh tinh: IT tao tai khoan nhan vien moi
+echo   [14] Demo 14: Lanh tinh: Thu muc chia se noi bo ^& sao luu
+echo   [15] Demo 15: Kerberoasting - do SPN (MITRE T1558.003)
+echo   [16] Demo 16: Xoa nhat ky Security - wevtutil (MITRE T1070.001)
+echo   [17] Demo 17: Dump SAM/SYSTEM bang reg save (MITRE T1003.002)
+echo   [18] Demo 18: LOLBin: msiexec URL ngoai ^& MSBuild (MITRE T1218)
+echo   [19] Khoi chay Attack Simulator nang cao (Tuy chinh tham so)
+echo   [20] Mo thu muc chua cac file .bat doc lap (demos\)
 echo   [Q] Thoat
 echo.
 echo ====================================================================================
 
-set /p opt="Vui long chon kich ban [0-8, Q de thoat]: "
+set /p opt="Vui long chon kich ban [0-20, Q de thoat]: "
 
 if /i "%opt%"=="q" exit /b
 if "%opt%"=="0" (
@@ -57,11 +69,23 @@ if "%opt%"=="6" (
     call "%CD%\demos\demo6_full_killchain.bat"
     goto :MENU
 )
-if "%opt%"=="7" (
+if "%opt%"=="7" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 7 & pause & goto :MENU )
+if "%opt%"=="8" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 8 & pause & goto :MENU )
+if "%opt%"=="9" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 9 & pause & goto :MENU )
+if "%opt%"=="10" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 10 & pause & goto :MENU )
+if "%opt%"=="11" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 11 & pause & goto :MENU )
+if "%opt%"=="12" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 12 & pause & goto :MENU )
+if "%opt%"=="13" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 13 & pause & goto :MENU )
+if "%opt%"=="14" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 14 & pause & goto :MENU )
+if "%opt%"=="15" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 15 & pause & goto :MENU )
+if "%opt%"=="16" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 16 & pause & goto :MENU )
+if "%opt%"=="17" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 17 & pause & goto :MENU )
+if "%opt%"=="18" ( powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\demos\simulate_attack.ps1" -Demo 18 & pause & goto :MENU )
+if "%opt%"=="19" (
     call "%CD%\demos\simulate_attack.bat"
     goto :MENU
 )
-if "%opt%"=="8" (
+if "%opt%"=="20" (
     explorer "demos"
     goto :MENU
 )

@@ -5,6 +5,7 @@ Quét log Windows thật từ 3 máy trạm bằng Qwen 2.5 3B và Llama 3.2 3B 
 **Đọc trước khi dùng số liệu:**
 - Số liệu lấy từ 3 báo cáo cũ, chạy bằng code trước 05/12/2026, **chưa chạy lại với luật LOLBin và prompt mới**. Không so trực tiếp với bảng 600 ca.
 - Các bộ log **chưa có nhãn từng ca**. "Báo động giả (FP)" là cảnh báo cuối cùng trên máy được coi là sạch, chưa có người kiểm lại từng lô. Vì vậy **không có Recall, Precision hay F1**, chỉ có số lô ALERT, tỉ lệ báo động giả (FPR) và độ đặc hiệu.
+- Các bảng không liệt kê **lô ERROR** (JSON bị cắt hoặc quá thời gian chờ), nên NORMAL + UNKNOWN + ALERT có thể nhỏ hơn 100%. Số lô ERROR đếm từ CSV: NHAN-LAM Qwen 77 (KB3) / 84 (KB2), Llama 11 / 10; DENIA 212041 Qwen 21, Llama 1; DENIA 105824 Qwen 16, Llama 0; An Qwen 47, Llama 4.
 - Đơn vị đánh giá là **lô** (nhóm sự kiện liên tiếp), không phải từng sự kiện.
 - Chỉ số: **ALERT** = lô bị cảnh báo cuối cùng; **FPR** = ALERT trên máy sạch / tổng lô; **Specificity (TNR)** = 1 − FPR; **UNKNOWN** = mô hình không kết luận (không tính là cảnh báo); **Vòng 2** = bước thẩm định lại cảnh báo; **ReAct** = tự gọi công cụ get_process_tree / get_logon_history / lookup_mitre_technique để hạ cảnh báo.
 
@@ -25,8 +26,8 @@ Quét log Windows thật từ 3 máy trạm bằng Qwen 2.5 3B và Llama 3.2 3B 
 | Chỉ số | Qwen, KB3 (AI) | Qwen, KB2 (Hybrid) | Llama, KB3 (AI) | Llama, KB2 (Hybrid) |
 | :--- | :---: | :---: | :---: | :---: |
 | Số lô | 1.309 | 1.406 | 1.309 | 1.406 |
-| NORMAL | 358 (27,3%) | 867 | 138 (10,5%) | 139 (9,9%) |
-| UNKNOWN | 853 (65,2%) | 368 | 1.159 (88,5%) | 1.257 (89,4%) |
+| NORMAL | 702 (53,6%) | 867 (61,7%) | 138 (10,5%) | 139 (9,9%) |
+| UNKNOWN | 432 (33,0%) | 368 (26,2%) | 1.159 (88,5%) | 1.257 (89,4%) |
 | Luật cứng bắt | – | 0 lô | – | 0 lô |
 | Báo động giả bị Vòng 2 chặn | – | 9 | – | 2 (#785, #1177) |
 | **ALERT cuối (FP)** | **98** | **87** | **1** (lô #730) | **0** |

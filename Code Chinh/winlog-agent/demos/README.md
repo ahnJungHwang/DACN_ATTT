@@ -15,6 +15,20 @@ Thư mục này chứa toàn bộ các kịch bản mô phỏng tấn công và 
 | **`demo4_backdoor_admin.bat`** | Tạo Backdoor & Leo quyền | T1136 / T1098 | Tạo user lạ `support_backdoor` và add vào nhóm Administrators | Phán quyết **ALERT**, phát hiện leo thang đặc quyền |
 | **`demo5_registry_persistence.bat`** | Duy trì Xâm nhập Run Key | T1547.001 (Registry Run) | Ghi đè khóa `HKCU\...\CurrentVersion\Run` | Phán quyết **ALERT**, phát hiện cơ chế Persistence |
 | **`demo6_full_killchain.bat`** | Chuỗi Tấn công Tổng hợp APT | Full Cyber Kill Chain | Brute-force -> C2 -> Mimikatz -> Backdoor -> Registry Persistence | Phán quyết **ALERT**, tổng hợp chuỗi tấn công liên hoàn |
+| **`demo7_lolbas_proxy.bat`** | LOLBAS certutil/bitsadmin | T1218 | Kỳ vọng **ALERT** |
+| **`demo8_impair_defenses.bat`** | Tắt Defender + xoá Shadow Copy | T1562/T1490 | Kỳ vọng **ALERT** |
+| **`demo9_schtasks_wmi.bat`** | Scheduled Task + WMI | T1053.005/T1047 | Kỳ vọng **ALERT** |
+| **`demo10_hard_negative_react.bat`** | Ca biên khó (VS Code Base64, certutil -hashfile) | Hợp lệ | Kỳ vọng **NORMAL** |
+| **`demo11_benign_msi_noi_bo.bat`** | IT cài MSI nội bộ | Hợp lệ | Kỳ vọng **NORMAL** |
+| **`demo12_benign_msbuild.bat`** | Build dự án bằng MSBuild | Hợp lệ | Kỳ vọng **NORMAL** |
+| **`demo13_benign_tao_tai_khoan.bat`** | IT tạo tài khoản nhân viên (không vào nhóm Admin) | Hợp lệ | Kỳ vọng **NORMAL** |
+| **`demo14_benign_thu_muc_chia_se.bat`** | Thư mục chia sẻ nội bộ + robocopy | Hợp lệ | Kỳ vọng **NORMAL** |
+| **`demo15_kerberoasting.bat`** | Kerberoasting | T1558.003 | Kỳ vọng **ALERT** |
+| **`demo16_xoa_log_wevtutil.bat`** | Xoá nhật ký Security | T1070.001 | Kỳ vọng **ALERT** |
+| **`demo17_reg_save_sam.bat`** | Dump SAM/SYSTEM bằng reg save | T1003.002 | Kỳ vọng **ALERT** |
+| **`demo18_lolbin_msiexec_msbuild.bat`** | msiexec URL ngoài + MSBuild thư mục Public | T1218 | Kỳ vọng **ALERT** |
+
+> Demo 11–18 (bổ sung 05/12/2026): các lệnh chỉ được **ghi ra** (Write-Output) trong ScriptBlock để sinh Event 4104/4688, không thực thi thật. Chưa kiểm tra kết quả AI trên máy thật; xem kết quả trên Server / Telegram.
 
 ---
 

@@ -132,6 +132,33 @@ Các điểm cần nói rõ:
 - **Mẫu số khác:** lần chạy 1 có 1 ca lỗi dữ liệu (ca 47 Bài 1) nên mẫu số là 599; các lần sau chạy đủ 600 ca.
 - **DeepBlueCLI và Sigma (mô phỏng) tăng recall** từ 15,3% lên 32,0% và 33,3% vì 70 ca mới chứa nhiều lệnh nằm trong luật regex (certutil, bitsadmin, wevtutil…); đây là hệ quả của dữ liệu, không phải bộ luật tốt lên. Hai bộ mô phỏng này không dùng luật LOLBin mới.
 
+## 5A. Vì sao Qwen hơn Llama (chỉ dựa trên số đo của nhóm)
+
+Số liệu tính lại được bằng `python core/phan_tich_qwen_llama.py` từ `results/benchmark600/comparison_details.csv` và `data_benchmark/` (lần chạy 3c).
+
+**Qwen hơn ở đâu, và không hơn ở đâu.** Recall gần như bằng nhau (Qwen 135/150, Llama 134/150; 90,0% so với 89,3%). Khác biệt nằm ở ca bình thường:
+
+| | Qwen | Llama |
+|---|---|---|
+| Báo giả (FP) trên 450 ca bình thường | 0 | 41 |
+| UNKNOWN / REVIEW | 0 / 0 | 119 / 9 |
+| Accuracy | 97,5% | 70,2% |
+| Giây / ca (cùng GPU, cả hai chạy 100% GPU, VRAM ~2,3 GB) | 6,1 | 12,3 |
+
+Với 16 ca tấn công mà luật cứng không bắt (AI một mình quyết định), Qwen báo ALERT 1 ca và cho NORMAL 15 ca; Llama báo ALERT 0 ca, NORMAL 10 ca và UNKNOWN 6 ca. Vậy **không mô hình nào tự tìm ra tấn công**; phần Recall của cả hai đến từ luật. Lý do chọn Qwen chỉ có thể dựa trên việc nó **không báo giả và không bỏ lửng**, không phải việc nó phát hiện tốt hơn.
+
+**Ba giả thuyết thầy nêu, đối chiếu với số đo:**
+
+1. **Prompt.** Hai mô hình dùng **cùng một prompt** (`build_system_prompt`), nên nội dung prompt không giải thích được khác biệt trong một lần chạy. Nhưng Llama **nhạy với thay đổi prompt và code** hơn Qwen rất nhiều: qua 5 lần chạy, Llama báo giả 329 → 0 → 35 → 35 → 41 ca và UNKNOWN 0 → 146 → … → 119 ca (lần 2 đảo từ báo giả sang UNKNOWN), còn Qwen báo giả 0, 3, 0, 0, 0. Đây là bằng chứng gián tiếp: Llama dao động giữa "báo nhiều" và "không kết luận" khi prompt đổi. Chưa thử viết prompt riêng cho Llama nên chưa biết có sửa được không.
+2. **Độ dài log.** Trên ca bình thường: log 1 sự kiện (226 ca) Llama UNKNOWN 21%, không FP; log 2 sự kiện (101 ca) UNKNOWN 43%; log 3–4 sự kiện (123 ca) Llama báo giả 33%. Ca bị báo giả trung bình 3,1 sự kiện / 4.333 ký tự, ca đúng 1,6 sự kiện / 2.338 ký tự. Lý do Llama ghi: "Có nhiều tiến trình mới được tạo trong thời gian ngắn". Qwen 0% ở mọi độ dài. **Hạn chế:** ca dài nhất chỉ 4 sự kiện, nên chưa kiểm được log dài; độ dài lẫn với loại ca (41 FP đều thuộc các nhóm `devops_deploy`, `network_monitoring`, `it_admin_remote_support`, `onedrive_sync_flow` của Bài 2 và `typo_admin_twice` của Bài 3).
+3. **Kiểu sự kiện.** Rõ nhất là **PowerShell ScriptBlock (Event 4104): Llama trả UNKNOWN 62/63 ca bình thường có 4104** (Qwen 0/63), chiếm hơn một nửa trong 113 ca bình thường Llama bỏ lửng. Ca có 4624/4625 bị Llama báo giả khoảng 15% (3/20 mỗi loại), Qwen 0%.
+
+**Log máy thật cùng chiều:** Llama trả UNKNOWN 75–90% số lô (Qwen 16–46%), Llama chỉ báo ALERT 0,2–0,6% còn Qwen 18–20% ở DENIA. Vì không có nhãn nên không biết Llama bỏ sót bao nhiêu.
+
+**Tốc độ không nhất quán giữa hai môi trường:** trên máy local, Llama chậm gấp đôi (12,3 so với 6,1 giây/ca); trên Kaggle với log thật, Llama nhanh hơn (4,6–5,7 so với 8–12 giây/lô). Chưa đo lý do (ví dụ độ dài đầu ra), nên không kết luận Qwen nhanh hơn nói chung.
+
+**Chưa kiểm chứng (cần thí nghiệm riêng):** (a) prompt riêng cho Llama, (b) thêm ca log dài hơn 4 sự kiện để tách tác động độ dài, (c) cùng một prompt nhưng bỏ phần gợi ý của luật để tách vai trò của luật, (d) lượng tử hoá và kích thước ngữ cảnh. Vì vậy, kết luận hiện tại chỉ là: **Qwen ổn định hơn và không báo giả trên bộ này; nguyên nhân gốc trong Llama chưa được xác định.**
+
 ## 6. Công cụ không dùng AI thật: DeepBlueCLI
 
 Ngoài bản mô phỏng ở trên, DeepBlueCLI **bản thật** đã được chạy trên log EVTX thật (không cùng dữ liệu 600 ca, vì 600 ca là file XML tự sinh):
