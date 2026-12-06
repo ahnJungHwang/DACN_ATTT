@@ -5,6 +5,8 @@
 | :--- | :--- | :--- | :--- |
 | **Lớp:** | 23DATA1 | **Ngày thực hiện:** | 05/12/2026 |
 
+**Video demo:** https://youtu.be/jP3FUk31drA
+
 ---
 
 # HỆ THỐNG GIÁM SÁT AN NINH WINDOWS EVENT LOG BẰNG AI LOCAL (WINLOG SOC)
