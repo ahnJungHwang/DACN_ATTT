@@ -173,6 +173,15 @@ Lỗi phát hiện và sửa trong lúc kiểm thử: lần chạy đầu phần
 
 ---
 
+### 7.5. Lỗi phát hiện khi chạy demo trên máy ảo
+
+Khi chạy thử trên máy ảo (bản `simulate_attack.ps1` mới) em gặp thêm hai lỗi và đã sửa trong cả `demos/` và `client_package/demos/`:
+
+1. **Phần "Lý do" trên cửa sổ client vẫn hiện chữ vỡ** (ví dụ `AÌ‰nh giÃ¡...`) dù đã giải mã UTF-8. Cách khắc phục: trước khi in, `Show-ServerVerdict` chuẩn hoá chuỗi (`Normalize FormD`), bỏ dấu và đổi `đ/Đ` thành `d/D`, nên lý do hiển thị là tiếng Việt không dấu và đúng ở mọi codepage của console. Em thử riêng đoạn xử lý với chuỗi mẫu: "AI đánh giá Đồi" thành "AI danh gia Doi".
+2. **Demo 11 và 12 (kịch bản lành tính) bị báo ALERT.** Nguyên nhân nằm ở cách demo tạo log, không phải ở lệnh lành tính: `Run-Scenario` chạy mỗi dòng lệnh bằng `powershell.exe -ExecutionPolicy Bypass -EncodedCommand <base64>`. Dòng lệnh này (Event 4688) khớp luật cứng `encoded_powershell` trong `core/analyze.py`, nên server kết luận ngay "PowerShell T1059.001 từ chữ ký có độ tin cậy cao"; AI chỉ nhận định thêm trên kết luận đó. Em kiểm chứng bằng cách đưa vào bộ luật hai sự kiện 4688 giống nhau về nội dung lệnh: bản `-EncodedCommand` ra T1059.001, bản `-Command` thì không ra gì. Trong DB cũng có nhiều sự kiện "PowerShell encoded command" mức 12 đúng thời điểm chạy Demo 11/12.
+   - **Cách sửa:** các kịch bản có `Expect = NORMAL` (Demo 11–14) chạy bằng `-Command` (dấu nháy kép trong lệnh được thoát), không dùng `-EncodedCommand`; nội dung lệnh vẫn xuất hiện trong log 4104 và 4688. Các kịch bản tấn công giữ nguyên `-EncodedCommand`. Quét lại toàn bộ script bằng bộ luật: không còn hàm nào kích hoạt luật cứng.
+   - **Chưa kiểm chứng:** chưa chạy lại Demo 11/12 trên máy ảo sau khi sửa. Hàm `Get-ServerAnalyses` (có `Invoke-WebRequest`) vẫn được ghi nhận là "PowerShell download/execute" ở log 4104 nhưng chưa đủ để thành ALERT; nếu Demo 0 hoặc 13 còn báo nhầm thì đây là nghi phạm tiếp theo.
+
 ## 8. Hạn chế còn lại
 
 - **Chưa chạy trên máy ảo thật:** phần in kết luận trên cửa sổ demo mới được kiểm bằng cách chạy các hàm thật từ máy host đến server qua HTTPS. Chưa có ảnh cửa sổ Demo 0–18 trên máy ảo sau khi chép `client_package/demos/simulate_attack.ps1` sang.
