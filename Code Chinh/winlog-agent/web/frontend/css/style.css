@@ -1466,6 +1466,16 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
 }
 
+.sidebar-backdrop {
+  display: none;  /* nếu không ẩn, div này chiếm 1 ô của grid và đẩy nội dung chính xuống */
+}
+
+.menu-toggle-btn {
+  display: none;
+  margin-right: 12px;
+  flex: none;
+}
+
 @media (max-width: 1200px) {
   .overview-grid {
     grid-template-columns: 1fr;
@@ -1476,8 +1486,34 @@ h1, h2, h3, h4, h5, h6 {
   .app-container {
     grid-template-columns: 1fr;
   }
-  .sidebar {
+  .sidebar {  /* thu nhỏ cửa sổ: menu thành ngăn kéo, mở bằng nút ☰ */
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    transition: left 0.2s ease;
+    z-index: 60;
+  }
+  body.sidebar-open .sidebar {
+    left: 0;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.25);
+  }
+  .sidebar-backdrop {
     display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 50;
+  }
+  body.sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+  .menu-toggle-btn {
+    display: inline-flex;
   }
   .kpi-cards-grid {
     grid-template-columns: 1fr;

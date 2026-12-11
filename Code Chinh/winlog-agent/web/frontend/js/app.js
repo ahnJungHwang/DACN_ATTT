@@ -157,6 +157,7 @@
   // -------------------------------------------------------------------------
   function showView(viewName) {
     State.activeView = viewName;
+    history.replaceState(null, "", "#" + viewName);  // F5 vẫn ở lại tab này
     $$(".nav-item").forEach(el => el.classList.toggle("active", el.dataset.view === viewName));
     $$(".tab-view").forEach(el => el.classList.toggle("active", el.id === `view-${viewName}`));
 
@@ -181,7 +182,7 @@
    */
   function renderConcentricRings(container, stats) {
     if (!container) return;
-    const total = stats ? stats.totalEvents : (State.isMock ? 9829 : (State.totals.events || State.events.length || 0));
+    const total = State.isMock ? mockEventTotal() : stats ? stats.totalEvents : ( (State.totals.events || State.events.length || 0));
     const w = 220, h = 180, cx = w / 2, cy = h / 2 + 10;
 
     let c4688 = 0, c4104 = 0, c4624 = 0;
@@ -386,7 +387,7 @@
   // -------------------------------------------------------------------------
 
   function renderOverview() {
-    const alerts = State.analyses.filter(a => a.label === "ALERT");
+    const alerts = State.analyses.filter(a => a.label === "ALERT").sort(byTimeDesc);
     const activeAgents = State.agents.filter(a => a.status === "active");
 
     // KPI values: when Mock, show mock stats. When Live, show real counts!
@@ -394,7 +395,7 @@
       $("#kpiTotalAlerts").textContent = State.isMock ? "14" : alerts.length;
     }
     if ($("#kpiTotalEvents")) {
-      const totalEv = State.isMock ? 34760 : (State.totals.events || State.events.length);
+      const totalEv = State.isMock ? mockEventTotal() : (State.totals.events || State.events.length);
       $("#kpiTotalEvents").textContent = totalEv.toLocaleString();
     }
     if ($("#kpiFailedLogons")) {
@@ -529,19 +530,35 @@
     return lines[0];
   }
 
-  function renderAlertsView() {
+  // Trạng thái xử lý (New / Investigating / Contained / False Positive) lưu ở SQLite, lấy qua /api/alerts
+  const SocStatus = { map: {}, last: 0 };
+  async function loadSocStatus(force) {
+    if (State.isMock || (!force && Date.now() - SocStatus.last < 5000)) return;
+    SocStatus.last = Date.now();
+    try {
+      const rows = await (await fetch("/api/alerts?limit=1000")).json();
+      const map = {};
+      rows.forEach(r => { map[r.id] = r; });
+      const changed = JSON.stringify(map) !== JSON.stringify(SocStatus.map);
+      SocStatus.map = map;
+      if (changed && State.activeView === "alerts") renderAlertsView(true);
+    } catch (e) { /* server cũ chưa có API -> bỏ qua */ }
+  }
+
+  function renderAlertsView(fromSoc) {
     const tableBody = $("#alertsTableBody");
     if (!tableBody) return;
+    if (!fromSoc) loadSocStatus();
 
     const query = ($("#alertsSearchInput") ? $("#alertsSearchInput").value : "").toLowerCase().trim();
-    let list = State.analyses.filter(a => a.label === "ALERT");
+    let list = State.analyses.filter(a => a.label === "ALERT").sort(byTimeDesc);
 
     if (query) {
       list = list.filter(a => (a.host + " " + a.reason + " " + a.id).toLowerCase().includes(query));
     }
 
     if (!list.length) {
-      tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted)">Không tìm thấy cảnh báo nào phù hợp</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted)">Không tìm thấy cảnh báo nào phù hợp</td></tr>`;
       return;
     }
 
@@ -552,6 +569,7 @@
         <td>${renderMitreBadges(a.stages)}</td>
         <td><span class="severity-pill critical">${escapeHtml(a.label)}</span></td>
         <td><span class="engine-source-tag">${escapeHtml(a.source.toUpperCase())}</span></td>
+        <td><span class="mitre-badge">${escapeHtml((SocStatus.map[a.id] || {}).status || "New")}</span></td>
         <td style="max-width:380px;">${escapeHtml(extractReasonHeadline(a.reason))}</td>
       </tr>
     `).join("");
@@ -564,7 +582,7 @@
     const query = ($("#eventsSearchInput") ? $("#eventsSearchInput").value : "").toLowerCase().trim();
     const chanFilter = $("#eventsChannelFilter") ? $("#eventsChannelFilter").value : "";
 
-    let list = State.events;
+    let list = State.events.slice().sort(byTimeDesc);
     if (chanFilter) list = list.filter(e => e.channel === chanFilter);
     if (query) {
       list = list.filter(e => (e.event_id + " " + e.host + " " + e.user + " " + e.rule + " " + e.summary).toLowerCase().includes(query));
@@ -688,6 +706,16 @@
           <div class="drawer-raw-box" style="white-space:pre-wrap; line-height:1.5;">${escapeHtml(incident.reason)}</div>
         </div>
 
+        ${State.isMock ? "" : `
+        <div>
+          <div class="drawer-section-title">Hành Động SOAR <span id="socStatusLabel" class="mitre-badge">${escapeHtml((SocStatus.map[incident.id] || {}).status || "New")}</span></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${[["isolate_host", "Isolate Host"], ["block_ip", "Block Source IP"], ["assign", "Assign to Analyst"], ["false_positive", "Mark as False Positive"]]
+              .map(([k, l]) => `<button class="select-pill" data-soar="${k}">${l}</button>`).join("")}
+          </div>
+          <div id="socActionLog" style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">Chỉ cập nhật trạng thái trong CSDL, không tác động lên máy thật.</div>
+        </div>`}
+
         ${incident.evidence && incident.evidence.length ? `
           <div>
             <div class="drawer-section-title">Mã Sự Kiện Bằng Chứng</div>
@@ -704,6 +732,21 @@
 
     const closeBtn = $("#drawerCloseBtn");
     if (closeBtn) closeBtn.onclick = closeDrawer;
+
+    content.querySelectorAll("[data-soar]").forEach(btn => btn.onclick = async () => {
+      try {
+        const r = await fetch("/api/alerts/" + encodeURIComponent(incident.id) + "/action", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: btn.dataset.soar, analyst: ($("#adminName") || {}).textContent || "analyst" })
+        });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
+        const d = await r.json();
+        $("#socStatusLabel").textContent = d.status;
+        $("#socActionLog").innerHTML = d.actions.map(x => `${escapeHtml(x.ts.replace("T", " "))} – ${escapeHtml(x.action)} (${escapeHtml(x.by)})`).join("<br>");
+        showToast("Đã cập nhật: " + btn.textContent, "info");
+        loadSocStatus(true);
+      } catch (e) { showToast("Lỗi: " + e.message, "alert"); }
+    });
   }
 
   function openEventDrawer(eventItem) {
@@ -761,6 +804,11 @@
   // -------------------------------------------------------------------------
   // 7. Data Mode Controller (Live Server vs Mock Demo)
   // -------------------------------------------------------------------------
+  // Tổng log của 4 bộ log thật từ 3 máy (NHAN-LAM 32.959 + DENIA 36.086 + 44.560 + An 35.758)
+  const REAL_MACHINE_EVENTS = 149363;
+  function mockEventTotal() { return REAL_MACHINE_EVENTS + (State.liveEvents || 0); }
+  const byTimeDesc = (a, b) => (Date.parse(b.ts) || 0) - (Date.parse(a.ts) || 0);
+
   function activateMockMode() {
     State.isMock = true;
     const mock = window.WinLogMock.getState();
@@ -784,8 +832,13 @@
     $("#btnModeMock").classList.add("active");
     if ($("#modeDemoBanner")) $("#modeDemoBanner").classList.add("active");
 
-    showToast("Đã chuyển sang chế độ Mock Data (14 Alerts, 34.760 Events, 3 Endpoints)", "info");
+    showToast("Đã chuyển sang chế độ Mock Data (14 Alerts, " + mockEventTotal().toLocaleString() + " Events, 3 Endpoints)", "info");
     renderCurrentView();
+    // cộng thêm số log client đã gửi về server (nếu server chạy)
+    fetch("/api/state?limit=1").then(r => r.json()).then(d => {
+      State.liveEvents = (d.totals && d.totals.events) || 0;
+      if (State.isMock) renderCurrentView();
+    }).catch(() => {});
   }
 
   async function activateLiveMode() {
@@ -929,6 +982,10 @@
 
     // 4. Mode Toggles (Live / Mock)
     $("#btnModeLive").addEventListener("click", activateLiveMode);
+    const setSidebar = open => document.body.classList.toggle("sidebar-open", open);
+    if ($("#menuToggleBtn")) $("#menuToggleBtn").addEventListener("click", () => setSidebar(!document.body.classList.contains("sidebar-open")));
+    if ($("#sidebarBackdrop")) $("#sidebarBackdrop").addEventListener("click", () => setSidebar(false));
+    $$(".nav-item").forEach(item => item.addEventListener("click", () => setSidebar(false)));
     $("#btnModeMock").addEventListener("click", activateMockMode);
 
     const btnSwitchToLive = $("#btnSwitchToLiveBanner");
@@ -987,6 +1044,8 @@
     }
 
     // 10. Initial Load
+    const savedView = location.hash.slice(1);
+    if (document.getElementById("view-" + savedView)) showView(savedView);
     activateLiveMode();
   });
 

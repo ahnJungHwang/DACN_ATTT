@@ -53,6 +53,81 @@ function Wait-AgentSync {
         Write-Host "    [Dong bo Client Agent] Con $s giay..." -ForegroundColor DarkGray
         Start-Sleep -Seconds 1
     }
+    Show-ServerVerdict
+}
+
+# Lay dia chi Server de hoi ket luan: bien WINLOG_SERVER, hoac doc SERVER_URL trong run_client.bat, hoac mac dinh
+function Get-ServerBase {
+    if ($env:WINLOG_SERVER) { return $env:WINLOG_SERVER.TrimEnd('/') }
+    foreach ($f in @("$PSScriptRoot\..\bat\run_client.bat", "$PSScriptRoot\..\run_client.bat", "$PSScriptRoot\run_client.bat")) {
+        if (Test-Path $f) {
+            $m = Select-String -Path $f -Pattern 'set SERVER_URL=(https?://[^/\s]+)' | Select-Object -First 1
+            if ($m) { return $m.Matches[0].Groups[1].Value }
+        }
+    }
+    return 'https://192.168.153.1:8443'
+}
+
+# Server dung chung chi tu ky -> bo qua loi SSL (giong client_agent.ps1)
+if (-not ([System.Management.Automation.PSTypeName]'TrustAllCertsPolicy').Type) {
+    Add-Type @"
+        using System.Net;
+        using System.Security.Cryptography.X509Certificates;
+        public class TrustAllCertsPolicy : ICertificatePolicy {
+            public bool CheckValidationResult(ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem) { return true; }
+        }
+"@
+}
+[System.Net.ServicePointManager]::CertificatePolicy = New-Object TrustAllCertsPolicy
+try { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 } catch {}
+
+$script:ServerBase = Get-ServerBase
+$script:Seen = @()
+
+function Get-ServerAnalyses {
+    try {
+        $r = Invoke-RestMethod -Uri "$($script:ServerBase)/api/state?limit=1" -TimeoutSec 8 -ErrorAction Stop
+        return @($r.analyses)
+    } catch { return $null }
+}
+
+# Sau khi doi Agent gui log: hoi Server va in ket luan cua may nay ngay tren cua so client
+function Show-ServerVerdict {
+    Write-Host "`n[*] Dang cho Server phan tich va tra ket luan (toi da 90 giay)..." -ForegroundColor Cyan
+    $deadline = (Get-Date).AddSeconds(90)
+    $found = @(); $quiet = 0; $reachable = $false
+    while ((Get-Date) -lt $deadline) {
+        $all = Get-ServerAnalyses
+        if ($null -ne $all) {
+            $reachable = $true
+            $fresh = @($all | Where-Object { $_.live -and ($script:Seen -notcontains $_.id) -and ($_.host -ieq $env:COMPUTERNAME) })
+            if ($fresh.Count -gt $found.Count) { $found = $fresh; $quiet = 0 }
+            elseif ($found.Count -gt 0) { $quiet += 3; if ($quiet -ge 9) { break } }
+        }
+        Start-Sleep -Seconds 3
+    }
+    if (-not $reachable) {
+        Write-Host "  [!] Khong ket noi duoc Server $($script:ServerBase). Kiem tra Server dang chay / dia chi IP." -ForegroundColor Red
+        return
+    }
+    if ($found.Count -eq 0) {
+        Write-Host '  [!] Chua thay ket luan moi tu Server cho may nay. Kiem tra Client Agent, Ollama va cua so Server.' -ForegroundColor Yellow
+        return
+    }
+    foreach ($a in $found) {
+        $script:Seen += $a.id
+        $color = 'Yellow'
+        if ($a.label -eq 'ALERT') { $color = 'Red' } elseif ($a.label -eq 'NORMAL') { $color = 'Green' }
+        $stages = ''
+        if ($a.stages) { $stages = ($a.stages -join '; ') }
+        Write-Host ("  >> KET QUA SERVER: {0}   (nguon: {1})" -f $a.label, $a.source) -ForegroundColor $color
+        if ($stages) { Write-Host "     MITRE : $stages" -ForegroundColor $color }
+        if ($a.reason) {
+            $why = ($a.reason -replace '\s+', ' ')
+            if ($why.Length -gt 220) { $why = $why.Substring(0, 220) + '...' }
+            Write-Host "     Ly do : $why" -ForegroundColor Gray
+        }
+    }
 }
 
 # ==============================================================================
@@ -444,6 +519,10 @@ function Show-Menu {
     if (-not $choice) { $choice = "6" }
     return $choice
 }
+
+# Ghi nho cac ket luan da co tren Server de chi in ket luan MOI cua lan demo nay
+$snap = Get-ServerAnalyses
+if ($snap) { $script:Seen = @($snap | ForEach-Object { $_.id }) }
 
 if ($Demo) {
     switch ($Demo) {

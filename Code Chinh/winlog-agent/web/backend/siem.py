@@ -43,6 +43,76 @@ _seen_keys: set = set()
 _totals = {"events": 0, "alerts": 0, "analyses": 0}
 _boot = time.time()
 
+# --------------------------------------------------------------- sqlite
+DB_PATH = BASE / "data" / "siem.db"
+_db = None
+
+
+def _db_init():
+    """Mở siem.db (bảng events, analyses); lỗi thì chỉ tắt lưu, dashboard vẫn chạy bằng RAM."""
+    global _db
+    try:
+        import sqlite3
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        _db = sqlite3.connect(DB_PATH, check_same_thread=False, isolation_level=None)
+        _db.execute("CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, ts TEXT, agent TEXT, data TEXT)")
+        _db.execute("CREATE TABLE IF NOT EXISTS analyses (id INTEGER PRIMARY KEY, ts TEXT, agent TEXT, data TEXT)")
+    except Exception as exc:
+        _db = None
+        print(f"[siem] sqlite tat: {exc}", flush=True)
+
+
+def _db_put(table: str, items: list[dict]):
+    if _db is None or not items:
+        return
+    try:
+        with _lock:
+            _db.execute("BEGIN")
+            _db.executemany(f"INSERT INTO {table} (ts, agent, data) VALUES (?,?,?)",
+                            [(i.get("ts", ""), i.get("agent", ""), json.dumps(i, ensure_ascii=False)) for i in items])
+            for t, cap in (("events", MAX_EVENTS * 20), ("analyses", MAX_ANALYSES * 20)):
+                # shortcut: chỉ giữ ~20x số dòng hiển thị, đủ cho demo; đổi sang dọn theo ngày nếu chạy dài
+                _db.execute(f"DELETE FROM {t} WHERE id <= (SELECT MAX(id) FROM {t}) - ?", (cap,))
+            _db.execute("COMMIT")
+    except Exception as exc:
+        print(f"[siem] sqlite ghi loi: {exc}", flush=True)
+
+
+def _db_restore():
+    """Nạp lại sự kiện/kết luận live của lần chạy trước (đánh dấu live=False = lịch sử)."""
+    if _db is None:
+        return
+    try:
+        evs = [json.loads(r[0]) for r in _db.execute(
+            f"SELECT data FROM (SELECT id, data FROM events ORDER BY id DESC LIMIT {MAX_EVENTS}) ORDER BY id")]
+        ans = [json.loads(r[0]) for r in _db.execute(
+            f"SELECT data FROM (SELECT id, data FROM analyses ORDER BY id DESC LIMIT {MAX_ANALYSES}) ORDER BY id")]
+    except Exception as exc:
+        print(f"[siem] sqlite doc loi: {exc}", flush=True)
+        return
+    with _lock:
+        have = {e["id"] for e in _events}
+        evs = [e for e in evs if e["id"] not in have]
+        have_a = {a["id"] for a in _analyses}
+        ans = [a for a in ans if a["id"] not in have_a]
+        for ev in evs:
+            ev["live"] = False
+            _events.append(ev)
+            _seen_keys.add((ev.get("host"), ev["id"].split("|")[1], ev.get("ts"), ev.get("event_id")))
+        for a in ans:
+            a["live"] = False
+            _analyses.append(a)
+        sorted_ev = sorted(_events, key=lambda e: e["ts"])
+        _events.clear()
+        _events.extend(sorted_ev)
+    for a in ans:
+        _touch_agent(a["agent"], a.get("host", ""), live=False, label=a.get("label"))
+    with _lock:
+        for ev in evs:
+            if ev.get("agent") in _agents:
+                _agents[ev["agent"]]["events"] += 1
+
+
 # ----------------------------------------------------------------- bus
 def _publish(type_: str, data) -> int:
     global _seq
@@ -309,6 +379,8 @@ def _store_events(raws: list[dict], agent: str, live: bool, recv_iso: str) -> li
             added.append(ev)
         if live:
             _totals["events"] += len(added)
+    if live:
+        _db_put("events", added)
     return added
 
 
@@ -359,6 +431,14 @@ def record_verdict(client_id: str, hostname: str, verdict: dict, *, status: str 
                 _totals["analyses"] += 1
                 if label == "ALERT":
                     _totals["alerts"] += 1
+        if live:
+            _db_put("analyses", [item])
+            if label == "ALERT":
+                try:
+                    import soc
+                    soc.on_verdict(item, [e for e in list(_events)[-300:] if e["agent"] == client_id][-5:])
+                except Exception as exc:
+                    print(f"[soc] luu canh bao loi: {exc}", flush=True)
         _touch_agent(client_id, hostname, alerts=1 if (label == "ALERT" and live) else 0, label=label, live=live)
         _publish("analysis", item)
         _publish("agent", _agent_list())
@@ -467,6 +547,10 @@ def install(app: FastAPI):
     _install_tee()
     _hook_server_shutdown()
     _load_history()
+    _db_init()
+    _db_restore()
+    import soc
+    soc.install(app)
 
     @app.on_event("shutdown")
     def _on_shutdown():
