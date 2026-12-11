@@ -129,8 +129,10 @@ class FullLogNoiseTests(unittest.TestCase):
 
 
 BASE_PROMPT_HASHES = {
-    frozenset({4104, 4624, 4625, 4648, 4688}): "8fe535636b94ee6a958c074e99368748ef1bee638aec2e2280e6c3618f055ad8",
-    frozenset({1102, 4104, 4624, 4688, 4698, 7045}): "5ffde5da487aa6b3fb56451ab3001f61fb5a2672a1153de795a96f526bf0fa60",
+    # Khoá lại ngày 11/12/2026: commit 38c406a (tuần 8) thêm dòng LOLBin vào prompt nên mã băm cũ 8fe535636b94… không còn đúng.
+    frozenset({4104, 4624, 4625, 4648, 4688}): "05ce0eeec2a9a0a8e63a2f02d46be685ccf012a35d86a82beaa445987abe16c2",
+    # cũng đổi ở 38c406a (5ffde5da487a… -> 6dbecae93a49…), cùng nguyên nhân
+    frozenset({1102, 4104, 4624, 4688, 4698, 7045}): "6dbecae93a497d7b3e68f818e81e88335f2567af46bf09ae141b3c210e15833d",
 }
 
 

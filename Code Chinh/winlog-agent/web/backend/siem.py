@@ -105,6 +105,14 @@ def _db_restore():
         sorted_ev = sorted(_events, key=lambda e: e["ts"])
         _events.clear()
         _events.extend(sorted_ev)
+    try:  # khôi phục bộ đếm tổng từ CSDL (trước đây khởi động lại là về 0)
+        n_ev = _db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+        n_an = _db.execute("SELECT COUNT(*) FROM analyses").fetchone()[0]
+        n_al = _db.execute("SELECT COUNT(*) FROM analyses WHERE json_extract(data, '$.label') = 'ALERT'").fetchone()[0]
+        with _lock:
+            _totals.update(events=n_ev, analyses=n_an, alerts=n_al)
+    except Exception as exc:
+        print(f"[siem] khong khoi phuc duoc bo dem: {exc}", flush=True)
     for a in ans:
         _touch_agent(a["agent"], a.get("host", ""), live=False, label=a.get("label"))
     with _lock:
@@ -551,6 +559,13 @@ def install(app: FastAPI):
     _db_restore()
     import soc
     soc.install(app)
+    # cảnh báo có từ trước (lịch sử results/, SQLite cũ) cũng phải có dòng trong soc_alerts để bấm được nút SOAR
+    for a in list(_analyses):
+        if a.get("label") == "ALERT":
+            try:
+                soc.on_verdict(a, [e for e in _events if e["agent"] == a["agent"]][-5:])
+            except Exception as exc:
+                print(f"[soc] nap canh bao cu loi: {exc}", flush=True)
 
     @app.on_event("shutdown")
     def _on_shutdown():

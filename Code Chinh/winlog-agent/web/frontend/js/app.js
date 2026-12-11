@@ -654,7 +654,7 @@
   }
 
   function renderCurrentView() {
-    if (State.activeView === "overview") renderOverview();
+    if (State.activeView === "overview") { renderOverview(); renderMitreMttr(); }
     else if (State.activeView === "alerts") renderAlertsView();
     else if (State.activeView === "events") renderEventsView();
     else if (State.activeView === "agents") renderAgentsView();
@@ -742,11 +742,53 @@
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
         const d = await r.json();
         $("#socStatusLabel").textContent = d.status;
-        $("#socActionLog").innerHTML = d.actions.map(x => `${escapeHtml(x.ts.replace("T", " "))} – ${escapeHtml(x.action)} (${escapeHtml(x.by)})`).join("<br>");
+        $("#socActionLog").innerHTML = fmtSocLog(d.actions);
         showToast("Đã cập nhật: " + btn.textContent, "info");
         loadSocStatus(true);
       } catch (e) { showToast("Lỗi: " + e.message, "alert"); }
     });
+
+    // nạp trạng thái và lịch sử hành động đã lưu trong SQLite
+    if (!State.isMock) {
+      fetch("/api/alerts/" + encodeURIComponent(incident.id)).then(r => r.ok ? r.json() : null).then(d => {
+        if (!d || !$("#socStatusLabel")) return;
+        $("#socStatusLabel").textContent = d.status;
+        if (d.actions.length) $("#socActionLog").innerHTML = fmtSocLog(d.actions);
+      }).catch(() => {});
+    }
+  }
+
+  function fmtSocLog(actions) {
+    return actions.map(x => `${escapeHtml(x.ts.replace("T", " "))} – ${escapeHtml(x.action)} (${escapeHtml(x.by)})` +
+      (x.detail ? `<div style="opacity:.85">↳ ${escapeHtml(x.detail)}</div>` : "")).join("<br>");
+  }
+
+  // Top kỹ thuật MITRE (đếm từ các cảnh báo đang hiển thị) + MTTR lấy từ SQLite qua /api/stats
+  const MttrCache = { at: 0, text: "" };
+  function renderMitreMttr() {
+    const list = $("#topMitreList");
+    if (!list) return;
+    const counts = {};
+    State.analyses.filter(a => a.label === "ALERT").forEach(a => {
+      new Set((a.stages || []).join(" ").match(/T\d{4}(?:\.\d{3})?/g) || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+    });
+    const top = Object.entries(counts).sort((x, y) => y[1] - x[1]).slice(0, 5);
+    list.innerHTML = top.length ? top.map(([t, n]) => `
+      <div class="category-stat-row">
+        <div class="category-stat-name"><span class="mitre-badge">${escapeHtml(t)}</span></div>
+        <div class="category-stat-value"><span>${n}</span></div>
+      </div>`).join("") : `<div style="font-size:12.5px; color:var(--text-muted); padding:6px 0;">Chưa có cảnh báo nào.</div>`;
+
+    const line = $("#mttrLine");
+    if (!line) return;
+    if (State.isMock) { line.textContent = "MTTR: chỉ có ở chế độ Live"; return; }
+    line.textContent = MttrCache.text || "MTTR: đang tải...";
+    if (Date.now() - MttrCache.at < 10000) return;
+    MttrCache.at = Date.now();
+    fetch("/api/stats").then(r => r.json()).then(s => {
+      MttrCache.text = s.mttr_minutes > 0 ? `MTTR trung bình: ${s.mttr_minutes} phút` : "MTTR: chưa có cảnh báo nào được xử lý";
+      if ($("#mttrLine")) $("#mttrLine").textContent = MttrCache.text;
+    }).catch(() => {});
   }
 
   function openEventDrawer(eventItem) {

@@ -5,9 +5,13 @@ SOAR action (isolate/block...) CHỈ cập nhật trạng thái trong DB, không
 """
 from __future__ import annotations
 
+import ipaddress
 import json
+import os
 import re
 import sqlite3
+import subprocess
+import sys
 import threading
 import time
 from collections import Counter
@@ -84,6 +88,34 @@ def on_verdict(item: dict, recent_events: list[dict]):
         ai_label="True Positive", ai_conf=item.get("confidence"), ai_reason=item.get("reason", "")))
 
 
+def _enforce(action: str, src_ip: str) -> str:
+    """Mô tả việc đã/sẽ làm trên máy chủ. Mặc định chỉ ghi nhận (DRY-RUN); đặt SOAR_ENFORCE=1 mới chạy thật.
+
+    block_ip thêm luật tường lửa chặn CHIỀU VÀO từ IP nguồn: nếu IP đó là Client Agent thì server cũng ngừng nhận log của máy đó.
+    isolate_host chưa có cơ chế thật (cần agent/EDR) nên chỉ ghi nhận trạng thái."""
+    if action == "isolate_host":
+        return "Chi ghi nhan trang thai: chua co co che cach ly may (can agent/EDR)"
+    if action != "block_ip":
+        return ""
+    try:
+        ip = ipaddress.ip_address(src_ip)
+    except ValueError:
+        return "Bo qua: canh bao nay khong co IP nguon hop le de chan"
+    if ip.is_loopback or ip.is_unspecified or ip.is_multicast:
+        return f"Bo qua: khong chan dia chi {ip}"
+    name = f"WinLog SOAR block {ip}"
+    cmd = ["netsh", "advfirewall", "firewall", "add", "rule", f"name={name}", "dir=in", "action=block", f"remoteip={ip}"]
+    if os.getenv("SOAR_ENFORCE") != "1" or sys.platform != "win32":
+        return "DRY-RUN (chua chay that; dat SOAR_ENFORCE=1 de bat): " + " ".join(cmd)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        out = (r.stdout or r.stderr).strip()[:120]
+        head = "DA CHAN" if r.returncode == 0 else "LOI KHI CHAN"
+        return f'{head} {ip} (go bo: netsh advfirewall firewall delete rule name="{name}") {out}'
+    except Exception as exc:
+        return f"LOI KHI CHAN {ip}: {exc}"
+
+
 class ActionBody(BaseModel):
     action: str
     analyst: str = "analyst01"
@@ -121,10 +153,11 @@ def install(app: FastAPI):
             raise HTTPException(400, f"action phải là một trong {list(ACTIONS)}")
         status, label = ACTIONS[body.action]
         with _lock:
-            r = _conn().execute("SELECT actions FROM soc_alerts WHERE id=?", (alert_id,)).fetchone()
+            r = _conn().execute("SELECT actions, src_ip FROM soc_alerts WHERE id=?", (alert_id,)).fetchone()
             if not r:
                 raise HTTPException(404, "Không có cảnh báo này")
-            log = json.loads(r["actions"] or "[]") + [{"ts": _iso(_now()), "action": label, "by": body.analyst}]
+            log = json.loads(r["actions"] or "[]") + [{"ts": _iso(_now()), "action": label, "by": body.analyst,
+                                                         "detail": _enforce(body.action, r["src_ip"])}]
             closed = _iso(_now()) if status in ("Contained", "False Positive") else None
             _conn().execute("UPDATE soc_alerts SET status=?, actions=?, closed_ts=COALESCE(?, closed_ts),"
                             " assignee=CASE WHEN ?='assign' THEN ? ELSE assignee END WHERE id=?",

@@ -86,8 +86,10 @@ $script:Seen = @()
 
 function Get-ServerAnalyses {
     try {
-        $r = Invoke-RestMethod -Uri "$($script:ServerBase)/api/state?limit=1" -TimeoutSec 8 -ErrorAction Stop
-        return @($r.analyses)
+        # Invoke-RestMethod (PowerShell 5.1) doc JSON khong co charset theo ISO-8859-1 -> vo dau tieng Viet; tu giai ma UTF-8
+        $resp = Invoke-WebRequest -Uri "$($script:ServerBase)/api/state?limit=1" -UseBasicParsing -TimeoutSec 8 -ErrorAction Stop
+        $json = [System.Text.Encoding]::UTF8.GetString($resp.RawContentStream.ToArray())
+        return @(($json | ConvertFrom-Json).analyses)
     } catch { return $null }
 }
 
@@ -124,6 +126,9 @@ function Show-ServerVerdict {
         if ($stages) { Write-Host "     MITRE : $stages" -ForegroundColor $color }
         if ($a.reason) {
             $why = ($a.reason -replace '\s+', ' ')
+            # bo dau tieng Viet de console hien thi dung o moi codepage
+            $why = ([string]$why).Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}', ''
+            $why = $why.Replace([string][char]0x0111, 'd').Replace([string][char]0x0110, 'D')
             if ($why.Length -gt 220) { $why = $why.Substring(0, 220) + '...' }
             Write-Host "     Ly do : $why" -ForegroundColor Gray
         }
@@ -450,7 +455,13 @@ function Run-Scenario {
         Write-Host "[$i/$($Lines.Count)] $l" -ForegroundColor Yellow
         # EncodedCommand tranh loi dau nhay trong lenh; chuoi van hien nguyen van trong ScriptBlock 4104 va cmdline 4688
         $b64 = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("Write-Output '" + ($l -replace "'", "''") + "' | Out-Null"))
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $b64 2>$null | Out-Null
+        if ($Expect -eq 'NORMAL') {
+            # Ca lanh tinh: khong dung -EncodedCommand (se kich hoat luat cung T1059.001 -> bao nham)
+            $cmdText = "Write-Output '" + ($l -replace "'", "''") + "' | Out-Null"
+            powershell.exe -NoProfile -Command ($cmdText -replace '"', '\"') 2>$null | Out-Null
+        } else {
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand $b64 2>$null | Out-Null
+        }
     }
 
     Write-Host " [OK] Da tao Event 4104 / 4688 cho DEMO $Id." -ForegroundColor Green
