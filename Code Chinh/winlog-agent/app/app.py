@@ -275,7 +275,7 @@ def ingest_logs(req: IngestRequest, request: Request):
             (case_dir / "powershell.xml").write_text(clean_ps, encoding="utf-8")
             (case_dir / "system.xml").write_text(clean_sys, encoding="utf-8")
 
-        siem.record_events(req.client_id, req.hostname, clean_sec, clean_ps)
+        siem.record_events(req.client_id, req.hostname, clean_sec, clean_ps, clean_sys)
 
         # Đo độ trễ: mốc thời gian sinh sự kiện (đồng hồ client) + lúc client gửi + lúc server nhận
         server_recv = alerting.utcnow()

@@ -121,6 +121,49 @@ def _db_restore():
                 _agents[ev["agent"]]["events"] += 1
 
 
+def _category_counts() -> dict:
+    """Đếm sự kiện theo event_id trên TOÀN BỘ siem.db (không bị giới hạn như danh sách nạp trong RAM).
+    DB tắt thì đếm từ bộ nhớ."""
+    if _db is not None:
+        try:
+            rows = _db.execute("SELECT json_extract(data,'$.event_id') eid, COUNT(*) n FROM events GROUP BY eid").fetchall()
+            return {int(r[0]): r[1] for r in rows if r[0] is not None}
+        except Exception as exc:
+            print(f"[siem] khong dem duoc event_id: {exc}", flush=True)
+    c: dict = {}
+    for e in _events:
+        c[e.get("event_id")] = c.get(e.get("event_id"), 0) + 1
+    return c
+
+
+def _db_snapshot(limit: int = MAX_EVENTS) -> dict:
+    """Chỉ dữ liệu đã lưu trong siem.db (không gồm lịch sử results/): sự kiện, kết luận, bộ đếm, máy trạm."""
+    if _db is None:
+        return {"events": [], "analyses": [], "agents": [], "categories": {},
+                "totals": {"events": 0, "alerts": 0, "analyses": 0}}
+    with _lock:
+        evs = [json.loads(r[0]) for r in _db.execute(
+            "SELECT data FROM (SELECT id, data FROM events ORDER BY id DESC LIMIT ?) ORDER BY id", (limit,))]
+        ans = [json.loads(r[0]) for r in _db.execute("SELECT data FROM analyses ORDER BY id")]
+        n_ev = _db.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+        per_agent = _db.execute("SELECT agent, MAX(json_extract(data,'$.host')), MIN(json_extract(data,'$.recv')),"
+                                " MAX(json_extract(data,'$.recv')), COUNT(*) FROM events GROUP BY agent").fetchall()
+    live = {a["client_id"]: a["status"] for a in _agent_list()}
+    agents = {}
+    for cid, host, first, last, n in per_agent:
+        agents[cid] = {"client_id": cid, "hostname": host or cid, "first_seen": first or "", "last_seen": last or "",
+                       "events": n, "alerts": 0, "last_verdict": None, "live": True,
+                       "status": live.get(cid, "disconnected")}
+    for a in ans:  # ans theo thứ tự cũ -> mới nên last_verdict là kết luận mới nhất
+        ag = agents.get(a.get("agent"))
+        if ag:
+            ag["last_verdict"] = a.get("label")
+            ag["alerts"] += a.get("label") == "ALERT"
+    return {"events": evs, "analyses": ans, "categories": _category_counts(),
+            "agents": sorted(agents.values(), key=lambda x: x["last_seen"], reverse=True),
+            "totals": {"events": n_ev, "analyses": len(ans), "alerts": sum(a.get("label") == "ALERT" for a in ans)}}
+
+
 # ----------------------------------------------------------------- bus
 def _publish(type_: str, data) -> int:
     global _seq
@@ -392,10 +435,12 @@ def _store_events(raws: list[dict], agent: str, live: bool, recv_iso: str) -> li
     return added
 
 
-def record_events(client_id: str, hostname: str, security_xml: str, powershell_xml: str):
-    """Gọi khi server nhận log mới từ client."""
+def record_events(client_id: str, hostname: str, security_xml: str, powershell_xml: str, system_xml: str = ""):
+    """Gọi khi server nhận log mới từ client (Security, PowerShell và System, ví dụ 7045 cài service)."""
     try:
-        raws = parse_events_xml(security_xml, "Security") + parse_events_xml(powershell_xml, "Microsoft-Windows-PowerShell/Operational")
+        raws = (parse_events_xml(security_xml, "Security")
+                + parse_events_xml(powershell_xml, "Microsoft-Windows-PowerShell/Operational")
+                + parse_events_xml(system_xml, "System"))
         added = _store_events(raws, client_id, True, _now_iso())
         _touch_agent(client_id, hostname, events=len(added))
         for ev in added:
@@ -596,6 +641,14 @@ def install(app: FastAPI):
         app.mount("/js", StaticFiles(directory=str(WEB_DIR / "js")), name="js")
     app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
 
+    @app.middleware("http")
+    async def _revalidate_static(request: Request, call_next):
+        # no-cache: trình duyệt luôn hỏi lại server (ETag -> 304 nếu không đổi), tránh chạy app.js cũ sau khi sửa code
+        resp = await call_next(request)
+        if request.url.path.startswith(("/js/", "/css/", "/static/")):
+            resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
     @app.get("/dashboard", include_in_schema=False)
     def dashboard():
         f = WEB_DIR / "index.html"
@@ -611,11 +664,20 @@ def install(app: FastAPI):
                 "uptime": int(time.time() - _boot),
                 "seq": _seq,
                 "totals": dict(_totals),
+                "categories": _category_counts(),
                 "events": list(_events)[-limit:],
                 "analyses": list(_analyses),
                 "agents": _agent_list(),
                 "terminal": list(_terminal),
             }
+
+    @app.get("/api/db", include_in_schema=False)
+    def db_snapshot(limit: int = Query(MAX_EVENTS, le=MAX_EVENTS)):
+        """Dữ liệu cho chế độ Mock Data: toàn bộ lấy từ CSDL siem.db."""
+        d = _db_snapshot(limit)
+        with _lock:
+            d["terminal"] = list(_terminal)
+        return d
 
     @app.get("/api/stream", include_in_schema=False)
     async def stream(request: Request, since: int = -1):

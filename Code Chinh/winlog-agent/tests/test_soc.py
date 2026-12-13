@@ -70,6 +70,15 @@ class SqlitePersistenceTests(SocBase):
         # sự kiện đã khôi phục không được ghi/đếm lại khi client gửi trùng
         self.assertEqual(0, len(siem._store_events([RAW], "agentA", True, "x")))
 
+    def test_system_log_saved_to_db(self):
+        sys_xml = ("<Events><Event><System><Provider Name='Service Control Manager'/><EventID>7045</EventID>"
+                   "<TimeCreated SystemTime='2026-12-13T01:00:00Z'/><EventRecordID>99</EventRecordID>"
+                   "<Channel>System</Channel><Computer>H1</Computer></System><EventData>"
+                   "<Data Name='ServiceName'>evilsvc</Data><Data Name='ImagePath'>C:\\x.exe</Data></EventData></Event></Events>")
+        siem.record_events("agentA", "H1", "", "", sys_xml)
+        rows = siem._db.execute("SELECT json_extract(data,'$.event_id'), json_extract(data,'$.channel') FROM events").fetchall()
+        self.assertEqual([(7045, "System")], rows)
+
     def test_history_not_written_to_db(self):
         siem._store_events([RAW], "case1", False, "2026-12-11T01:00:01Z")
         self.assertEqual(0, siem._db.execute("SELECT COUNT(*) FROM events").fetchone()[0])
@@ -150,6 +159,14 @@ class SoarEnforceTests(unittest.TestCase):
         with mock.patch("soc.subprocess.run") as run:
             self.assertIn("Chi ghi nhan", soc._enforce("isolate_host", "10.0.0.5"))
             run.assert_not_called()
+
+    def test_unblock_ip_dry_run_uses_delete_rule(self):
+        with mock.patch.dict(os.environ, {}, clear=False), mock.patch("soc.subprocess.run") as run:
+            os.environ.pop("SOAR_ENFORCE", None)
+            msg = soc._enforce("unblock_ip", "203.0.113.9")
+            run.assert_not_called()
+        self.assertIn("DRY-RUN", msg)
+        self.assertIn('delete rule name=WinLog SOAR block 203.0.113.9', msg)
 
 
 if __name__ == "__main__":

@@ -38,6 +38,7 @@ Tuần này em phát triển thêm cho dashboard WinLog SOC (không đổi giao 
 | 7 | Nhớ tab đang xem khi tải lại trang (F5) | Mục 4 |
 | 8 | Cửa sổ demo trên client in kết luận của server (ALERT/NORMAL, MITRE, lý do) | Mục 5 |
 | 9 | Xử lý lỗi cổng 8443 đang bị server cũ chiếm khi khởi động | Mục 6 |
+| 10 | Viết xong báo cáo học phần bản demo v2 | Báo cáo này |
 
 ---
 

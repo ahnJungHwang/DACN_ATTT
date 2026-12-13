@@ -30,6 +30,7 @@ OPEN = ("New", "Investigating")
 ACTIONS = {  # action -> (trạng thái mới, nhãn ghi log)
     "isolate_host": ("Contained", "Isolate Host"),
     "block_ip": ("Contained", "Block Source IP"),
+    "unblock_ip": ("Investigating", "Unblock Source IP"),
     "assign": ("Investigating", "Assign to Analyst"),
     "false_positive": ("False Positive", "Mark as False Positive"),
 }
@@ -95,7 +96,7 @@ def _enforce(action: str, src_ip: str) -> str:
     isolate_host chưa có cơ chế thật (cần agent/EDR) nên chỉ ghi nhận trạng thái."""
     if action == "isolate_host":
         return "Chi ghi nhan trang thai: chua co co che cach ly may (can agent/EDR)"
-    if action != "block_ip":
+    if action not in ("block_ip", "unblock_ip"):
         return ""
     try:
         ip = ipaddress.ip_address(src_ip)
@@ -104,16 +105,21 @@ def _enforce(action: str, src_ip: str) -> str:
     if ip.is_loopback or ip.is_unspecified or ip.is_multicast:
         return f"Bo qua: khong chan dia chi {ip}"
     name = f"WinLog SOAR block {ip}"
-    cmd = ["netsh", "advfirewall", "firewall", "add", "rule", f"name={name}", "dir=in", "action=block", f"remoteip={ip}"]
+    if action == "block_ip":
+        cmd = ["netsh", "advfirewall", "firewall", "add", "rule", f"name={name}", "dir=in", "action=block", f"remoteip={ip}"]
+        ok_head, fail_head, extra = "DA CHAN", "LOI KHI CHAN", f' (go bo: netsh advfirewall firewall delete rule name="{name}")'
+    else:  # unblock_ip: go luat tuong lua da them o tren
+        cmd = ["netsh", "advfirewall", "firewall", "delete", "rule", f"name={name}"]
+        ok_head, fail_head, extra = "DA GO CHAN", "LOI KHI GO CHAN", ""
     if os.getenv("SOAR_ENFORCE") != "1" or sys.platform != "win32":
         return "DRY-RUN (chua chay that; dat SOAR_ENFORCE=1 de bat): " + " ".join(cmd)
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
         out = (r.stdout or r.stderr).strip()[:120]
-        head = "DA CHAN" if r.returncode == 0 else "LOI KHI CHAN"
-        return f'{head} {ip} (go bo: netsh advfirewall firewall delete rule name="{name}") {out}'
+        head = ok_head if r.returncode == 0 else fail_head
+        return f'{head} {ip}{extra} {out}'
     except Exception as exc:
-        return f"LOI KHI CHAN {ip}: {exc}"
+        return f"{fail_head} {ip}: {exc}"
 
 
 class ActionBody(BaseModel):

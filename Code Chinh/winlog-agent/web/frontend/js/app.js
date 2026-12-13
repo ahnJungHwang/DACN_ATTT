@@ -20,7 +20,7 @@
     agents: [],
     terminal: [],
     totals: { events: 0, alerts: 0, analyses: 0 },
-    timeline: [],
+    categories: {},
     distribution: null,
     drawerItem: null,
     autoScrollTerminal: true,
@@ -107,6 +107,219 @@
     renderCharts();
   }
 
+  // Giao diện theo mùa. choice: "default" | "auto" (theo lịch Việt Nam, dương + âm lịch) | tên giao diện để xem thử.
+  // Màu biểu đồ giữ cố định vì chúng mã hoá dữ liệu (khớp chú thích), chỉ đổi màu chủ đạo và thẻ chính.
+  // sound chỉ bật khi người dùng tự chọn giao diện: trình duyệt chặn phát tiếng khi chưa có thao tác, và tiếng bất ngờ lúc mở trang gây khó chịu.
+  function applySeason(choice, animate, sound) {
+    const S = window.WinLogSeason;
+    let season = null;
+    if (choice === "auto") season = S.seasonFor(new Date());
+    else if (S.previewFor(choice)) season = { key: choice, greeting: `${S.previewFor(choice)} (xem thử)` };
+
+    const html = document.documentElement;
+    const changed = html.getAttribute("data-season") !== (season ? season.key : null);
+    if (season) html.setAttribute("data-season", season.key); else html.removeAttribute("data-season");
+    const g = $("#seasonGreeting");
+    if (g) { g.textContent = season ? season.greeting : ""; g.classList.toggle("active", !!season); }
+    if (season && changed && animate) seasonFall();
+    if (season && changed && sound && !seasonMuted()) playSeasonSound(season.key);
+  }
+
+  const seasonMuted = () => localStorage.getItem("winlog_season_mute") === "1";
+  function renderSeasonMute() {
+    const b = $("#seasonMuteBtn");
+    if (!b) return;
+    const muted = seasonMuted();
+    b.textContent = muted ? "🔇" : "🔊";
+    b.title = muted ? "Bật âm thanh dịp lễ" : "Tắt âm thanh dịp lễ";
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-pressed", String(muted));
+  }
+
+  // Âm thanh từng dịp, tổng hợp bằng Web Audio nên không cần file. Mỗi hàm lên lịch nốt vào `out` và trả về số giây phát.
+  const SEASON_SOUNDS = {
+    // Tiếng "hú" kiểu hồn ma, giống đàn theremin
+    halloween(ctx, out, t) {
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.18, t + 0.3);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, t);
+      osc.frequency.exponentialRampToValueAtTime(880, t + 0.8);
+      osc.frequency.exponentialRampToValueAtTime(260, t + 2.6);
+      const lfo = ctx.createOscillator(), depth = ctx.createGain();
+      lfo.frequency.value = 6;     // rung giọng 6 lần/giây
+      depth.gain.value = 18;
+      lfo.connect(depth).connect(osc.frequency);
+      osc.connect(out);
+      [osc, lfo].forEach(o => { o.start(t); o.stop(t + 2.7); });
+      return 2.7;
+    },
+    // Kèn hiệu: sol - đô - mi - sol, nốt cuối ngân dài
+    national(ctx, out, t) {
+      out.gain.value = 0.12;
+      const brass = ctx.createBiquadFilter();
+      brass.type = "lowpass";
+      brass.frequency.value = 2200;  // cắt bớt tiếng rè của sóng răng cưa cho giống kèn đồng
+      brass.connect(out);
+      for (const [f, s, d] of [[392, 0, 0.18], [523.25, 0.2, 0.18], [659.25, 0.4, 0.18], [783.99, 0.6, 0.9]]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sawtooth";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + s);
+        g.gain.exponentialRampToValueAtTime(1, t + s + 0.03);
+        g.gain.setValueAtTime(1, t + s + d - 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + s + d);
+        o.connect(g).connect(brass);
+        o.start(t + s);
+        o.stop(t + s + d + 0.02);
+      }
+      return 1.6;
+    },
+    // Tràng pháo Tết: 40 tiếng nổ ngắn, nhịp ngẫu nhiên
+    tet(ctx, out, t) {
+      out.gain.value = 0.35;
+      return crackle(ctx, out, t, 40, 0.7, 1);
+    },
+    // Chuông "Jingle Bells": mi mi mi, mi mi mi, mi sol đô rê mi
+    noel(ctx, out, t) {
+      out.gain.value = 0.16;
+      const E = 659.25, G = 783.99, C = 523.25, D = 587.33, q = 0.18;
+      const tune = [[E, 0, 1], [E, 1, 1], [E, 2, 2], [E, 4, 1], [E, 5, 1], [E, 6, 2],
+                    [E, 8, 1], [G, 9, 1], [C, 10, 1.5], [D, 11.5, 0.5], [E, 12, 3]];
+      for (const [f, beat, len] of tune) bell(ctx, out, f, t + beat * q, len * q + 0.25);
+      return 15 * q + 0.3;
+    },
+    // Ngày Phụ nữ: hộp nhạc dạo hợp âm đi lên nhẹ nhàng (đô mi sol si đô mi), nốt cuối ngân
+    women(ctx, out, t) {
+      out.gain.value = 0.12;
+      [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51].forEach((f, i) => bell(ctx, out, f, t + i * 0.16, i === 5 ? 1.4 : 0.7));
+      return 0.8 + 1.4;
+    },
+    // Ngày Nhà giáo: trống trường "tùng... tùng... tùng tùng tùng"
+    teacher(ctx, out, t) {
+      out.gain.value = 0.5;
+      for (const s of [0, 0.55, 1.1, 1.45, 1.8]) drum(ctx, out, t + s, 130);
+      return 2.3;
+    },
+    // Trung Thu: trống lân "tùng tùng cắc, tùng tùng cắc, tùng tùng tùng tùng" + chập chõa
+    trungthu(ctx, out, t) {
+      out.gain.value = 0.3;  // trống đánh dồn chồng tiếng lên nhau nên để nhỏ hơn trống trường
+      const q = 0.16;
+      for (const b of [0, 1, 4, 5, 8, 9, 10, 11]) drum(ctx, out, t + b * q, 110);
+      for (const b of [2, 6]) {
+        noiseHit(ctx, out, t + b * q, "bandpass", 2500, 1.2, 0.05);   // "cắc": gõ dùi vào tang trống
+        noiseHit(ctx, out, t + b * q, "highpass", 5000, 0.25, 0.3);   // chập chõa đánh nhẹ
+      }
+      noiseHit(ctx, out, t + 12 * q, "highpass", 5000, 0.6, 0.9);     // chập chõa xoè mạnh kết thúc
+      drum(ctx, out, t + 12 * q, 110);
+      return 12 * q + 1;
+    },
+    // Pháo hoa Tết Dương lịch: 2 quả bay lên (tiếng rít), nổ trầm, rồi lấp lánh
+    newyear(ctx, out, t) {
+      out.gain.value = 0.3;
+      for (const s of [t, t + 0.9]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(900, s);
+        o.frequency.exponentialRampToValueAtTime(2600, s + 0.6);
+        g.gain.setValueAtTime(0.0001, s);
+        g.gain.exponentialRampToValueAtTime(0.25, s + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, s + 0.6);
+        o.connect(g).connect(out);
+        o.start(s);
+        o.stop(s + 0.62);
+        noiseHit(ctx, out, s + 0.6, "lowpass", 400, 1.6, 1);   // tiếng nổ trầm
+        crackle(ctx, out, s + 0.75, 12, 1.6, 0.35);
+      }
+      return 2.8;
+    },
+  };
+
+  // Một tiếng chuông tần số f bắt đầu lúc s, dài d giây: nốt gốc + bồi âm quãng tám, đánh mạnh rồi tắt dần
+  function bell(ctx, out, f, s, d) {
+    for (const [mul, vol] of [[1, 1], [2, 0.3]]) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f * mul;
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.exponentialRampToValueAtTime(vol, s + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + d);
+      o.connect(g).connect(out);
+      o.start(s);
+      o.stop(s + d + 0.02);
+    }
+  }
+
+  // Một tiếng trống lúc s: cao độ tụt nhanh từ `from` Hz xuống một nửa nghe như "tùng"
+  function drum(ctx, out, s, from) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(from, s);
+    o.frequency.exponentialRampToValueAtTime(from * 0.42, s + 0.3);
+    g.gain.setValueAtTime(0.0001, s);
+    g.gain.exponentialRampToValueAtTime(1, s + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, s + 0.45);
+    o.connect(g).connect(out);
+    o.start(s);
+    o.stop(s + 0.47);
+  }
+
+  // Tiếng ồn trắng qua bộ lọc (type, freq), to `vol` rồi tắt dần trong `decay` giây: tiếng nổ, chập chõa, gõ tang trống
+  function noiseHit(ctx, out, s, type, freq, vol, decay) {
+    const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * decay), ctx.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf;
+    f.type = type;
+    f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, s);
+    g.gain.exponentialRampToValueAtTime(0.0001, s + decay);
+    src.connect(f).connect(g).connect(out);
+    src.start(s);
+  }
+
+  // n tiếng nổ lách tách ngắn từ tiếng ồn trắng; rate càng cao tiếng càng thanh, vol là độ lớn tối đa. Trả về thời điểm kết thúc (giây, tính từ t).
+  function crackle(ctx, out, t, n, rate, vol) {
+    const len = Math.floor(ctx.sampleRate * 0.05);
+    const pop = ctx.createBuffer(1, len, ctx.sampleRate), data = pop.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    let s = 0;
+    for (let i = 0; i < n; i++) {
+      s += 0.02 + Math.random() * 0.06;
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = pop;
+      src.playbackRate.value = rate + Math.random() * 0.8;
+      g.gain.value = vol * (0.4 + Math.random() * 0.6);
+      src.connect(g).connect(out);
+      src.start(t + s);
+    }
+    return s + 0.2;
+  }
+
+  function playSeasonSound(key) {
+    const make = SEASON_SOUNDS[key], AC = window.AudioContext || window.webkitAudioContext;
+    if (!make || !AC) return;
+    const ctx = new AC(), out = ctx.createGain();
+    out.connect(ctx.destination);
+    const secs = make(ctx, out, ctx.currentTime);
+    setTimeout(() => ctx.close(), secs * 1000 + 300);
+  }
+
+  function seasonFall() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = document.createElement("div");
+    box.className = "season-fall";
+    box.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement("span");
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      s.style.cssText = `--l:${rnd(0, 100)}%;--y:${rnd(5, 70)}%;--s:${rnd(10, 24)}px;--d:${rnd(3.5, 6)}s;--delay:${rnd(0, 1.5)}s;` +
+        `--x:${rnd(-60, 60)}px;--r:${rnd(-180, 180)}deg`;
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 8000);
+  }
+
   // -------------------------------------------------------------------------
   // 2. Admin Profile Management (Editable)
   // -------------------------------------------------------------------------
@@ -182,31 +395,25 @@
    */
   function renderConcentricRings(container, stats) {
     if (!container) return;
-    const total = State.isMock ? mockEventTotal() : stats ? stats.totalEvents : ( (State.totals.events || State.events.length || 0));
+    const total = stats ? stats.totalEvents : (State.totals.events || State.events.length || 0);
     const w = 220, h = 180, cx = w / 2, cy = h / 2 + 10;
 
-    let c4688 = 0, c4104 = 0, c4624 = 0;
-    if (State.isMock) {
-      c4688 = 2487;
-      c4104 = 1828;
-      c4624 = 1463;
-    } else {
-      State.events.forEach(e => {
-        const id = Number(e.event_id);
-        if (id === 4688) c4688++;
-        else if (id === 4104 || id === 4103) c4104++;
-        else if (id === 4624 || id === 4625) c4624++;
-      });
-      // Nếu tổng bằng 0 hoặc chưa có sự kiện
-      if (total === 0 && !State.events.length) {
-        c4688 = 0; c4104 = 0; c4624 = 0;
-      }
-    }
+    // cả Live và Mock: đếm theo event_id trên toàn bộ siem.db (lấy từ /api/state), không giới hạn như sự kiện nạp trong RAM
+    const cat = State.categories || {};
+    const g = id => Number(cat[id] || 0);
+    const c4688 = g(4688);
+    const c4104 = g(4104) + g(4103);
+    const c4624 = g(4624) + g(4625);
 
     // Update bottom breakdown rows to always match
     if ($("#catStat4688")) $("#catStat4688").textContent = c4688.toLocaleString();
     if ($("#catStat4104")) $("#catStat4104").textContent = c4104.toLocaleString();
     if ($("#catStat4624")) $("#catStat4624").textContent = c4624.toLocaleString();
+    // tỷ trọng thật trên tổng sự kiện trong CSDL (thay số % gán cứng trong HTML)
+    [["#catTrend4688", c4688], ["#catTrend4104", c4104], ["#catTrend4624", c4624]].forEach(([sel, c]) => {
+      const el = $(sel);
+      if (el) { el.textContent = (total ? Math.round(c / total * 1000) / 10 : 0) + "%"; el.className = "badge-trend positive"; }
+    });
 
     const isDark = State.theme === "dark";
     const denom = Math.max(1, total);
@@ -215,9 +422,9 @@
     const pct3 = Math.min(1, Math.max(0.08, c4624 ? c4624 / denom * 2.2 : 0.05));
 
     const rings = [
-      { r: 76, width: 8, pct: State.isMock ? 0.88 : pct1, color: "#2563eb", bg: isDark ? "#1e293b" : "#edf2f7" },
-      { r: 60, width: 8, pct: State.isMock ? 0.65 : pct2, color: "#ef4444", bg: isDark ? "#1e293b" : "#edf2f7" },
-      { r: 44, width: 8, pct: State.isMock ? 0.42 : pct3, color: isDark ? "#475569" : "#cbd5e1", bg: isDark ? "#1e293b" : "#edf2f7" }
+      { r: 76, width: 8, pct: pct1, color: "#2563eb", bg: isDark ? "#1e293b" : "#edf2f7" },
+      { r: 60, width: 8, pct: pct2, color: "#ef4444", bg: isDark ? "#1e293b" : "#edf2f7" },
+      { r: 44, width: 8, pct: pct3, color: isDark ? "#475569" : "#cbd5e1", bg: isDark ? "#1e293b" : "#edf2f7" }
     ];
 
     const startAngle = (140 * Math.PI) / 180;
@@ -311,7 +518,7 @@
                     x="${bar2X}" y="${yAttack}" width="${barW}" height="${hAttack}" rx="4" 
                     fill="${d.attack > 0 ? '#2563eb' : (isDark ? '#1e293b' : '#e2e8f0')}"/>`;
 
-      svg += `<text x="${groupX}" y="${h - 8}" fill="${textColor}" font-size="11" text-anchor="middle">${d.label}</text>`;
+      if (d.tick !== false) svg += `<text x="${groupX}" y="${h - 8}" fill="${textColor}" font-size="11" text-anchor="middle">${d.label}</text>`;
     });
 
     svg += `</svg>`;
@@ -345,41 +552,27 @@
 
   function renderCharts() {
     renderConcentricRings($("#concentricRingChart"), State.distribution);
-    renderDualBarChart($("#dualBarChart"), State.timeline);
+    const range = ($("#barChartFilter") || {}).value;
+    renderDualBarChart($("#dualBarChart"), computeTimeline(State.events, State.analyses, range));
   }
 
-  // Helper to extract timeline intervals from real event logs
-  function computeLiveTimeline(events, analyses) {
-    if (!events.length) {
-      return [
-        { label: "10m trước", normal: 0, attack: 0 },
-        { label: "8m trước", normal: 0, attack: 0 },
-        { label: "6m trước", normal: 0, attack: 0 },
-        { label: "4m trước", normal: 0, attack: 0 },
-        { label: "2m trước", normal: 0, attack: 0 },
-        { label: "Vừa xong", normal: 0, attack: 0 }
-      ];
-    }
-    const points = [];
-    for (let i = 5; i >= 0; i--) {
-      const minAgo = i * 5;
-      const label = i === 0 ? "Vừa xong" : `${minAgo}m trước`;
-      const tEnd = Date.now() - (i - 1) * 5 * 60 * 1000;
-      const tStart = Date.now() - i * 5 * 60 * 1000;
-
-      const countNormal = events.filter(e => {
-        const t = new Date(e.ts).getTime();
-        return t >= tStart && t < tEnd;
-      }).length;
-
-      const countAlert = analyses.filter(a => {
-        const t = new Date(a.ts).getTime();
-        return a.label === "ALERT" && t >= tStart && t < tEnd;
-      }).length;
-
-      points.push({ label, normal: countNormal, attack: countAlert });
-    }
-    return points;
+  // Biểu đồ theo ô chọn: "today" = 24 cột theo giờ của hôm nay, "week"/"month" = 7/30 cột theo ngày (giờ máy người xem)
+  // shortcut: chỉ đếm sự kiện đã nạp vào trình duyệt (Mock tối đa 5.000, Live 2.000 mới nhất); khi 30 ngày vượt số đó, chuyển sang đếm theo giờ bằng SQL trên server
+  function computeTimeline(events, analyses, range) {
+    const now = new Date();
+    const days = { week: 7, month: 30 }[range] || 0;  // 0 = hôm nay, chia theo giờ
+    const size = days ? 864e5 : 36e5, n = days || 24;
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - Math.max(days - 1, 0)).getTime();
+    const two = x => String(x).padStart(2, "0");
+    const pts = Array.from({ length: n }, (_, i) => {
+      const d = new Date(start + i * size);
+      return { label: days ? `${two(d.getDate())}/${two(d.getMonth() + 1)}` : `${i}h`, normal: 0, attack: 0,
+               tick: n <= 24 || (n - 1 - i) % 5 === 0 };  // 30 cột: ghi nhãn cách 5 ngày để chữ không chồng nhau
+    });
+    const slot = ts => { const i = Math.floor((Date.parse(ts) - start) / size); return i >= 0 && i < n ? pts[i] : null; };
+    events.forEach(e => { const p = slot(e.ts); if (p) p.normal++; });
+    analyses.forEach(a => { const p = a.label === "ALERT" && slot(a.ts); if (p) p.attack++; });
+    return pts;
   }
 
   // -------------------------------------------------------------------------
@@ -390,69 +583,51 @@
     const alerts = State.analyses.filter(a => a.label === "ALERT").sort(byTimeDesc);
     const activeAgents = State.agents.filter(a => a.status === "active");
 
-    // KPI values: when Mock, show mock stats. When Live, show real counts!
+    // KPI: Live = phiên đang kết nối, Mock = dữ liệu CSDL (State nạp từ /api/db), cùng một cách tính
+    const cat = State.categories || {};
+    const fails = Number(cat[4625] || 0);
     if ($("#kpiTotalAlerts")) {
-      $("#kpiTotalAlerts").textContent = State.isMock ? "14" : alerts.length;
+      $("#kpiTotalAlerts").textContent = alerts.length;
     }
     if ($("#kpiTotalEvents")) {
-      const totalEv = State.isMock ? mockEventTotal() : (State.totals.events || State.events.length);
-      $("#kpiTotalEvents").textContent = totalEv.toLocaleString();
+      $("#kpiTotalEvents").textContent = Number(State.totals.events || State.events.length).toLocaleString();
     }
     if ($("#kpiFailedLogons")) {
-      const fails = State.isMock ? 28 : State.events.filter(e => e.event_id === 4625).length;
       $("#kpiFailedLogons").textContent = fails;
     }
     if ($("#kpiActiveEndpoints")) {
-      const onlineCount = State.isMock ? 3 : activeAgents.length;
-      $("#kpiActiveEndpoints").textContent = `${onlineCount} Online`;
+      $("#kpiActiveEndpoints").textContent = `${activeAgents.length} Online`;
     }
 
     // Dynamic KPI Badges (Trends & Operation Status)
     if ($("#kpiBadgeAlerts")) {
-      $("#kpiBadgeAlerts").textContent = State.isMock ? "+62% Chặn trùng" : "Chống trùng AI/Rule";
+      $("#kpiBadgeAlerts").textContent = State.isMock ? "Từ CSDL" : "Chống trùng AI/Rule";
     }
     if ($("#kpiBadgeEvents")) {
       const bEvents = $("#kpiBadgeEvents");
-      if (State.isMock) {
-        bEvents.textContent = "+12.4% (Mock)";
-        bEvents.className = "badge-trend positive";
-      } else {
-        bEvents.textContent = "Live SSE";
-        bEvents.className = "badge-trend positive";
-      }
+      bEvents.textContent = State.isMock ? "siem.db" : "Live SSE";
+      bEvents.className = "badge-trend positive";
     }
     if ($("#kpiBadgeFailedLogons")) {
       const bFailed = $("#kpiBadgeFailedLogons");
-      if (State.isMock) {
-        bFailed.textContent = "-2.08% tuần";
-        bFailed.className = "badge-trend negative";
-      } else {
-        const fails = State.events.filter(e => e.event_id === 4625).length;
-        const totalLogons = State.events.filter(e => e.event_id === 4624 || e.event_id === 4625).length;
-        const failRate = totalLogons ? Math.round((fails / totalLogons) * 100) : 0;
-        bFailed.textContent = failRate > 0 ? `${failRate}% lỗi auth` : "0% lỗi auth";
-        bFailed.className = `badge-trend ${failRate > 10 ? "negative" : "positive"}`;
-      }
+      const totalLogons = fails + Number(cat[4624] || 0);
+      const failRate = totalLogons ? Math.round((fails / totalLogons) * 100) : 0;
+      bFailed.textContent = `${failRate}% lỗi auth`;
+      bFailed.className = `badge-trend ${failRate > 10 ? "negative" : "positive"}`;
     }
     if ($("#kpiBadgeLatency")) {
       const bLatency = $("#kpiBadgeLatency");
-      if (State.isMock) {
-        bLatency.textContent = "23.7s P95";
-        bLatency.className = "badge-trend positive";
+      const elapseds = State.analyses.map(a => Number(a.elapsed)).filter(n => !isNaN(n) && n > 0);
+      if (elapseds.length) {
+        elapseds.sort((a, b) => a - b);
+        bLatency.textContent = `${elapseds[Math.floor(elapseds.length * 0.95)].toFixed(1)}s P95`;
       } else {
-        const elapseds = State.analyses.map(a => Number(a.elapsed)).filter(n => !isNaN(n) && n > 0);
-        if (elapseds.length) {
-          elapseds.sort((a, b) => a - b);
-          const p95 = elapseds[Math.floor(elapseds.length * 0.95)].toFixed(1);
-          bLatency.textContent = `${p95}s P95`;
-        } else {
-          bLatency.textContent = activeAgents.length ? "23.7s P95" : "Chờ Agent";
-        }
-        bLatency.className = "badge-trend positive";
+        bLatency.textContent = "Chưa có số đo";
       }
+      bLatency.className = "badge-trend positive";
     }
     if ($("#kpiBadgeCategory")) {
-      $("#kpiBadgeCategory").textContent = State.isMock ? "+5.34%" : "3 nguồn log";
+      $("#kpiBadgeCategory").textContent = "3 nguồn log";
     }
 
     renderCharts();
@@ -460,7 +635,7 @@
     // Endpoints Card
     const endpointList = $("#overviewEndpointsList");
     if (endpointList) {
-      const ags = State.agents.length ? State.agents : (State.isMock ? window.WinLogMock.getState().agents : []);
+      const ags = State.agents;
       if (!ags.length) {
         endpointList.innerHTML = `<div style="text-align:center; padding:16px; font-size:12px; color:var(--text-muted)">Chưa có agent nào kết nối. Hãy chạy client_agent.ps1 trên máy client.</div>`;
       } else {
@@ -488,7 +663,7 @@
     if (recentTable) {
       const topAlerts = alerts.slice(0, 6);
       if (!topAlerts.length) {
-        recentTable.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted)">${State.isMock ? 'Đang tải sự cố mẫu...' : 'Chưa phát hiện sự cố an ninh nghiêm trọng nào trong phiên này.'}</td></tr>`;
+        recentTable.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted)">Chưa phát hiện sự cố an ninh nghiêm trọng nào.</td></tr>`;
       } else {
         recentTable.innerHTML = topAlerts.map(a => `
           <tr data-incident-id="${escapeHtml(a.id)}">
@@ -533,7 +708,7 @@
   // Trạng thái xử lý (New / Investigating / Contained / False Positive) lưu ở SQLite, lấy qua /api/alerts
   const SocStatus = { map: {}, last: 0 };
   async function loadSocStatus(force) {
-    if (State.isMock || (!force && Date.now() - SocStatus.last < 5000)) return;
+    if (!force && Date.now() - SocStatus.last < 5000) return;
     SocStatus.last = Date.now();
     try {
       const rows = await (await fetch("/api/alerts?limit=1000")).json();
@@ -570,7 +745,7 @@
         <td><span class="severity-pill critical">${escapeHtml(a.label)}</span></td>
         <td><span class="engine-source-tag">${escapeHtml(a.source.toUpperCase())}</span></td>
         <td><span class="mitre-badge">${escapeHtml((SocStatus.map[a.id] || {}).status || "New")}</span></td>
-        <td style="max-width:380px;">${escapeHtml(extractReasonHeadline(a.reason))}</td>
+        <td class="reason-cell" style="max-width:380px;"><div>${escapeHtml(extractReasonHeadline(a.reason))}</div></td>
       </tr>
     `).join("");
   }
@@ -609,7 +784,7 @@
     const tableBody = $("#agentsTableBody");
     if (!tableBody) return;
 
-    const list = State.agents.length ? State.agents : (State.isMock ? window.WinLogMock.getState().agents : []);
+    const list = State.agents;
     if (!list.length) {
       tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted)">Chưa có agent nào kết nối</td></tr>`;
       return;
@@ -681,7 +856,7 @@
       <div class="drawer-body">
         <div>
           <div class="drawer-section-title">Trạng Thái & Mức Độ</div>
-          <div style="display:flex; gap:10px; align-items:center;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
             <span class="severity-pill critical">${escapeHtml(incident.label)}</span>
             <span class="engine-source-tag">${escapeHtml(incident.source.toUpperCase())}</span>
             <span class="mono-text" style="color:var(--text-muted)">Mô hình: ${escapeHtml(incident.model || "Local Engine")}</span>
@@ -706,20 +881,19 @@
           <div class="drawer-raw-box" style="white-space:pre-wrap; line-height:1.5;">${escapeHtml(incident.reason)}</div>
         </div>
 
-        ${State.isMock ? "" : `
         <div>
           <div class="drawer-section-title">Hành Động SOAR <span id="socStatusLabel" class="mitre-badge">${escapeHtml((SocStatus.map[incident.id] || {}).status || "New")}</span></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            ${[["isolate_host", "Isolate Host"], ["block_ip", "Block Source IP"], ["assign", "Assign to Analyst"], ["false_positive", "Mark as False Positive"]]
+            ${[["isolate_host", "Isolate Host"], ["block_ip", "Block Source IP"], ["unblock_ip", "Unblock Source IP"], ["assign", "Assign to Analyst"], ["false_positive", "Mark as False Positive"]]
               .map(([k, l]) => `<button class="select-pill" data-soar="${k}">${l}</button>`).join("")}
           </div>
           <div id="socActionLog" style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">Chỉ cập nhật trạng thái trong CSDL, không tác động lên máy thật.</div>
-        </div>`}
+        </div>
 
         ${incident.evidence && incident.evidence.length ? `
           <div>
             <div class="drawer-section-title">Mã Sự Kiện Bằng Chứng</div>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
               ${incident.evidence.map(e => `<span class="mitre-badge">Event ${escapeHtml(e)}</span>`).join("")}
             </div>
           </div>
@@ -749,13 +923,11 @@
     });
 
     // nạp trạng thái và lịch sử hành động đã lưu trong SQLite
-    if (!State.isMock) {
-      fetch("/api/alerts/" + encodeURIComponent(incident.id)).then(r => r.ok ? r.json() : null).then(d => {
-        if (!d || !$("#socStatusLabel")) return;
-        $("#socStatusLabel").textContent = d.status;
-        if (d.actions.length) $("#socActionLog").innerHTML = fmtSocLog(d.actions);
-      }).catch(() => {});
-    }
+    fetch("/api/alerts/" + encodeURIComponent(incident.id)).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !$("#socStatusLabel")) return;
+      $("#socStatusLabel").textContent = d.status;
+      if (d.actions.length) $("#socActionLog").innerHTML = fmtSocLog(d.actions);
+    }).catch(() => {});
   }
 
   function fmtSocLog(actions) {
@@ -781,7 +953,6 @@
 
     const line = $("#mttrLine");
     if (!line) return;
-    if (State.isMock) { line.textContent = "MTTR: chỉ có ở chế độ Live"; return; }
     line.textContent = MttrCache.text || "MTTR: đang tải...";
     if (Date.now() - MttrCache.at < 10000) return;
     MttrCache.at = Date.now();
@@ -846,27 +1017,29 @@
   // -------------------------------------------------------------------------
   // 7. Data Mode Controller (Live Server vs Mock Demo)
   // -------------------------------------------------------------------------
-  // Tổng log của 4 bộ log thật từ 3 máy (NHAN-LAM 32.959 + DENIA 36.086 + 44.560 + An 35.758)
-  const REAL_MACHINE_EVENTS = 149363;
-  function mockEventTotal() { return REAL_MACHINE_EVENTS + (State.liveEvents || 0); }
   const byTimeDesc = (a, b) => (Date.parse(b.ts) || 0) - (Date.parse(a.ts) || 0);
 
-  function activateMockMode() {
-    State.isMock = true;
-    const mock = window.WinLogMock.getState();
+  function categoryDistribution() {
+    const c = id => Number((State.categories || {})[id] || 0);
+    return {
+      totalEvents: State.totals.events || State.events.length,
+      categories: [
+        { name: "Process (4688)", count: c(4688), change: "+0%", level: "med" },
+        { name: "PowerShell (4104)", count: c(4104), change: "+0%", level: "high" },
+        { name: "Logon / Auth (4624)", count: c(4624), change: "+0%", level: "crit" }
+      ]
+    };
+  }
 
-    Object.assign(State, {
-      events: mock.events,
-      analyses: mock.analyses,
-      agents: mock.agents,
-      terminal: mock.terminal,
-      totals: mock.totals,
-      timeline: mock.timeline,
-      distribution: mock.distribution
-    });
+  // Mock Data: toàn bộ dữ liệu lấy từ CSDL thật siem.db (/api/db), không gồm lịch sử results/ và không nhận realtime
+  async function activateMockMode() {
+    State.isMock = true;
+    State.autoFallback = false;  // bấm Mock bằng tay thì không tự quay lại Live
+    // đóng SSE: không trộn sự kiện realtime vào, và tránh onerror tự kéo về Live khi server đóng stream
+    if (window._sseConnection) { window._sseConnection.close(); window._sseConnection = null; }
 
     const statusPill = $("#connStatusText");
-    if (statusPill) statusPill.textContent = "Chế độ Mock Demo";
+    if (statusPill) statusPill.textContent = "Dữ liệu CSDL (siem.db)";
     const statusDot = $("#connStatusDot");
     if (statusDot) statusDot.className = "status-indicator-dot";
 
@@ -874,13 +1047,30 @@
     $("#btnModeMock").classList.add("active");
     if ($("#modeDemoBanner")) $("#modeDemoBanner").classList.add("active");
 
-    showToast("Đã chuyển sang chế độ Mock Data (14 Alerts, " + mockEventTotal().toLocaleString() + " Events, 3 Endpoints)", "info");
+    let d;
+    try {
+      const r = await fetch("/api/db");
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      d = await r.json();
+    } catch (err) {
+      d = { events: [], analyses: [], agents: [], terminal: [], categories: {}, totals: { events: 0, alerts: 0, analyses: 0 } };
+      showToast("Không đọc được CSDL từ server: " + err.message, "alert");
+    }
+    if (!State.isMock) return;  // người dùng đã bấm Live trong lúc chờ
+
+    Object.assign(State, {
+      events: d.events || [],
+      analyses: d.analyses || [],
+      agents: d.agents || [],
+      terminal: d.terminal || [],
+      totals: d.totals,
+      categories: d.categories || {}
+    });
+    State.distribution = categoryDistribution();
+
+    showToast(`Mock Data từ CSDL: ${State.totals.events.toLocaleString()} sự kiện, ${State.totals.alerts} cảnh báo`, "info");
     renderCurrentView();
-    // cộng thêm số log client đã gửi về server (nếu server chạy)
-    fetch("/api/state?limit=1").then(r => r.json()).then(d => {
-      State.liveEvents = (d.totals && d.totals.events) || 0;
-      if (State.isMock) renderCurrentView();
-    }).catch(() => {});
+    loadSocStatus(true);
   }
 
   async function activateLiveMode() {
@@ -905,19 +1095,11 @@
         agents: data.agents || [],
         terminal: data.terminal || [],
         totals: data.totals || { events: (data.events || []).length, alerts: 0, analyses: 0 },
+        categories: data.categories || {},
         seq: data.seq || 0
       });
 
-      // Compute live timeline and distribution from actual events
-      State.timeline = computeLiveTimeline(State.events, State.analyses);
-      State.distribution = {
-        totalEvents: State.totals.events || State.events.length,
-        categories: [
-          { name: "Process (4688)", count: State.events.filter(e => e.event_id === 4688).length, change: "+0%", level: "med" },
-          { name: "PowerShell (4104)", count: State.events.filter(e => e.event_id === 4104).length, change: "+0%", level: "high" },
-          { name: "Logon / Auth (4624)", count: State.events.filter(e => e.event_id === 4624).length, change: "+0%", level: "crit" }
-        ]
-      };
+      State.distribution = categoryDistribution();
 
       if (statusPill) statusPill.textContent = "Kết nối Server Live (8443)";
       const statusDot = $("#connStatusDot");
@@ -930,6 +1112,9 @@
       console.warn("Live backend unreachable, falling back to mock mode:", err);
       showToast("Không thể kết nối Server 8443, tự động chuyển về chế độ Mock Demo", "alert");
       activateMockMode();
+      // server có thể đang khởi động lại: tự thử Live lại, trừ khi người dùng đã bấm Mock
+      State.autoFallback = true;
+      setTimeout(() => { if (State.isMock && State.autoFallback) activateLiveMode(); }, 10000);
     }
   }
 
@@ -956,6 +1141,7 @@
         const ev = JSON.parse(m.data);
         State.events.unshift(ev);
         State.totals.events++;
+        State.categories[ev.event_id] = (State.categories[ev.event_id] || 0) + 1;
         if (State.events.length > 3000) State.events.pop();
         if (State.activeView === "overview" || State.activeView === "events") renderCurrentView();
       });
@@ -993,6 +1179,25 @@
       applyTheme(State.theme === "dark" ? "light" : "dark");
     });
 
+    // Giao diện theo mùa: nhớ lựa chọn; mặc định "Theo lịch Việt Nam" (ngoài dịp lễ trông như giao diện mặc định)
+    const seasonChoice = () => localStorage.getItem("winlog_season") || "auto";
+    const seasonSel = $("#seasonSelect");
+    if (seasonSel) {
+      seasonSel.value = seasonChoice();
+      seasonSel.addEventListener("change", () => {
+        localStorage.setItem("winlog_season", seasonSel.value);
+        applySeason(seasonSel.value, true, true);
+      });
+    }
+    renderSeasonMute();
+    $("#seasonMuteBtn")?.addEventListener("click", () => {
+      localStorage.setItem("winlog_season_mute", seasonMuted() ? "0" : "1");
+      renderSeasonMute();
+      if (!seasonMuted()) playSeasonSound(document.documentElement.dataset.season);  // bật lại thì phát thử một lần để biết đã có tiếng
+    });
+    applySeason(seasonChoice(), true);
+    setInterval(() => applySeason(seasonChoice(), false), 36e5);  // để trang mở qua ngày mới vẫn đổi đúng dịp lễ
+
     // 2. Setup Stored Admin Profile
     updateAdminUI(State.adminProfile.name, State.adminProfile.role);
 
@@ -1022,16 +1227,21 @@
       item.addEventListener("click", () => showView(item.dataset.view));
     });
 
-    // 4. Mode Toggles (Live / Mock)
-    $("#btnModeLive").addEventListener("click", activateLiveMode);
+    // 4. Mode Toggles (Live / Mock): nhớ chế độ người dùng bấm để F5 / "Làm Mới Trạng Thái" mở lại đúng chế độ
+    const chooseMode = mode => () => {
+      localStorage.setItem("winlog_mode", mode);
+      (mode === "mock" ? activateMockMode : activateLiveMode)();
+    };
+    $("#btnModeLive").addEventListener("click", chooseMode("live"));
     const setSidebar = open => document.body.classList.toggle("sidebar-open", open);
     if ($("#menuToggleBtn")) $("#menuToggleBtn").addEventListener("click", () => setSidebar(!document.body.classList.contains("sidebar-open")));
     if ($("#sidebarBackdrop")) $("#sidebarBackdrop").addEventListener("click", () => setSidebar(false));
     $$(".nav-item").forEach(item => item.addEventListener("click", () => setSidebar(false)));
-    $("#btnModeMock").addEventListener("click", activateMockMode);
+    $("#btnModeMock").addEventListener("click", chooseMode("mock"));
 
     const btnSwitchToLive = $("#btnSwitchToLiveBanner");
-    if (btnSwitchToLive) btnSwitchToLive.addEventListener("click", activateLiveMode);
+    if (btnSwitchToLive) btnSwitchToLive.addEventListener("click", chooseMode("live"));
+    if ($("#barChartFilter")) $("#barChartFilter").addEventListener("change", renderCharts);
 
     // 5. Drawer Backdrop
     $("#drawerBackdrop").addEventListener("click", closeDrawer);
@@ -1080,15 +1290,16 @@
     const dateEl = $("#currentDateDisplay");
     if (dateEl) {
       const now = new Date();
+      const L = window.WinLogSeason.solarToLunar(now.getDate(), now.getMonth() + 1, now.getFullYear());
       dateEl.textContent = now.toLocaleDateString("vi-VN", {
         weekday: "long", year: "numeric", month: "long", day: "numeric"
-      });
+      }) + ` (${L.day}/${L.month}${L.leap ? " nhuận" : ""} âm lịch)`;
     }
 
     // 10. Initial Load
     const savedView = location.hash.slice(1);
     if (document.getElementById("view-" + savedView)) showView(savedView);
-    activateLiveMode();
+    if (localStorage.getItem("winlog_mode") === "mock") activateMockMode(); else activateLiveMode();
   });
 
 })();

@@ -59,7 +59,7 @@
   --card-shadow-hover: 0 16px 36px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
 
   --hero-card-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  --hero-card-shadow: 0 14px 30px -8px rgba(37, 99, 235, 0.38);
+  --hero-card-shadow: 0 14px 30px -8px color-mix(in srgb, var(--brand-600) 38%, transparent);
 
   --chart-grid: #edf2f7;
   --chart-bar-bg: #e2e8f0;
@@ -194,7 +194,7 @@ h1, h2, h3, h4, h5, h6 {
   color: #ffffff;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-600) 30%, transparent);
 }
 
 .brand-text h1 {
@@ -249,7 +249,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--brand-600);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--brand-600) 45%, transparent);
 }
 
 .nav-item svg {
@@ -362,9 +362,14 @@ h1, h2, h3, h4, h5, h6 {
 /* Top App Header Bar */
 .top-header {
   display: flex;
+  flex-wrap: wrap;  /* thiếu chỗ thì nhóm nút xuống hàng dưới tiêu đề thay vì tràn ra ngoài */
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+.header-title-box {
+  flex: 1 1 300px;
+  min-width: 0;
 }
 
 .header-title-box h2 {
@@ -385,6 +390,9 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;  /* lời chúc dài thì tự xuống dòng trong khung tiêu đề, không ép gãy nút Mock Data / tên admin */
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 
 /* Search Box */
@@ -446,7 +454,7 @@ h1, h2, h3, h4, h5, h6 {
 .mode-btn.active {
   background: var(--brand-600);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-600) 30%, transparent);
 }
 
 /* Icon Buttons (Theme toggle, Sound, Notifications) */
@@ -500,7 +508,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .admin-profile:hover {
   border-color: var(--brand-500);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-600) 15%, transparent);
   transform: translateY(-1px);
 }
 
@@ -514,7 +522,7 @@ h1, h2, h3, h4, h5, h6 {
   place-items: center;
   font-weight: 700;
   font-size: 13px;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-600) 30%, transparent);
   transition: all var(--transition-fast);
 }
 
@@ -714,7 +722,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-600) 35%, transparent);
   transition: all var(--transition-fast);
 }
 
@@ -730,8 +738,9 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: space-between;
   padding: 10px 18px;
   border-radius: var(--radius-md);
-  background: linear-gradient(90deg, rgba(37, 99, 235, 0.12), rgba(37, 99, 235, 0.04));
-  border: 1px solid rgba(37, 99, 235, 0.25);
+  /* theo màu chủ đạo (--brand-600) để đổi màu theo mùa; mặc định vẫn là xanh #2563eb như cũ */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-600) 12%, transparent), color-mix(in srgb, var(--brand-600) 4%, transparent));
+  border: 1px solid color-mix(in srgb, var(--brand-600) 25%, transparent);
   font-size: 13px;
   color: var(--text-main);
   animation: fadeIn 0.25s ease-out;
@@ -1369,14 +1378,20 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+.drawer-header > div {
+  min-width: 0;
 }
 
 .drawer-header h3 {
   font-size: 18px;
   font-weight: 700;
+  overflow-wrap: anywhere;  /* mã sự cố dài (IP|timestamp) không có chỗ ngắt, đẩy nút ✕ ra ngoài màn hình điện thoại */
 }
 
 .drawer-close-btn {
+  flex-shrink: 0;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -1521,4 +1536,350 @@ h1, h2, h3, h4, h5, h6 {
   .main-content {
     padding: 16px;
   }
+  /* màn hình hẹp: ô tìm kiếm chiếm trọn một hàng, các nút xếp gọn bên dưới */
+  .top-header {
+    gap: 12px;
+  }
+  .header-title-box h2 {
+    font-size: 20px;
+  }
+  .header-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .search-wrapper,
+  .search-wrapper input:focus {
+    width: 100%;
+  }
+  /* bảng cảnh báo: mô tả dài chỉ hiện 3 dòng cho dòng bảng không cao vọt; bấm vào dòng để xem đủ trong ngăn chi tiết */
+  .reason-cell {
+    min-width: 260px;
+  }
+  .reason-cell > div {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Giao diện theo mùa (lịch Việt Nam): <html data-season="...">
+   Chỉ đổi màu chủ đạo, nền thẻ "Sự Cố An Ninh" và biểu tượng của dịp lễ.
+   Màu mức độ cảnh báo (--status-*) giữ nguyên để không lẫn với màu lễ hội.
+   -------------------------------------------------------------------------- */
+[data-season="noel"] {
+  --brand-50: #effaf3; --brand-100: #d3f0dd; --brand-500: #1f9d55; --brand-600: #17803f; --brand-700: #11632f;
+  --hero-card-bg: linear-gradient(140deg, #b3202a 0%, #7c1018 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(179, 32, 42, 0.4);
+  --season-motif: "\2744\FE0E"; --season-ink: #ffffff; --season-motif-opacity: 0.2; --season-fall-ink: #9cc8e8;
+}
+[data-season="newyear"] {
+  --brand-50: #fbf6e9; --brand-100: #f3e6bf; --brand-500: #c9a227; --brand-600: #a8841a; --brand-700: #7d6211;
+  --hero-card-bg: linear-gradient(140deg, #1f2a5a 0%, #0e1433 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(14, 20, 51, 0.45);
+  --season-motif: "\2726"; --season-ink: #e9c46a; --season-motif-opacity: 0.9; --season-fall-ink: #d4a72c;
+}
+[data-season="tet"] {
+  --brand-50: #fdf0ee; --brand-100: #f9d9d4; --brand-500: #d94e3f; --brand-600: #b8312a; --brand-700: #8f2219;
+  --hero-card-bg: linear-gradient(140deg, #c8102e 0%, #8a0a1f 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(200, 16, 46, 0.4);
+  --season-motif: "\273F"; --season-ink: #ffcf3f; --season-motif-opacity: 0.95; --season-fall-ink: #f2b705;
+}
+/* 30/4, 1/5, 2/9, Giỗ Tổ: thẻ chính thành lá cờ đỏ sao vàng */
+[data-season="national"] {
+  --brand-50: #fdeceb; --brand-100: #f9d3d0; --brand-500: #e23b2e; --brand-600: #da251d; --brand-700: #b01c15;
+  --hero-card-bg: #da251d;
+  --hero-card-shadow: 0 14px 30px -8px rgba(218, 37, 29, 0.42);
+  --season-motif: "\2605"; --season-ink: #ffcd00; --season-motif-opacity: 1; --season-fall-ink: #e8b400;
+}
+[data-season="trungthu"] {
+  --brand-50: #fdf5e9; --brand-100: #f8e3c2; --brand-500: #e08a1e; --brand-600: #c06f0c; --brand-700: #93540a;
+  --hero-card-bg: linear-gradient(140deg, #24345f 0%, #121b38 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(18, 27, 56, 0.45);
+  --season-motif: "\25CF"; --season-ink: #ffd98a; --season-motif-opacity: 0.9; --season-fall-ink: #e08a1e;
+}
+/* 31/10: cam bí ngô trên nền tím đêm; biểu tượng là emoji bí ngô nên tự có màu */
+[data-season="halloween"] {
+  --brand-50: #fff3e8; --brand-100: #ffdcc0; --brand-500: #f76707; --brand-600: #d9480f; --brand-700: #a8380b;
+  --hero-card-bg: linear-gradient(140deg, #3b1d5c 0%, #1a0b2e 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(26, 11, 46, 0.5);
+  --season-motif: "\1F383"; --season-ink: #ff922b; --season-motif-opacity: 0.95; --season-fall-ink: #f76707;
+}
+/* 8/3 và 20/10: hồng hoa */
+[data-season="women"] {
+  --brand-50: #fdf0f6; --brand-100: #fad3e6; --brand-500: #e64980; --brand-600: #c2255c; --brand-700: #a61e4d;
+  --hero-card-bg: linear-gradient(140deg, #d6336c 0%, #9c1d4f 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(156, 29, 79, 0.42);
+  --season-motif: "\2740\FE0E"; --season-ink: #ffe3ee; --season-motif-opacity: 0.9; --season-fall-ink: #f06595;
+}
+/* 20/11: bảng xanh, phấn trắng */
+[data-season="teacher"] {
+  --brand-50: #e6fcf5; --brand-100: #c3fae8; --brand-500: #12b886; --brand-600: #0c8f6a; --brand-700: #087f5b;
+  --hero-card-bg: linear-gradient(140deg, #1e4d3b 0%, #0f2b21 100%);
+  --hero-card-shadow: 0 14px 30px -8px rgba(15, 43, 33, 0.45);
+  --season-motif: "\270E\FE0E"; --season-ink: #fdf6e3; --season-motif-opacity: 0.9; --season-fall-ink: #12b886;
+}
+
+[data-season] .card-hero-primary {
+  overflow: hidden;
+  isolation: isolate;
+}
+[data-season] .card-hero-primary::after {
+  content: var(--season-motif);
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.2em;
+  z-index: -1;
+  font-size: 150px;
+  line-height: 1;
+  color: var(--season-ink);
+  opacity: var(--season-motif-opacity);
+  pointer-events: none;
+}
+/* Biểu tượng rõ màu (sao vàng, hoa mai, sao năm mới) đặt giữa phần trống bên phải, không đè lên số liệu */
+[data-season="national"] .card-hero-primary::after,
+[data-season="tet"] .card-hero-primary::after,
+[data-season="newyear"] .card-hero-primary::after,
+[data-season="women"] .card-hero-primary::after,
+[data-season="teacher"] .card-hero-primary::after,
+[data-season="halloween"] .card-hero-primary::after {
+  right: 28px;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-42%);
+  font-size: 118px;
+}
+/* emoji bí ngô to và đặc hơn ký tự, thu nhỏ để không sát dòng chữ phụ */
+[data-season="halloween"] .card-hero-primary::after {
+  font-size: 92px;
+  filter: drop-shadow(0 0 16px rgba(255, 146, 43, 0.7));
+  animation: pumpkin-sway 3.2s ease-in-out infinite, pumpkin-flicker 2.4s steps(1) infinite;
+}
+/* Quy tắc hiệu năng cho mọi hiệu ứng liên tục: keyframes chỉ đổi transform / opacity với giá trị cố định (không var()).
+   Đổi text-shadow / filter hay dùng var() trong keyframes thì Chrome phải vẽ lại mỗi khung hình: đo được 70-86% CPU trên máy yếu
+   (giả lập chậm 4 lần), so với 2-10% khi chỉ transform/opacity. Ánh sáng (text-shadow, drop-shadow) để cố định ngoài keyframes. */
+/* bí ngô lắc lư và chập chờn như có nến bên trong */
+@keyframes pumpkin-sway {
+  0%, 100% { transform: translateY(-42%) rotate(-7deg); }
+  50% { transform: translateY(-48%) rotate(7deg); }
+}
+@keyframes pumpkin-flicker {
+  0%, 100% { opacity: 0.95; }
+  37% { opacity: 0.72; }
+  45% { opacity: 1; }
+  78% { opacity: 0.82; }
+}
+/* Noel: bông tuyết lớn xoay chậm. Tết: hoa mai xoay nhẹ, nở ra rồi khép lại, toả sáng */
+[data-season="noel"] .card-hero-primary::after {
+  animation: snow-spin 24s linear infinite;
+}
+@keyframes snow-spin {
+  to { transform: rotate(360deg); }
+}
+[data-season="tet"] .card-hero-primary::after {
+  text-shadow: 0 0 18px rgba(255, 207, 63, 0.55);
+  animation: mai-bloom 6s ease-in-out infinite;
+}
+@keyframes mai-bloom {
+  0%, 100% { transform: translateY(-42%) rotate(0deg) scale(1); }
+  50% { transform: translateY(-42%) rotate(18deg) scale(1.08); }
+}
+/* 2/9 & lễ màu cờ: sao vàng toả sáng. Tết Dương lịch: sao lấp lánh. Phụ nữ: hoa đung đưa. Nhà giáo: bút như đang viết */
+[data-season="national"] .card-hero-primary::after {
+  text-shadow: 0 0 20px rgba(255, 205, 0, 0.6);
+  animation: star-shine 3s ease-in-out infinite;
+}
+@keyframes star-shine {
+  0%, 100% { transform: translateY(-42%) scale(1); }
+  50% { transform: translateY(-42%) scale(1.1); }
+}
+[data-season="newyear"] .card-hero-primary::after {
+  text-shadow: 0 0 18px rgba(233, 196, 106, 0.7);
+  animation: star-twinkle 2.2s ease-in-out infinite;
+}
+@keyframes star-twinkle {
+  0%, 100% { transform: translateY(-42%) rotate(0deg) scale(1); opacity: 0.9; }
+  40% { transform: translateY(-42%) rotate(45deg) scale(0.82); opacity: 0.6; }
+  60% { transform: translateY(-42%) rotate(45deg) scale(1.12); opacity: 1; }
+}
+[data-season="women"] .card-hero-primary::after {
+  animation: flower-sway 5s ease-in-out infinite;
+}
+@keyframes flower-sway {
+  0%, 100% { transform: translateY(-42%) rotate(-10deg); }
+  50% { transform: translateY(-46%) rotate(10deg); }
+}
+[data-season="teacher"] .card-hero-primary::after {
+  animation: pen-write 1.8s ease-in-out infinite;
+}
+@keyframes pen-write {
+  0%, 100% { transform: translate(0, -42%) rotate(0deg); }
+  25% { transform: translate(-8px, -38%) rotate(-5deg); }
+  50% { transform: translate(5px, -44%) rotate(3deg); }
+  75% { transform: translate(-4px, -40%) rotate(-3deg); }
+}
+
+/* Hạt rơi/bay liên tục trong thẻ chính: tuyết, cánh mai, kim tuyến, cánh hoa, bụi phấn, đèn lồng bay lên, tàn lửa.
+   Các chấm tròn vẽ bằng gradient lặp theo ô 200px trên một lớp rộng hơn thẻ 200px mỗi phía; cả lớp trượt bằng transform
+   (card đồ hoạ lo, không vẽ lại thẻ mỗi khung hình: trượt background-position tốn 50-65% CPU trên máy yếu).
+   Mỗi dịp chọn một trong 3 keyframes cố định (rơi thẳng / rơi chéo / bay lên), ghi thẳng tên (var() trong animation cũng làm
+   Chrome vẽ lại mỗi khung hình: đo 70% so với 0%); quãng trượt đúng 1 ô 200px để vòng lặp liền mạch. */
+[data-season="noel"] { --drift-ink: rgba(255, 255, 255, 0.9); }
+[data-season="tet"] { --drift-ink: rgba(255, 207, 63, 0.85); }
+[data-season="newyear"] { --drift-ink: rgba(233, 196, 106, 0.9); }
+[data-season="women"] { --drift-ink: rgba(255, 194, 217, 0.9); }
+[data-season="teacher"] { --drift-ink: rgba(253, 246, 227, 0.55); }
+[data-season="trungthu"] { --drift-ink: rgba(255, 217, 138, 0.8); }
+[data-season="halloween"] { --drift-ink: rgba(255, 146, 43, 0.85); }
+[data-season] .card-hero-primary::before {
+  content: "";
+  position: absolute;
+  inset: -200px;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, var(--drift-ink) 60%, transparent 100%),
+    radial-gradient(3px 3px at 90px 110px, var(--drift-ink) 60%, transparent 100%),
+    radial-gradient(2px 2px at 150px 60px, var(--drift-ink) 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60px 160px, var(--drift-ink) 60%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 180px 175px, var(--drift-ink) 60%, transparent 100%),
+    radial-gradient(2px 2px at 120px 10px, var(--drift-ink) 60%, transparent 100%);
+  background-size: 200px 200px;
+  opacity: 0.75;
+  animation: drift-down 9s linear infinite;
+}
+[data-season="tet"] .card-hero-primary::before,
+[data-season="women"] .card-hero-primary::before {
+  animation-name: drift-diagonal;
+}
+[data-season="trungthu"] .card-hero-primary::before,
+[data-season="halloween"] .card-hero-primary::before {
+  animation-name: drift-up;
+}
+@keyframes drift-down {
+  to { transform: translate(0, 200px); }
+}
+@keyframes drift-diagonal {
+  to { transform: translate(200px, 200px); }
+}
+@keyframes drift-up {
+  to { transform: translate(0, -200px); }
+}
+/* Lễ màu cờ: thay hạt bằng vệt sáng lướt qua lại như lá cờ bay trong gió (dải rộng 60% thẻ, trượt bằng transform) */
+[data-season="national"] .card-hero-primary::before {
+  inset: 0 auto 0 -60%;
+  width: 60%;
+  background-image: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  background-size: auto;
+  opacity: 1;
+  animation: flag-wave 3.5s ease-in-out infinite alternate;
+}
+@keyframes flag-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(260%); }
+}
+/* Trăng rằm phát sáng, quầng sáng to nhỏ như đang thở */
+[data-season="trungthu"] .card-hero-primary::after {
+  right: 18px;
+  bottom: auto;
+  top: 34px;
+  font-size: 96px;
+  text-shadow: 0 0 48px rgba(255, 217, 138, 0.85), 0 0 14px rgba(255, 240, 200, 0.7);
+  animation: moon-glow 4s ease-in-out infinite;
+}
+@keyframes moon-glow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.season-select {
+  max-width: 190px;
+}
+.season-mute {
+  display: none;
+  font-size: 17px;
+}
+/* mọi dịp lễ đều có âm thanh (SEASON_SOUNDS trong app.js) */
+[data-season] .season-mute {
+  display: inline-flex;
+}
+
+.season-greeting {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border: 1px solid var(--brand-100);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.season-greeting.active {
+  display: inline-flex;
+}
+.season-greeting::before {
+  content: var(--season-motif);
+  color: var(--brand-600);
+}
+[data-theme="dark"] .season-greeting {
+  background: color-mix(in srgb, var(--brand-600) 20%, transparent);
+  border-color: color-mix(in srgb, var(--brand-600) 40%, transparent);
+  color: var(--text-main);
+}
+[data-theme="dark"] .season-greeting::before {
+  color: var(--season-ink);
+}
+
+/* Một lần rơi nhẹ biểu tượng khi mở trang / đổi giao diện; tắt hẳn nếu người dùng giảm chuyển động */
+.season-fall {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.season-fall span {
+  position: absolute;
+  top: -40px;
+  left: var(--l);
+  font-size: var(--s);
+  color: var(--season-fall-ink);
+  opacity: 0.8;
+  animation: season-fall var(--d) linear var(--delay) forwards;
+}
+.season-fall span::before {
+  content: var(--season-motif);
+}
+@keyframes season-fall {
+  to { transform: translate(var(--x), 110vh) rotate(var(--r)); opacity: 0; }
+}
+/* Halloween: đàn dơi bay ngang màn hình theo đường lượn sóng thay vì rơi */
+[data-season="halloween"] .season-fall span {
+  top: var(--y);
+  left: -60px;
+  opacity: 0.95;
+  animation-name: bat-fly;
+  animation-timing-function: ease-in-out;
+}
+[data-season="halloween"] .season-fall span::before {
+  content: "\1F987";
+}
+@keyframes bat-fly {
+  25% { transform: translate(28vw, -40px) scaleY(0.7); }
+  50% { transform: translate(55vw, 25px) scaleY(1); }
+  75% { transform: translate(82vw, -30px) scaleY(0.7); }
+  to { transform: translate(calc(100vw + 120px), 10px) scaleY(1); opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-fall { display: none; }
+  [data-season] .card-hero-primary::after,
+  [data-season] .card-hero-primary::before { animation: none; }
+}
+@media (max-width: 860px) {
+  .season-select { max-width: 130px; }
 }
