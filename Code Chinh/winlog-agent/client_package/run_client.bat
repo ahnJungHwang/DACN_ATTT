@@ -15,8 +15,11 @@ exit /b
 set SERVER_URL=https://192.168.153.1:8443/ingest
 set INTERVAL=5
 set MODEL=qwen
+:: Chep 2 gia tri nay tu file .env cua MAY SERVER (API_TOKEN, CERT_THUMBPRINT). De trong = khong bao ve.
+set API_TOKEN=
+set CERT_THUMBPRINT=CD1A4E448D8CA275D11D93EE05229AA07EEB618D
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0client_agent.ps1" -ServerUrl "%SERVER_URL%" -IntervalSeconds %INTERVAL% -Model "%MODEL%"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0client_agent.ps1" -ServerUrl "%SERVER_URL%" -IntervalSeconds %INTERVAL% -Model "%MODEL%" -ApiKey "%API_TOKEN%" -CertThumbprint "%CERT_THUMBPRINT%"
 
 echo.
 echo ====================================================================

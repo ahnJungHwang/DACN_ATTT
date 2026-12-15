@@ -1,10 +1,11 @@
 """SOC API cho dashboard: hàng đợi cảnh báo, KPI, SOAR action lưu trong SQLite (data/siem.db, bảng soc_alerts).
 
 Cảnh báo đến từ siem.record_verdict (nhãn ALERT) qua on_verdict().
-SOAR action (isolate/block...) CHỈ cập nhật trạng thái trong DB, không tác động gì lên máy hay tường lửa.
+SOAR action: cập nhật trạng thái trong DB; block_ip chỉ chạy netsh thật khi SOAR_ENFORCE=1 (xem _enforce).
 """
 from __future__ import annotations
 
+import hmac
 import ipaddress
 import json
 import os
@@ -14,11 +15,10 @@ import subprocess
 import sys
 import threading
 import time
-from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel
 
 BASE = Path(__file__).resolve().parents[2]
@@ -26,7 +26,6 @@ DB_PATH = BASE / "data" / "siem.db"
 
 _lock = threading.RLock()
 _db: sqlite3.Connection | None = None
-OPEN = ("New", "Investigating")
 ACTIONS = {  # action -> (trạng thái mới, nhãn ghi log)
     "isolate_host": ("Contained", "Isolate Host"),
     "block_ip": ("Contained", "Block Source IP"),
@@ -122,12 +121,22 @@ def _enforce(action: str, src_ip: str) -> str:
         return f"{fail_head} {ip}: {exc}"
 
 
+def require_api_key(x_api_key: str = Header("")):
+    """Chỉ ai có API_TOKEN (.env) mới gửi log (/ingest) hoặc bấm nút SOAR. Chưa đặt API_TOKEN = không kiểm tra (demo cũ)."""
+    token = os.getenv("API_TOKEN", "")
+    if token and not hmac.compare_digest(x_api_key.encode(), token.encode()):
+        raise HTTPException(401, "Sai hoặc thiếu X-Api-Key (API_TOKEN trong .env của server)")
+
+
 class ActionBody(BaseModel):
     action: str
     analyst: str = "analyst01"
 
 
 def install(app: FastAPI):
+    if not os.getenv("API_TOKEN"):
+        print("[!] CANH BAO: chua dat API_TOKEN trong .env -> ai trong mang cung gui log / bam SOAR duoc", flush=True)
+
     @app.get("/api/alerts")
     def alerts(severity: str = "", status: str = "", q: str = "", limit: int = Query(200, le=1000)):
         sql, args = "SELECT * FROM soc_alerts WHERE 1=1", []
@@ -153,7 +162,7 @@ def install(app: FastAPI):
         d["actions"] = json.loads(d["actions"] or "[]")
         return d
 
-    @app.post("/api/alerts/{alert_id}/action")
+    @app.post("/api/alerts/{alert_id}/action", dependencies=[Depends(require_api_key)])
     def action(alert_id: str, body: ActionBody):
         if body.action not in ACTIONS:
             raise HTTPException(400, f"action phải là một trong {list(ACTIONS)}")
@@ -174,25 +183,7 @@ def install(app: FastAPI):
     def stats():
         since = _iso(_now() - timedelta(hours=24))
         with _lock:
-            rows = _conn().execute("SELECT ts, severity, status, mitre, closed_ts FROM soc_alerts WHERE ts>=?", (since,)).fetchall()
+            n24 = _conn().execute("SELECT COUNT(*) FROM soc_alerts WHERE ts>=?", (since,)).fetchone()[0]
             closed = _conn().execute("SELECT ts, closed_ts FROM soc_alerts WHERE closed_ts IS NOT NULL").fetchall()
         mttr = [(_parse(c["closed_ts"]) - _parse(c["ts"])).total_seconds() / 60 for c in closed]
-        now = _now()
-        hours = [(now - timedelta(hours=i)).strftime("%H:00") for i in range(23, -1, -1)]
-        series = {s: dict.fromkeys(hours, 0) for s in ("Critical", "High", "Medium", "Low")}
-        for r in rows:
-            h = _parse(r["ts"]).strftime("%H:00")
-            if h in series.get(r["severity"], {}):
-                series[r["severity"]][h] += 1
-        top = Counter(m.strip() for r in rows for m in (r["mitre"] or "").split(",") if m.strip() and m.strip() != "N/A")
-        try:  # endpoint lấy từ agent đang gửi log về SIEM
-            import siem
-            ag = siem._agent_list()
-        except Exception:
-            ag = []
-        online = sum(1 for a in ag if a["status"] == "active")
-        return {"alerts_24h": len(rows), "critical_open": sum(1 for r in rows if r["severity"] == "Critical" and r["status"] in OPEN),
-                "mttr_minutes": round(sum(mttr) / len(mttr), 1) if mttr else 0,
-                "endpoints_online": online, "endpoints_offline": len(ag) - online,
-                "hourly": {"labels": hours, "series": {s: list(v.values()) for s, v in series.items()}},
-                "top_mitre": top.most_common(8)}
+        return {"alerts_24h": n24, "mttr_minutes": round(sum(mttr) / len(mttr), 1) if mttr else 0}

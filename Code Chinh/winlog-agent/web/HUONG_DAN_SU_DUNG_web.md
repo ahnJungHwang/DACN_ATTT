@@ -6,7 +6,7 @@ Giao diện web giám sát của AI Server, chia làm 2 phần:
 web/
 ├── frontend/   index.html     -> trang SIEM (HTML/JS tĩnh) hiển thị trên trình duyệt
 └── backend/    siem.py        -> API + luồng realtime cho trang SIEM (dùng với app.py)
-                dashboard.py   -> SOC Dashboard kiểu cũ (chỉ app1.py dùng; app1.py đã xoá ngày 29/11 (commit ab74696), xem lại bằng git nếu cần)
+                soc.py         -> hàng đợi cảnh báo + nút SOAR (bảng soc_alerts trong data/siem.db)
 ```
 
 Thư mục `web/` **không chạy riêng**. Nó được gắn vào AI Server trong [`app/`](../app/HUONG_DAN_SU_DUNG_app.md). Muốn xem giao diện thì khởi động server, rồi mở trình duyệt:
@@ -35,23 +35,10 @@ Muốn sửa giao diện thì sửa file này. Không cần khởi động lại
 | `GET /api/state` | Trạng thái hiện tại: sự kiện, cảnh báo, agent, lịch sử. |
 | `GET /api/stream` | Đẩy dữ liệu realtime (Server-Sent Events) cho trang web. |
 
-- Lịch sử cảnh báo được nạp lại từ các file JSON trong `results/`. Vì vậy khởi động lại server vẫn còn thấy các cảnh báo cũ.
+- Sự kiện và cảnh báo được nạp lại từ `data/siem.db`. Vì vậy khởi động lại server vẫn còn thấy các cảnh báo cũ (Live và Mock Data cùng một nguồn).
 - Nếu báo lỗi "Thiếu web/frontend/index.html", hãy kiểm tra file đó còn đúng chỗ không.
-
-## `backend/dashboard.py` – SOC Dashboard (bản cũ)
-
-Trước đây được `app/app1.py` gắn vào bằng `setup_dashboard(app)` (`app1.py` đã xoá ngày 29/11 (commit ab74696), xem lại bằng git nếu cần). Ngoài xem kết quả, dashboard này còn cho chạy phân tích ngay trên web.
-
-| Địa chỉ | Chức năng |
-|---|---|
-| `GET /dashboard` | Trang dashboard (HTML viết sẵn bên trong file). |
-| `GET /api/dashboard/overview` | Số liệu tổng quan. |
-| `GET /api/dashboard/cases` | Danh sách ca trong `data/` và `data01/`. |
-| `GET /api/dashboard/run-detail` | Chi tiết một lần phân tích. |
-| `GET /api/dashboard/benchmark` | Kết quả so sánh mô hình. |
-| `POST /api/dashboard/run-case` | Chạy phân tích một ca ngay trên web. |
 
 ## Lưu ý
 
-- Cả hai file backend đều dùng `core/analyze.py` và tự thêm `core/` vào đường dẫn tìm module.
-- Đang dùng bản `app.py` thì giao diện là **SIEM** (`siem.py` + `index.html`). Hiện không còn bản server nào dùng `dashboard.py`.
+- `siem.py` và `soc.py` được `app/app.py` nạp qua `siem.install(app)`.
+- Đang dùng bản `app.py` thì giao diện là **SIEM** (`siem.py` + `index.html`). `dashboard.py` (giao diện cũ) đã xoá; xem lại bằng git nếu cần.

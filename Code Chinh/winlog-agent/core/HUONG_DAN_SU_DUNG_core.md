@@ -131,7 +131,7 @@ Kiến trúc quyết định **giữ nguyên**: luật MẠNH luôn `ALERT` (lư
 - **16 nhóm chữ ký MITRE (luật mạnh)** thay cho một stage "Malware Execution" cũ: credential dumping, impair defenses, persistence, inhibit recovery, LOLBAS, certutil decode, lateral movement, ingress transfer, exfiltration, ransomware, UAC bypass...
   - Tải file từ URL nội bộ (IP private, `*.local`, `*.corp`...) **không** bị coi là C2.
   - Tên công cụ được so khớp cả khi có đuôi `.exe` (`wevtutil.exe cl`).
-- **Event mới:** 4722 (bật tài khoản) và 4756 (thêm vào nhóm universal). `ps1/client_agent.ps1` đã thu thập thêm hai event này.
+- **Event mới:** 4722 (bật tài khoản) và 4756 (thêm vào nhóm universal). `client_package/client_agent.ps1` đã thu thập thêm hai event này.
 - **Kết quả (`verdict`) có thêm:**
   - `risk_score` (0–100, tham khảo), `confidence` (ước lượng theo nguồn quyết định), `detection_source` (bí danh của `decision_source`).
   - Nhãn `REVIEW`: thay cho `UNKNOWN` khi AI không kết luận được nhưng luật có tín hiệu yếu với điểm ≥ `REVIEW_RISK_THRESHOLD` (mặc định 40).

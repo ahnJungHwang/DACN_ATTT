@@ -18,7 +18,7 @@ winlog-agent/
 │   └── generate_*.py                # Sinh bộ dữ liệu kiểm thử
 ├── web/
 │   ├── frontend/index.html          # Giao diện SIEM
-│   └── backend/siem.py, dashboard.py
+│   └── backend/siem.py, soc.py
 ├── bat/
 │   ├── run_server_https.bat         # 1-Click khởi động AI Server HTTPS (cổng HTTPS_PORT, mặc định 8443)
 │   ├── run_server_https1.bat        # HTTPS 9443, tự tạo .venv trên máy mới

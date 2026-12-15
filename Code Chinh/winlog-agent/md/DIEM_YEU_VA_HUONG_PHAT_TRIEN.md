@@ -32,7 +32,7 @@
 | 7 | `/ingest` không xác thực | log giả, làm ngập server, gây báo động giả |
 | 8 | Nhận diện n8n bằng header tự khai báo `x-n8n-request` | kẻ tấn công tự gắn header → bỏ qua n8n, **không có Telegram** |
 | 9 | Client bỏ qua kiểm tra chứng chỉ TLS | MITM sửa/chặn log |
-| 10 | RecordId cập nhật **trước** khi gửi (`ps1/client_agent.ps1`) | server/mạng lỗi → **mất log vĩnh viễn** |
+| 10 | RecordId cập nhật **trước** khi gửi (`client_package/client_agent.ps1`) | server/mạng lỗi → **mất log vĩnh viễn** |
 | 11 | Agent dễ bị tắt / log bị xoá trong 5 s; không có heartbeat | mất khả năng giám sát mà không ai biết |
 | 12 | Prompt injection qua nội dung log | kẻ tấn công cài chuỗi điều khiển AI kết luận NORMAL |
 

@@ -909,10 +909,18 @@
 
     content.querySelectorAll("[data-soar]").forEach(btn => btn.onclick = async () => {
       try {
-        const r = await fetch("/api/alerts/" + encodeURIComponent(incident.id) + "/action", {
-          method: "POST", headers: { "Content-Type": "application/json" },
+        const send = () => fetch("/api/alerts/" + encodeURIComponent(incident.id) + "/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Api-Key": localStorage.getItem("winlog_token") || "" },
           body: JSON.stringify({ action: btn.dataset.soar, analyst: ($("#adminName") || {}).textContent || "analyst" })
         });
+        let r = await send();
+        if (r.status === 401) {  // server bật API_TOKEN: hỏi một lần, lưu lại cho các lần sau
+          const t = prompt("Nhập API_TOKEN của server (trong file .env) để thực hiện hành động SOAR:");
+          if (!t) return;
+          localStorage.setItem("winlog_token", t.trim());
+          r = await send();
+        }
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
         const d = await r.json();
         $("#socStatusLabel").textContent = d.status;
@@ -1031,7 +1039,7 @@
     };
   }
 
-  // Mock Data: toàn bộ dữ liệu lấy từ CSDL thật siem.db (/api/db), không gồm lịch sử results/ và không nhận realtime
+  // Mock Data: toàn bộ dữ liệu lấy từ CSDL thật siem.db (/api/db), không nhận realtime
   async function activateMockMode() {
     State.isMock = true;
     State.autoFallback = false;  // bấm Mock bằng tay thì không tự quay lại Live

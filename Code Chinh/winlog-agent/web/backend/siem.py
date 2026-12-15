@@ -24,9 +24,7 @@ from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 
 BASE = Path(__file__).resolve().parents[2]  # thư mục gốc winlog-agent (file này ở web/backend/)
 WEB_DIR = BASE / "web" / "frontend"
-RESULTS_DIR = BASE / "results"
 
-HISTORY_FILES = 60          # số file results/ gần nhất nạp lúc khởi động
 MAX_EVENTS = 5000
 MAX_ANALYSES = 500
 MAX_TERMINAL = 1500
@@ -137,7 +135,7 @@ def _category_counts() -> dict:
 
 
 def _db_snapshot(limit: int = MAX_EVENTS) -> dict:
-    """Chỉ dữ liệu đã lưu trong siem.db (không gồm lịch sử results/): sự kiện, kết luận, bộ đếm, máy trạm."""
+    """Dữ liệu đã lưu trong siem.db: sự kiện, kết luận, bộ đếm, máy trạm."""
     if _db is None:
         return {"events": [], "analyses": [], "agents": [], "categories": {},
                 "totals": {"events": 0, "alerts": 0, "analyses": 0}}
@@ -475,6 +473,7 @@ def record_verdict(client_id: str, hostname: str, verdict: dict, *, status: str 
             "stages": (verdict or {}).get("detected_stages", []) or [],
             "evidence": (verdict or {}).get("evidence_refs", []) or [],
             "source": (verdict or {}).get("decision_source", ""),  # rule / ai / rule+ai
+            "confidence": (verdict or {}).get("confidence"),  # -> soc_alerts.ai_conf
             "elapsed": elapsed,
             "model": model,
         }
@@ -509,38 +508,6 @@ def _agent_list() -> list[dict]:
             out.append(d)
     out.sort(key=lambda x: x["last_seen"], reverse=True)
     return out
-
-
-# -------------------------------------------------------------- history
-def _load_history():
-    """Nạp kết quả cũ trong results/ để dashboard có dữ liệu ngay khi mở."""
-    if not RESULTS_DIR.is_dir():
-        return
-    files = sorted(RESULTS_DIR.glob("*/*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:HISTORY_FILES]
-    for f in reversed(files):
-        try:
-            doc = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        res = doc.get("result") or {}
-        case = res.get("case_id") or f.parent.name
-        recv = datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-        evs = doc.get("events") or []
-        _store_events(evs, case, False, recv)
-        host = (evs[0].get("host") if evs else None) or case
-        if res.get("verdict"):
-            record_verdict(case, host, res["verdict"], status=res.get("analysis_status", "OK"),
-                           elapsed=res.get("elapsed_seconds"), model=res.get("model", ""), live=False, ts=recv)
-        _touch_agent(case, host, events=0, live=False)
-    # sắp xếp lại theo thời gian sự kiện
-    with _lock:
-        sorted_ev = sorted(_events, key=lambda e: e["ts"])
-        _events.clear()
-        _events.extend(sorted_ev)
-    # history không tính vào "live" counters
-    with _lock:
-        for a in _agents.values():
-            a["events"] = sum(1 for e in _events if e["agent"] == a["client_id"])
 
 
 # ------------------------------------------------------------ shutdown
@@ -599,12 +566,11 @@ def _hook_server_shutdown():
 def install(app: FastAPI):
     _install_tee()
     _hook_server_shutdown()
-    _load_history()
     _db_init()
     _db_restore()
     import soc
     soc.install(app)
-    # cảnh báo có từ trước (lịch sử results/, SQLite cũ) cũng phải có dòng trong soc_alerts để bấm được nút SOAR
+    # cảnh báo có từ trước (SQLite cũ) cũng phải có dòng trong soc_alerts để bấm được nút SOAR
     for a in list(_analyses):
         if a.get("label") == "ALERT":
             try:

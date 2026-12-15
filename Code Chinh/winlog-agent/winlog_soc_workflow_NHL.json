@@ -27,6 +27,15 @@
         "jsonBody": "={\n  \"client_id\": \"{{ $json.body.client_id }}\",\n  \"hostname\": \"{{ $json.body.hostname }}\",\n  \"security_xml\": \"{{ $json.body.security_xml }}\",\n  \"powershell_xml\": \"{{ $json.body.powershell_xml }}\",\n  \"model\": \"qwen\"\n}",
         "options": {
           "allowUnauthorizedCerts": true
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $json.headers['x-api-key'] }}"
+            }
+          ]
         }
       },
       "type": "n8n-nodes-base.httpRequest",

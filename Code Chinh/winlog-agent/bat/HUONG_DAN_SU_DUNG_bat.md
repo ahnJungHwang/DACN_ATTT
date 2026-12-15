@@ -24,7 +24,7 @@ Trước khi chạy server, cần có:
 | File | Cần Admin? | Chức năng |
 |---|---|---|
 | `setup_client.bat` | **Có** | Bật chính sách ghi log của Windows (chỉ cần chạy 1 lần): tạo tiến trình + dòng lệnh (4688), đăng nhập (4624/4625), PowerShell ScriptBlock (4104), quản lý tài khoản (4720), nhóm bảo mật (4728/4732), scheduled task (4698). |
-| `run_client.bat` | Nên có | Chạy [`ps1/client_agent.ps1`](../ps1/HUONG_DAN_SU_DUNG_ps1.md) để gửi log về server. Không có quyền Admin thì không đọc được Security log. |
+| `run_client.bat` | Nên có | Chạy [`client_package/client_agent.ps1`](../ps1/HUONG_DAN_SU_DUNG_ps1.md) để gửi log về server (lấy `API_TOKEN`, `CERT_THUMBPRINT` từ `.env`). Không có quyền Admin thì không đọc được Security log. |
 | `view_log.bat` | Không | Xem trực tiếp 30 dòng cuối của `client_agent.log` (ở thư mục gốc). |
 | `stop_client.bat` | Chỉ khi agent chạy bằng Admin | Tắt client agent. Đọc PID trong `client_agent.pid` và kiểm tra đúng là `client_agent.ps1` rồi mới tắt; nếu không có file `.pid` thì tìm agent theo dòng lệnh. Logic nằm trong [`ps1/stop_client.ps1`](../ps1/HUONG_DAN_SU_DUNG_ps1.md). |
 
@@ -57,7 +57,7 @@ Nếu server và client chạy trên cùng một máy, dùng `https://127.0.0.1:
 
 - Có 2 cách dừng client: chạy `stop_client.bat`, hoặc nhấn `Ctrl+C` / đóng cửa sổ `run_client.bat`.
 - Nếu agent đang chạy bằng quyền Admin, `stop_client.bat` cũng phải chạy bằng quyền Admin. Nếu không, Windows không cho tắt, và script sẽ báo lỗi kèm hướng dẫn.
-- Khi chép sang máy client, giữ nguyên 2 thư mục `bat\` và `ps1\` cạnh nhau, vì `run_client.bat` gọi `..\ps1\client_agent.ps1`.
+- Khi chép sang máy client, giữ nguyên các thư mục `bat\`, `ps1\` và `client_package\` cạnh nhau, vì `run_client.bat` gọi `..\client_package\client_agent.ps1`.
 
 ## Benchmark 600 ca và kịch bản demo (gộp từ bản update 14/11/2026)
 

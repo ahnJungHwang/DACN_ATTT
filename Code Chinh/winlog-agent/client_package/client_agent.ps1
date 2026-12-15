@@ -3,7 +3,10 @@ param(
     [string]$ServerUrl = "https://192.168.147.1:8443/ingest",   # run_client.bat truyen vao; moi may lab co the khac
     [int]$IntervalSeconds = 5,
     [string]$Model = "qwen",
-    [string]$LogFile = "$PSScriptRoot\client_agent.log"
+    [string]$LogFile = "$PSScriptRoot\client_agent.log",
+    [string]$PidFile = "$PSScriptRoot\client_agent.pid",
+    [string]$ApiKey = "",           # = API_TOKEN trong .env cua server (header X-Api-Key)
+    [string]$CertThumbprint = ""    # thumbprint SHA1 cua cert.pem server; rong = tin moi chung chi (khong an toan)
 )
 
 # 1. Dam bao tham so luon hop le
@@ -14,22 +17,29 @@ if (-not $ServerUrl) {
     $ServerUrl = "https://192.168.147.1:8443/ingest"
 }
 
-# 2. Bo qua loi SSL Self-Signed tren moi phien ban PowerShell/.NET bang CertificatePolicy thuan C#
-# (Khong dung ScriptBlock {$true} vi se loi 'There is no Runspace available' tren thread worker)
-if (-not ([System.Management.Automation.PSTypeName]'TrustAllCertsPolicy').Type) {
+# 2. Chung chi tu ky: chi chap nhan dung chung chi cua server (so thumbprint) -> may la gia lam server bi tu choi
+# (CertificatePolicy thuan C#, khong dung ScriptBlock {$true} vi se loi 'There is no Runspace available' tren thread worker)
+if (-not ([System.Management.Automation.PSTypeName]'PinnedCertPolicy').Type) {
     Add-Type @"
+        using System;
         using System.Net;
         using System.Security.Cryptography.X509Certificates;
-        public class TrustAllCertsPolicy : ICertificatePolicy {
+        public class PinnedCertPolicy : ICertificatePolicy {
+            public static string Thumbprint = "";
             public bool CheckValidationResult(
                 ServicePoint srvPoint, X509Certificate certificate,
                 WebRequest request, int problem) {
-                return true;
+                return Thumbprint == "" || string.Equals(certificate.GetCertHashString(), Thumbprint, StringComparison.OrdinalIgnoreCase);
             }
         }
 "@
 }
-[System.Net.ServicePointManager]::CertificatePolicy = New-Object TrustAllCertsPolicy
+[PinnedCertPolicy]::Thumbprint = ($CertThumbprint -replace '[^0-9A-Fa-f]', '')
+if (-not [PinnedCertPolicy]::Thumbprint) {
+    Write-Host "[!] Chua dat CertThumbprint: Agent tin MOI chung chi HTTPS (may khac co the gia lam Server)." -ForegroundColor Yellow
+}
+[System.Net.ServicePointManager]::CertificatePolicy = New-Object PinnedCertPolicy
+$authHeaders = @{ "X-Api-Key" = $ApiKey }
 [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 -bor [System.Net.SecurityProtocolType]::Tls11 -bor [System.Net.SecurityProtocolType]::Tls
 
 # 3. Lay thong tin Hostname va IP Client
@@ -49,8 +59,7 @@ try {
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
 # 4b. Ghi PID ra file de bat\stop_client.bat biet tien trinh nao can tat
-#     (file nay nam o thu muc goc winlog-agent, tu xoa khi Agent thoat binh thuong / Ctrl+C)
-$PidFile = Join-Path $PSScriptRoot "client_agent.pid"
+#     (bat\run_client.bat dat file nay o thu muc goc winlog-agent; tu xoa khi Agent thoat binh thuong / Ctrl+C)
 try { Set-Content -LiteralPath $PidFile -Value $PID -Encoding ASCII -ErrorAction Stop } catch {}
 
 # 5. Ham ghi log ra file
@@ -92,6 +101,17 @@ try {
 } catch {}
 
 # 7. Ham gui heartbeat (payload rong) -> Server ghi nhan Agent "Active" tren Dashboard
+# Loi gui -> chuoi de doc; 401 = Server bat API_TOKEN ma Agent gui thieu/sai -> chi ro cach sua
+function Format-SendError($err) {
+    $code = $null
+    try { $code = [int]$err.Exception.Response.StatusCode } catch {}
+    if ($code -eq 401) {
+        if ($ApiKey) { return "401 SAI API_TOKEN: gia tri 'set API_TOKEN=' trong run_client.bat khong khop API_TOKEN trong .env cua Server." }
+        return "401 THIEU API_TOKEN: Server da bat API_TOKEN -> dien 'set API_TOKEN=<gia tri trong .env cua Server>' vao run_client.bat."
+    }
+    return $err.Exception.Message
+}
+
 function Send-Heartbeat {
     $hb = @{
         client_id      = $clientIp
@@ -101,10 +121,10 @@ function Send-Heartbeat {
         model          = $Model
     } | ConvertTo-Json
     try {
-        $null = Invoke-RestMethod -Uri $ServerUrl -Method POST -ContentType "application/json; charset=utf-8" -Body $hb -TimeoutSec 10
+        $null = Invoke-RestMethod -Uri $ServerUrl -Method POST -Headers $authHeaders -ContentType "application/json; charset=utf-8" -Body $hb -TimeoutSec 10
         return $true
     } catch {
-        $script:lastError = $_.Exception.Message
+        $script:lastError = Format-SendError $_
         return $false
     }
 }
@@ -311,7 +331,7 @@ while ($true) {
             try {
                 $sw = [System.Diagnostics.Stopwatch]::StartNew()
                 # 660s > thoi gian server cho n8n (600s): het gio som -> client gui lai cung lo -> phan tich & canh bao trung
-                $resp = Invoke-RestMethod -Uri $ServerUrl -Method POST -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payloadJson)) -TimeoutSec 660
+                $resp = Invoke-RestMethod -Uri $ServerUrl -Method POST -Headers $authHeaders -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payloadJson)) -TimeoutSec 660
                 $sw.Stop()
                 $elapsedSec = [Math]::Round($sw.Elapsed.TotalSeconds, 1)
                 # Server da nhan -> moi chot moc. Thoi gian lui 2s lam vung dem; RecordId chong gui trung.
@@ -336,15 +356,16 @@ while ($true) {
                 Write-Host "====================================================================`n" -ForegroundColor Yellow
                 Write-AgentLog -Message "[OK] Da day $totalNew su kien len Server ($elapsedSec s)."
             } catch {
+                $sendErr = Format-SendError $_
                 Write-Host "  [LOI GUI] Khong the gui du lieu toi Server ($ServerUrl)!" -ForegroundColor Red
-                Write-Host "    Chi tiet: $($_.Exception.Message)" -ForegroundColor Red
+                Write-Host "    Chi tiet: $sendErr" -ForegroundColor Red
                 Write-Host "    -> Giu lai $totalNew su kien, se gui lai o chu ky sau." -ForegroundColor Yellow
                 Write-Host "====================================================================`n" -ForegroundColor Yellow
                 $serverOnline = $false
                 # Khong de ton dong vo han khi Server tat lau
                 $floor = (Get-Date).AddMinutes(-$MaxBacklogMinutes)
                 if ($lastSeenTime -lt $floor) { $lastSeenTime = $floor }
-                Write-AgentLog -Message "[ERROR] Khong the gui toi Server ($ServerUrl): $($_.Exception.Message)"
+                Write-AgentLog -Message "[ERROR] Khong the gui toi Server ($ServerUrl): $sendErr"
             }
         } else {
             # Heartbeat THAT toi Server moi 30s (Dashboard hien Agent "Active")

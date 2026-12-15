@@ -5,7 +5,7 @@ Dù file nằm trong `ps1/`, các file log và dữ liệu vẫn đọc/ghi ở 
 
 | File | Chạy ở đâu | Chức năng |
 |---|---|---|
-| `client_agent.ps1` | Máy client | Agent thu thập Windows Event Log và gửi về AI Server. |
+| `client_agent.ps1` (nằm ở `client_package/`) | Máy client | Agent thu thập Windows Event Log và gửi về AI Server. Chỉ còn một bản, `bat\run_client.bat` gọi tới đó. |
 | `stop_client.ps1` | Máy client | Tắt agent đang chạy. Được [`bat/stop_client.bat`](../bat/HUONG_DAN_SU_DUNG_bat.md) gọi. |
 | `export_normal_logs.ps1` | Máy thật / máy ảo | Xuất log **hoạt động bình thường** thành các ca có nhãn NORMAL trong `data_normal/` (đã ẩn danh). |
 
@@ -39,7 +39,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ps1\export_normal_logs.ps1
 Thường được gọi qua [`bat/run_client.bat`](../bat/HUONG_DAN_SU_DUNG_bat.md). Muốn chạy tay thì đứng ở thư mục gốc:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\ps1\client_agent.ps1 -ServerUrl "https://192.168.147.1:8443/ingest" -IntervalSeconds 5 -Model qwen
+powershell -NoProfile -ExecutionPolicy Bypass -File .\client_package\client_agent.ps1 -ServerUrl "https://192.168.147.1:8443/ingest" -IntervalSeconds 5 -Model qwen -ApiKey <API_TOKEN> -CertThumbprint <CERT_THUMBPRINT>
 ```
 
 | Tham số | Mặc định | Ý nghĩa |
@@ -47,7 +47,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ps1\client_agent.ps1 -Serv
 | `-ServerUrl` | `https://192.168.147.1:8443/ingest` | Địa chỉ `/ingest` của AI Server. |
 | `-IntervalSeconds` | `5` | Số giây giữa 2 lần quét log. |
 | `-Model` | `qwen` | Mô hình server dùng để phân tích (`qwen` / `llama`). |
-| `-LogFile` | `client_agent.log` ở thư mục gốc | File nhật ký của agent. |
+| `-LogFile` | `client_agent.log` cạnh script | File nhật ký của agent (`bat\run_client.bat` đặt ở thư mục gốc). |
+| `-PidFile` | `client_agent.pid` cạnh script | `bat\run_client.bat` đặt ở thư mục gốc để `stop_client.bat` tìm thấy. |
+| `-ApiKey` | rỗng | Gửi trong header `X-Api-Key`; phải bằng `API_TOKEN` trong `.env` của server. |
+| `-CertThumbprint` | rỗng | Thumbprint SHA1 của `cert.pem`; có giá trị thì agent chỉ tin đúng chứng chỉ đó. Rỗng = tin mọi chứng chỉ (không an toàn). |
 
 **Agent làm gì:**
 1. Gọi `/health` để kiểm tra kết nối. Nếu lỗi, agent in gợi ý chẩn đoán (lỗi TCP hay lỗi HTTPS).

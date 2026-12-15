@@ -6,11 +6,11 @@ if sys.stdout and hasattr(sys.stdout, "reconfigure"):
 if sys.stderr and hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
-# Thư mục gốc winlog-agent (file này nằm trong app/) -> để import core/analyze.py, web/backend/siem.py, dashboard.py
+# Thư mục gốc winlog-agent (file này nằm trong app/) -> để import core/analyze.py, web/backend/siem.py
 from pathlib import Path as _Path
 ROOT = _Path(__file__).resolve().parent.parent
 for _p in (ROOT / "core", ROOT / "web" / "backend"):
@@ -44,6 +44,7 @@ app = FastAPI(
 
 
 import siem  # SIEM dashboard: bắt log terminal + sự kiện + cảnh báo -> web
+from soc import require_api_key  # header X-Api-Key = API_TOKEN (.env)
 
 siem.install(app)
 
@@ -97,8 +98,6 @@ def health():
 @app.get("/cases")
 def list_cases():
     """Liệt kê các ca dữ liệu có sẵn trong thư mục data/."""
-    from pathlib import Path
-
     data_dir = ROOT / "data"
     if not data_dir.is_dir():
         return {"cases": []}
@@ -119,8 +118,6 @@ class IngestRequest(BaseModel):
     model: str = "qwen"
     client_sent_utc: str | None = None     # giờ client gửi (đồng hồ máy client) -> bù lệch đồng hồ khi đo độ trễ
 
-
-import os
 
 N8N_WEBHOOK_URL = os.getenv("N8N_WEBHOOK_URL", "http://localhost:5678/webhook/windows-log")
 
@@ -192,7 +189,8 @@ def notify_n8n_clean(client_id: str, hostname: str, model: str) -> tuple[bool, d
         print(f"    -> Thu: {url}", flush=True)
         try:
             # AI + tu tham dinh co the mat vai phut voi lo lon; het gio som se khien server phan tich lai lan 2
-            resp = requests.post(url, json=payload, timeout=600)
+            # n8n chuyển tiếp header này khi gọi lại /ingest (node "AI Analyze" đọc $json.headers)
+            resp = requests.post(url, json=payload, headers={"x-api-key": os.getenv("API_TOKEN", "")}, timeout=600)
             if resp.status_code in (200, 201):
                 print(f"[✓] n8n da xu ly xong ({url})", flush=True)
                 try:
@@ -210,7 +208,7 @@ def notify_n8n_clean(client_id: str, hostname: str, model: str) -> tuple[bool, d
     return False, {}
 
 
-@app.post("/ingest")
+@app.post("/ingest", dependencies=[Depends(require_api_key)])
 def ingest_logs(req: IngestRequest, request: Request):
     """
     Luồng 2 bước:

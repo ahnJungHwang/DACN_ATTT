@@ -17,7 +17,7 @@ Hệ thống được thiết kế theo mô hình **SOC / EDR phân tán**:
 │                  │                   │             │                      │                           │
 │       (Định kỳ 5-15s/lần)            │             │                      ▼                           │
 │                  ▼                   │             │   [Correlation Engine + Ollama Local SLM]        │
-│       [ps1/client_agent.ps1]         │             │            (Model: qwen2.5:3b)                   │
+│       [client_package/client_agent.ps1]         │             │            (Model: qwen2.5:3b)                   │
 │                  │                   │             │                      │                           │
 │                  └──── Gửi HTTP POST ─────────────►│                      ▼                           │
 │                        (Port 8000)   │             │   [Đẩy Webhook sang n8n Workflow (Port 5679)]    │
@@ -119,7 +119,7 @@ Các biến môi trường có thể đặt trong `.env` trước khi chạy ser
 Máy Client **hoàn toàn không cần cài đặt Python hay thư viện ngoài**.
 
 ### 1. Chuẩn bị thư mục Client
-Tạo một thư mục trên máy Client (ví dụ `C:\winlog-client`) và copy các file sau từ Server sang, **giữ nguyên 2 thư mục con `bat\` và `ps1\`**. `run_client.bat` gọi `..\ps1\client_agent.ps1`, nên nếu để các file chung một chỗ thì Agent sẽ không chạy:
+Tạo một thư mục trên máy Client (ví dụ `C:\winlog-client`) và copy các file sau từ Server sang, **giữ nguyên 3 thư mục con `bat\`, `ps1\` và `client_package\`**. `bat\run_client.bat` gọi `..\client_package\client_agent.ps1` và đọc `API_TOKEN`, `CERT_THUMBPRINT` từ `.env` (hoặc chỉ cần chép riêng thư mục `client_package\`, điền 2 giá trị đó vào `client_package\run_client.bat`):
 
 ```text
 C:\winlog-client\
@@ -129,9 +129,10 @@ C:\winlog-client\
 │   ├── stop_client.bat          # Tắt Agent
 │   ├── view_log.bat             # Xem log của Agent
 │   └── simulate_attack.bat      # Mô phỏng chuỗi tấn công để thử nghiệm
-└── ps1\
-    ├── client_agent.ps1         # Thu thập và gửi log thời gian thực
-    └── stop_client.ps1          # Được stop_client.bat gọi để tắt Agent
+├── ps1\
+│   └── stop_client.ps1          # Được stop_client.bat gọi để tắt Agent
+└── client_package\
+    └── client_agent.ps1         # Thu thập và gửi log thời gian thực
 ```
 
 Agent sẽ ghi `client_agent.log` và `client_agent.pid` vào `C:\winlog-client\`.
@@ -254,7 +255,7 @@ Trên giao diện `http://localhost:5679`, bạn sẽ thấy các node sáng đ�
 | **`bat/run_server_https.bat`** | Server | File 1-click khởi động Server API bảo mật HTTPS cổng 8443 (`HTTPS_PORT` trong `.env`). |
 | **`bat/setup_client.bat`** | Client | File 1-click bật chính sách Windows Audit (Process Creation, PowerShell). |
 | **`bat/run_client.bat`** | Client | File 1-click khởi chạy Agent thu gom log. |
-| **`ps1/client_agent.ps1`** | Client | Script quét Windows Event Log mỗi 5-15s và đẩy sang Server. |
+| **`client_package/client_agent.ps1`** | Client | Script quét Windows Event Log mỗi 5-15s và đẩy sang Server. |
 | **`bat/simulate_attack.bat`** | Client | File mô phỏng 3 chuỗi tấn công thực tế (tự động dọn dẹp). |
 | **`bat/stop_client.bat`** + **`ps1/stop_client.ps1`** | Client | Tắt Agent đang chạy (đọc PID từ `client_agent.pid`). |
 | **`web/frontend/index.html`** + **`web/backend/siem.py`** | Server | Giao diện SIEM realtime tại `https://<IP server>:<cổng>/`. |

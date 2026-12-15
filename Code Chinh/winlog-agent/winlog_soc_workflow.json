@@ -29,7 +29,7 @@
         "url": "https://host.docker.internal:8443/ingest",
         "sendHeaders": true,
         "headerParameters": {
-          "parameters": [ { "name": "x-n8n-request", "value": "true" } ]
+          "parameters": [ { "name": "x-n8n-request", "value": "true" }, { "name": "x-api-key", "value": "={{ $json.headers['x-api-key'] }}" } ]
         },
         "sendBody": true,
         "specifyBody": "json",

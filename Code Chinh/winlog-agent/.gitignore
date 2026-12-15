@@ -59,3 +59,6 @@ scratch/
 
 # Bản sao dataset trong Windows Log (đã có ở data/, data100/, dataset/)
 Windows Log/Dataset_*/
+
+# Ban sao luu workflow n8n (co thong tin Telegram)
+data/n8n_backup_*/
