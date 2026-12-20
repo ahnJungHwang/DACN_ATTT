@@ -457,7 +457,8 @@ def heartbeat(client_id: str, hostname: str):
 
 
 def record_verdict(client_id: str, hostname: str, verdict: dict, *, status: str = "OK",
-                   elapsed: float | None = None, model: str = "", live: bool = True, ts: str | None = None):
+                   elapsed: float | None = None, model: str = "", live: bool = True, ts: str | None = None,
+                   evidence_ids: list[str] | None = None):
     """Gọi sau khi AI phân tích xong."""
     try:
         label = (verdict or {}).get("label", "UNKNOWN")
@@ -488,7 +489,13 @@ def record_verdict(client_id: str, hostname: str, verdict: dict, *, status: str 
             if label == "ALERT":
                 try:
                     import soc
-                    soc.on_verdict(item, [e for e in list(_events)[-300:] if e["agent"] == client_id][-5:])
+                    ids = set(evidence_ids or [])
+                    with _lock:
+                        mine = [e for e in _events if e["agent"] == client_id]
+                    # đính kèm đúng sự kiện bằng chứng AI/luật trích dẫn; không ghép được thì lấy 5 sự kiện gần nhất như cũ
+                    # shortcut: tối đa 50 sự kiện để raw_log không phình to, nâng nếu cần xem đủ cả cụm brute force lớn
+                    cited = [e for e in mine if e["id"] in ids][:50]
+                    soc.on_verdict(item, cited or mine[-5:])
                 except Exception as exc:
                     print(f"[soc] luu canh bao loi: {exc}", flush=True)
         _touch_agent(client_id, hostname, alerts=1 if (label == "ALERT" and live) else 0, label=label, live=live)

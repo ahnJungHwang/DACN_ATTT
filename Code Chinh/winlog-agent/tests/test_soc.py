@@ -98,6 +98,17 @@ class SocQueueTests(SocBase):
         self.assertEqual("10.0.0.5", a["src_ip"])
         self.assertEqual("T1098, T1110, T1136", a["mitre"])
 
+    def test_alert_attaches_cited_evidence_else_recent(self):
+        raws = [dict(RAW, record_id=str(i), time=f"2026-12-11T01:00:0{i}Z") for i in range(1, 8)]
+        siem._store_events(raws, "agentA", True, "2026-12-11T01:00:09Z")
+        siem.record_verdict("agentA", "H1", ALERT, live=True, ts="t1",
+                            evidence_ids=["agentA|2|2026-12-11T01:00:02Z|4625", "agentA|9|khong-co|4625"])
+        evs = self.call("/api/alerts/{alert_id}", "GET", "agentA|t1")["raw_log"]["events"]
+        self.assertEqual(["2"], [e["id"].split("|")[1] for e in evs])  # đúng sự kiện được trích dẫn
+        siem.record_verdict("agentA", "H1", ALERT, live=True, ts="t2")  # không có bằng chứng ghép được
+        evs = self.call("/api/alerts/{alert_id}", "GET", "agentA|t2")["raw_log"]["events"]
+        self.assertEqual(["3", "4", "5", "6", "7"], [e["id"].split("|")[1] for e in evs])
+
     def test_normal_verdict_not_queued(self):
         siem.record_verdict("agentA", "H1", {"label": "NORMAL", "reason": "ok"}, live=True)
         self.assertEqual([], self.call("/api/alerts", "GET", "", "", "", 50))

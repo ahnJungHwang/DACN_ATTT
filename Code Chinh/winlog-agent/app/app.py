@@ -432,7 +432,11 @@ def ingest_logs(req: IngestRequest, request: Request):
     if not react_ran:
         print("    [ReAct] Không kích hoạt: không có lô nghi vấn (ALERT/UNKNOWN) cần điều tra thêm.", flush=True)
 
-    siem.record_verdict(req.client_id, req.hostname, verdict, elapsed=round(elapsed, 2), model=req.model)
+    # E0001... (event_ref của read_events, cùng thứ tự với analyze_case) -> id sự kiện trong SIEM để soc đính kèm đúng bằng chứng
+    refs = set(verdict.get("evidence_refs", []))
+    evidence_ids = [f"{req.client_id}|{e['record_id']}|{e['time']}|{e['event_id']}" for e in events if e["event_ref"] in refs]
+    siem.record_verdict(req.client_id, req.hostname, verdict, elapsed=round(elapsed, 2), model=req.model,
+                        evidence_ids=evidence_ids)
 
     # Chống trùng: cùng máy + cùng kỹ thuật MITRE trong ALERT_DEDUP_MINUTES phút -> không gửi Telegram lại
     alert = DEDUP.check(req.client_id, req.hostname, verdict, model=req.model)
