@@ -1,3 +1,8 @@
 {
-    "python.terminal.useEnvFile": true
+    "python.terminal.useEnvFile": true,
+    // Pylance: app/app.py thêm core/ và web/backend/ vào sys.path lúc chạy
+    "python.analysis.extraPaths": [
+        "core",
+        "web/backend"
+    ]
 }

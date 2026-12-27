@@ -1,5 +1,5 @@
 /**
- * WinLog SOC - Frontend Application Controller
+ * PocketSOC - Frontend Application Controller
  * Handles Theme Switching (Light/Dark), Realtime SSE Stream / Mock Mode,
  * Editable Admin Profile, Interactive SVG Charts, and Detail Inspector.
  */

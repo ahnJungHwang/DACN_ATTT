@@ -206,7 +206,7 @@ def run_scanner(
     cur_gpu_temp = get_gpu_temperature()
 
     print("=" * 75)
-    print("      WINLOG SOC - QUÉT LOG WINDOWS BẰNG AI LOCAL SLM (KỊCH BẢN 3)")
+    print("      POCKETSOC - QUÉT LOG WINDOWS BẰNG AI LOCAL SLM (KỊCH BẢN 3)")
     print("=" * 75)
     print(f"- Nguồn dữ liệu  : {csv_path}")
     print(f"- Mô hình AI     : {model_key.upper()} ({model_name})")
