@@ -44,6 +44,7 @@ Bao_cao_huong_trien_khai_AI_Agent_Windows_Local_SLM.docx
 
 # Ca kiem thu sinh tu EVTX that (tao lai bang eval_real/build_cases.ps1)
 eval_real/cases/
+eval_real/cases_holdout/
 eval_real/colab_pack.zip
 
 # File sinh ra khi chay client agent
@@ -62,3 +63,13 @@ Windows Log/Dataset_*/
 
 # Ban sao luu workflow n8n (co thong tin Telegram)
 data/n8n_backup_*/
+
+# Log goc cua may that: co ten nguoi dung, ten may, dong lenh -> KHONG dua len GitHub.
+# Ma bam de doi chieu: results/ma_bam_log_that.csv
+An_Windows_Log_*/
+DENIA_*/
+Windows Log/NHAN-LAM-LAPTOP_*/
+*.evtx
+
+# Bang diem va phan bien cua ca lop (co diem, MSSV nhom khac)
+can-cai-thien/
