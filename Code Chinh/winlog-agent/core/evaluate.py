@@ -27,17 +27,20 @@ from rule_baselines import (
     run_combined_rule_baseline,
     run_deepblue_rule_baseline,
     run_sigma_rule_baseline,
+    run_team_rules,
 )
 
 # Các đối tượng đánh giá. deepblue / sigma là MÔ PHỎNG luật bằng regex (xem core/rule_baselines.py).
 ALL_EVAL_TARGETS = {
     "qwen": "Qwen 2.5 3B (Local SLM)",
     "llama": "Llama 3.2 3B (Local SLM)",
+    "rules": "Chỉ luật của nhóm (không AI)",
     "deepblue": "DeepBlueCLI (mô phỏng luật regex)",
     "sigma": "Sigma Rules (mô phỏng luật regex)",
     "non_ai_baseline": "Không dùng AI (DeepBlue + Sigma mô phỏng)",
 }
 BASELINES = {
+    "rules": run_team_rules,
     "deepblue": run_deepblue_rule_baseline,
     "sigma": run_sigma_rule_baseline,
     "non_ai_baseline": run_combined_rule_baseline,

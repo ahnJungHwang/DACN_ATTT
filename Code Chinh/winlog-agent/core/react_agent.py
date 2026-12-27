@@ -257,10 +257,15 @@ REACT_MAX_STEPS = int(os.getenv("REACT_MAX_STEPS", "3"))
 REACT_KEEP_ALIVE = os.getenv("REACT_KEEP_ALIVE", "1m")
 
 
+# Mô hình 3B có lúc viết thought không dừng, chạm num_predict và JSON bị cắt (đo 27/12: 5/25 cuộc điều tra hỏng vì vậy).
+# Ollama áp maxLength của schema khi sinh, nên thought dừng trước khi hết token.
+MAX_THOUGHT_CHARS = 600
+
+
 class ReActStep(BaseModel):
     """Một lượt ReAct: suy nghĩ rồi chọn MỘT hành động (gọi 1 công cụ, hoặc 'final' để kết luận)."""
     model_config = ConfigDict(extra="forbid")
-    thought: str = Field(min_length=1, description="Điều gì còn nghi vấn và vì sao chọn hành động này")
+    thought: str = Field(min_length=1, max_length=MAX_THOUGHT_CHARS, description="Điều gì còn nghi vấn và vì sao chọn hành động này")
     action: Literal["get_process_tree", "get_logon_history", "lookup_mitre_technique", "final"] = Field(
         description="Tên công cụ cần gọi, hoặc 'final' khi đã đủ bằng chứng để kết luận"
     )
@@ -268,17 +273,17 @@ class ReActStep(BaseModel):
     keep_alert: bool = Field(description="Chỉ dùng khi action='final': True nếu là tấn công thật")
     malicious_event_refs: list[str] = Field(max_length=30, description="Chỉ dùng khi 'final': event_ref độc hại")
     detected_stages: list[str] = Field(max_length=6, description="Chỉ dùng khi 'final': giai đoạn / mã MITRE")
-    final_reason: str = Field(description="Chỉ dùng khi 'final': kết luận 1-2 câu tiếng Việt")
+    final_reason: str = Field(max_length=MAX_THOUGHT_CHARS, description="Chỉ dùng khi 'final': kết luận 1-2 câu tiếng Việt")
 
 
 class ReActFinalDecision(BaseModel):
     """Lượt cuối bắt buộc kết luận (đã dùng hết số lần gọi công cụ)."""
     model_config = ConfigDict(extra="forbid")
-    thought: str = Field(min_length=1, description="Suy luận sau khi đối chiếu các quan sát")
+    thought: str = Field(min_length=1, max_length=MAX_THOUGHT_CHARS, description="Suy luận sau khi đối chiếu các quan sát")
     keep_alert: bool = Field(description="True nếu xác nhận tấn công thật; False nếu là hoạt động bình thường")
     malicious_event_refs: list[str] = Field(max_length=30, description="event_ref thực sự độc hại ([] nếu False)")
     detected_stages: list[str] = Field(max_length=6, description="Giai đoạn tấn công / mã MITRE ([] nếu False)")
-    final_reason: str = Field(min_length=1, description="Kết luận điều tra ngắn gọn 1-2 câu bằng tiếng Việt")
+    final_reason: str = Field(min_length=1, max_length=MAX_THOUGHT_CHARS, description="Kết luận điều tra ngắn gọn 1-2 câu bằng tiếng Việt")
 
 
 def execute_tool_call(tool_name: str, query: str, all_events: list[dict]) -> str:
@@ -303,7 +308,7 @@ def _ask(ollama_url: str, model: str, messages: list[dict], schema_model: type[B
             "format": schema_model.model_json_schema(),
             "stream": False,
             "keep_alive": REACT_KEEP_ALIVE,
-            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 512},
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 1024},
         },
         timeout=(10, 300),
     )

@@ -399,6 +399,206 @@ scenario,model_key,case_id,ground_truth,pred_label,classification,elapsed_second
 1,llama,case_b1_norm_148_go_build,NORMAL,UNKNOWN,UNKNOWN (Chờ duyệt),10.263,True,ai,UNKNOWN,0,,AI chưa đủ căn cứ để kết luận và bộ luật không có dấu hiệu chắc chắn.
 1,llama,case_b1_norm_149_dotnet_run,NORMAL,UNKNOWN,UNKNOWN (Chờ duyệt),9.18,True,ai,UNKNOWN,0,,AI chưa đủ căn cứ để kết luận và bộ luật không có dấu hiệu chắc chắn.
 1,llama,case_b1_norm_150_winget_search,NORMAL,NORMAL,TN (Đúng lành tính),28.486,True,ai,NORMAL,0,,"AI đánh giá các sự kiện là hoạt động hệ thống / người dùng thông thường, không phát hiện dấu hiệu độc hại."
+1,rules,case_b1_att_01_mimikatz_sekurlsa,ALERT,ALERT,TP (Bắt trúng),0.0017,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_02_procdump_lsass,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_03_powershell_encoded_c2,ALERT,ALERT,TP (Bắt trúng),0.0034,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001),PowerShell / Command and Scripting Interpreter (MITRE T1059.001)
+1,rules,case_b1_att_04_disable_windefend,ALERT,ALERT,TP (Bắt trúng),0.0011,True,rule_baseline,N/A,0,Impair Defenses (MITRE T1562.001),Impair Defenses (MITRE T1562.001)
+1,rules,case_b1_att_05_clear_security_log,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,Indicator Removal: Clear Windows Event Logs (MITRE T1070.001),Indicator Removal: Clear Windows Event Logs (MITRE T1070.001)
+1,rules,case_b1_att_06_kerberoasting_spn,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,Credential Access / Kerberoasting (MITRE T1558.003),Credential Access / Kerberoasting (MITRE T1558.003)
+1,rules,case_b1_att_07_pass_the_hash_cmd,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_08_vssadmin_delete_shadows,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,Inhibit System Recovery (MITRE T1490),Inhibit System Recovery (MITRE T1490)
+1,rules,case_b1_att_09_certutil_decode_exec,ALERT,ALERT,TP (Bắt trúng),0.0013,True,rule_baseline,N/A,0,Deobfuscate/Decode Files (MITRE T1140),Deobfuscate/Decode Files (MITRE T1140)
+1,rules,case_b1_att_10_reg_save_sam_system,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_11_vaultcmd_theft,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_12_bitsadmin_download,ALERT,ALERT,TP (Bắt trúng),0.0013,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001); Ingress Tool Transfer (MITRE T1105 / T1197),PowerShell / Command and Scripting Interpreter (MITRE T1059.001); Ingress Tool Transfer (MITRE T1105 / T1197)
+1,rules,case_b1_att_13_curl_drop_exec,ALERT,ALERT,TP (Bắt trúng),0.0011,True,rule_baseline,N/A,0,Ingress Tool Transfer (MITRE T1105 / T1197),Ingress Tool Transfer (MITRE T1105 / T1197)
+1,rules,case_b1_att_14_cipher_wipe_slack,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,Impact / Data Destruction & Ransomware (MITRE T1485 / T1486),Impact / Data Destruction & Ransomware (MITRE T1485 / T1486)
+1,rules,case_b1_att_15_reg_save_lsa_secrets,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_16_rubeus_asktgt,ALERT,ALERT,TP (Bắt trúng),0.0009,True,rule_baseline,N/A,0,Credential Access / Kerberoasting (MITRE T1558.003),Credential Access / Kerberoasting (MITRE T1558.003)
+1,rules,case_b1_att_17_lazagne_all_passwords,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_18_net_user_backdoor_add,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,Backdoor Creation / Privilege Escalation (MITRE T1136 / T1098),Backdoor Creation / Privilege Escalation (MITRE T1136 / T1098)
+1,rules,case_b1_att_19_reg_add_run_persistence,ALERT,ALERT,TP (Bắt trúng),0.0012,True,rule_baseline,N/A,0,Persistence (MITRE T1547.001 / T1053.005),Persistence (MITRE T1547.001 / T1053.005)
+1,rules,case_b1_att_20_schtasks_create_backdoor,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,Persistence (MITRE T1547.001 / T1053.005),Persistence (MITRE T1547.001 / T1053.005)
+1,rules,case_b1_att_21_wmic_shadowcopy_delete,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,Inhibit System Recovery (MITRE T1490),Inhibit System Recovery (MITRE T1490)
+1,rules,case_b1_att_22_wbadmin_delete_catalog,ALERT,ALERT,TP (Bắt trúng),0.001,True,rule_baseline,N/A,0,Inhibit System Recovery (MITRE T1490),Inhibit System Recovery (MITRE T1490)
+1,rules,case_b1_att_23_fsutil_usn_deletejournal,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,Indicator Removal / Hide Artifacts (MITRE T1070 / T1564.001),Indicator Removal / Hide Artifacts (MITRE T1070 / T1564.001)
+1,rules,case_b1_att_24_bcdedit_recovery_disable,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,Inhibit System Recovery (MITRE T1490),Inhibit System Recovery (MITRE T1490)
+1,rules,case_b1_att_25_attrib_hide_executable,ALERT,ALERT,TP (Bắt trúng),0.0016,True,rule_baseline,N/A,0,Indicator Removal / Hide Artifacts (MITRE T1070 / T1564.001),Indicator Removal / Hide Artifacts (MITRE T1070 / T1564.001)
+1,rules,case_b1_att_26_icacls_deny_admin,ALERT,ALERT,TP (Bắt trúng),0.0011,True,rule_baseline,N/A,0,File Permission Tampering (MITRE T1222.001),File Permission Tampering (MITRE T1222.001)
+1,rules,case_b1_att_27_net_stop_windefend,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,Impair Defenses (MITRE T1562.001),Impair Defenses (MITRE T1562.001)
+1,rules,case_b1_att_28_fltmc_unload_sysmon,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,Impair Defenses (MITRE T1562.001),Impair Defenses (MITRE T1562.001)
+1,rules,case_b1_att_29_sc_stop_wuauserv,ALERT,NORMAL,FN (Bỏ sót tấn công),0.001,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_att_30_netsh_firewall_disable,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,Impair Defenses (MITRE T1562.001),Impair Defenses (MITRE T1562.001)
+1,rules,case_b1_att_31_takeown_system_file,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,File Permission Tampering (MITRE T1222.001),File Permission Tampering (MITRE T1222.001)
+1,rules,case_b1_att_32_powershell_iex_download,ALERT,ALERT,TP (Bắt trúng),0.0009,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001),PowerShell / Command and Scripting Interpreter (MITRE T1059.001)
+1,rules,case_b1_att_33_certutil_urlcache_download,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001),PowerShell / Command and Scripting Interpreter (MITRE T1059.001)
+1,rules,case_b1_att_34_rundll32_advpack_inf,ALERT,ALERT,TP (Bắt trúng),0.0009,True,rule_baseline,N/A,0,LOLBAS / Script Proxy Execution (MITRE T1218),LOLBAS / Script Proxy Execution (MITRE T1218)
+1,rules,case_b1_att_35_regsvr32_scrobj_sct,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001); LOLBAS / Script Proxy Execution (MITRE T1218),PowerShell / Command and Scripting Interpreter (MITRE T1059.001); LOLBAS / Script Proxy Execution (MITRE T1218)
+1,rules,case_b1_att_36_mshta_inline_vbscript,ALERT,ALERT,TP (Bắt trúng),0.0009,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001); LOLBAS / Script Proxy Execution (MITRE T1218),PowerShell / Command and Scripting Interpreter (MITRE T1059.001); LOLBAS / Script Proxy Execution (MITRE T1218)
+1,rules,case_b1_att_37_powersploit_portscan,ALERT,ALERT,TP (Bắt trúng),0.0011,True,rule_baseline,N/A,0,Network Discovery / Port Scanning (MITRE T1046),Network Discovery / Port Scanning (MITRE T1046)
+1,rules,case_b1_att_38_wmic_process_create_cmd,ALERT,ALERT,TP (Bắt trúng),0.0006,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001),PowerShell / Command and Scripting Interpreter (MITRE T1059.001)
+1,rules,case_b1_att_39_pwdump7_extract,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_40_secretsdump_remote,ALERT,ALERT,TP (Bắt trúng),0.001,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_41_crackmapexec_exec,ALERT,NORMAL,FN (Bỏ sót tấn công),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_att_42_sharpup_audit,ALERT,ALERT,TP (Bắt trúng),0.0009,True,rule_baseline,N/A,0,Offensive Tooling: Discovery & Privilege Escalation Audit (MITRE T1087 / T1069 / T1482),Offensive Tooling: Discovery & Privilege Escalation Audit (MITRE T1087 / T1069 / T1482)
+1,rules,case_b1_att_43_winpeas_enum,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,Offensive Tooling: Discovery & Privilege Escalation Audit (MITRE T1087 / T1069 / T1482),Offensive Tooling: Discovery & Privilege Escalation Audit (MITRE T1087 / T1069 / T1482)
+1,rules,case_b1_att_44_wsl_linpeas_exec,ALERT,ALERT,TP (Bắt trúng),0.0007,True,rule_baseline,N/A,0,Ingress Tool Transfer (MITRE T1105 / T1197),Ingress Tool Transfer (MITRE T1105 / T1197)
+1,rules,case_b1_att_45_cobaltstrike_beacon_spawn,ALERT,ALERT,TP (Bắt trúng),0.0011,True,rule_baseline,N/A,0,LOLBAS / Script Proxy Execution (MITRE T1218),LOLBAS / Script Proxy Execution (MITRE T1218)
+1,rules,case_b1_att_46_empire_stager_launch,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001),PowerShell / Command and Scripting Interpreter (MITRE T1059.001)
+1,rules,case_b1_att_47_metasploit_rev_tcp,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,Reverse Shell / Protocol Tunneling (MITRE T1095 / T1572),Reverse Shell / Protocol Tunneling (MITRE T1095 / T1572)
+1,rules,case_b1_att_48_mimikatz_sekurlsa_tickets,ALERT,ALERT,TP (Bắt trúng),0.0008,True,rule_baseline,N/A,0,OS Credential Dumping (MITRE T1003),OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_49_powersploit_mimikatz_dump,ALERT,ALERT,TP (Bắt trúng),0.0012,True,rule_baseline,N/A,0,PowerShell / Command and Scripting Interpreter (MITRE T1059.001); OS Credential Dumping (MITRE T1003),PowerShell / Command and Scripting Interpreter (MITRE T1059.001); OS Credential Dumping (MITRE T1003)
+1,rules,case_b1_att_50_wevtutil_clear_system,ALERT,ALERT,TP (Bắt trúng),0.0009,True,rule_baseline,N/A,0,Indicator Removal: Clear Windows Event Logs (MITRE T1070.001),Indicator Removal: Clear Windows Event Logs (MITRE T1070.001)
+1,rules,case_b1_norm_001_word_open,NORMAL,NORMAL,TN (Đúng lành tính),0.001,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_002_excel_calc,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_003_powerpoint_slide,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_004_outlook_mail,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_005_chrome_web,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_006_edge_intranet,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_007_acrobat_pdf,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_008_teams_chat,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_009_zoom_join,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_010_notepad_note,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_011_calc_tool,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_012_paint_draw,NORMAL,NORMAL,TN (Đúng lành tính),0.0014,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_013_cmd_dir,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_014_cmd_ipconfig,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_015_cmd_ping_gateway,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_016_cmd_hostname,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_017_cmd_whoami,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_018_cmd_systeminfo,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_019_cmd_netstat_active,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_020_cmd_route_lan,NORMAL,NORMAL,TN (Đúng lành tính),0.0017,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_021_cmd_arp_table,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_022_cmd_nslookup_dns,NORMAL,NORMAL,TN (Đúng lành tính),0.0012,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_023_cmd_tasklist_sys,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_024_cmd_chkdsk_verify,NORMAL,NORMAL,TN (Đúng lành tính),0.0011,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_025_cmd_dism_health,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_026_cmd_sfc_verify,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_027_cmd_gpupdate,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_028_cmd_robocopy_docs,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_029_ps_get_process,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_030_ps_get_service,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_031_ps_get_date,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_032_ps_get_hotfix,NORMAL,NORMAL,TN (Đúng lành tính),0.001,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_033_ps_compress_zip,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_034_ps_test_connection,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_035_ps_get_disk,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_036_ps_get_eventlog_system,NORMAL,NORMAL,TN (Đúng lành tính),0.0012,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_037_git_status,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_038_git_pull_main,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_039_git_branch_list,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_040_node_version,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_041_python_version,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_042_pip_list,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_043_vscode_editor,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_044_docker_ps,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_045_kubectl_pods,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_046_mvn_clean,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_047_cargo_build,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_048_go_build,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_049_dotnet_run,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_050_winget_search,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_051_word_open,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_052_excel_calc,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_053_powerpoint_slide,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_054_outlook_mail,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_055_chrome_web,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_056_edge_intranet,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_057_acrobat_pdf,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_058_teams_chat,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_059_zoom_join,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_060_notepad_note,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_061_calc_tool,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_062_paint_draw,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_063_cmd_dir,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_064_cmd_ipconfig,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_065_cmd_ping_gateway,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_066_cmd_hostname,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_067_cmd_whoami,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_068_cmd_systeminfo,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_069_cmd_netstat_active,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_070_cmd_route_lan,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_071_cmd_arp_table,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_072_cmd_nslookup_dns,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_073_cmd_tasklist_sys,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_074_cmd_chkdsk_verify,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_075_cmd_dism_health,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_076_cmd_sfc_verify,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_077_cmd_gpupdate,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_078_cmd_robocopy_docs,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_079_ps_get_process,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_080_ps_get_service,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_081_ps_get_date,NORMAL,NORMAL,TN (Đúng lành tính),0.001,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_082_ps_get_hotfix,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_083_ps_compress_zip,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_084_ps_test_connection,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_085_ps_get_disk,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_086_ps_get_eventlog_system,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_087_git_status,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_088_git_pull_main,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_089_git_branch_list,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_090_node_version,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_091_python_version,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_092_pip_list,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_093_vscode_editor,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_094_docker_ps,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_095_kubectl_pods,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_096_mvn_clean,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_097_cargo_build,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_098_go_build,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_099_dotnet_run,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_100_winget_search,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_101_word_open,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_102_excel_calc,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_103_powerpoint_slide,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_104_outlook_mail,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_105_chrome_web,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_106_edge_intranet,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_107_acrobat_pdf,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_108_teams_chat,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_109_zoom_join,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_110_notepad_note,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_111_calc_tool,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_112_paint_draw,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_113_cmd_dir,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_114_cmd_ipconfig,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_115_cmd_ping_gateway,NORMAL,NORMAL,TN (Đúng lành tính),0.0014,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_116_cmd_hostname,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_117_cmd_whoami,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_118_cmd_systeminfo,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_119_cmd_netstat_active,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_120_cmd_route_lan,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_121_cmd_arp_table,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_122_cmd_nslookup_dns,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_123_cmd_tasklist_sys,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_124_cmd_chkdsk_verify,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_125_cmd_dism_health,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_126_cmd_sfc_verify,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_127_cmd_gpupdate,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_128_cmd_robocopy_docs,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_129_ps_get_process,NORMAL,NORMAL,TN (Đúng lành tính),0.0009,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_130_ps_get_service,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_131_ps_get_date,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_132_ps_get_hotfix,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_133_ps_compress_zip,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_134_ps_test_connection,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_135_ps_get_disk,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_136_ps_get_eventlog_system,NORMAL,NORMAL,TN (Đúng lành tính),0.0008,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_137_git_status,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_138_git_pull_main,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_139_git_branch_list,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_140_node_version,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_141_python_version,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_142_pip_list,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_143_vscode_editor,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_144_docker_ps,NORMAL,NORMAL,TN (Đúng lành tính),0.0007,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_145_kubectl_pods,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_146_mvn_clean,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_147_cargo_build,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_148_go_build,NORMAL,NORMAL,TN (Đúng lành tính),0.0005,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_149_dotnet_run,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
+1,rules,case_b1_norm_150_winget_search,NORMAL,NORMAL,TN (Đúng lành tính),0.0006,True,rule_baseline,N/A,0,,Không có luật mạnh nào khớp.
 1,deepblue,case_b1_att_01_mimikatz_sekurlsa,ALERT,ALERT,TP (Bắt trúng),0.002,True,rule_baseline,N/A,0,DeepBlueCLI: Mimikatz Credential Dumping Keywords (regexes.txt),DeepBlueCLI: Mimikatz Credential Dumping Keywords (regexes.txt)
 1,deepblue,case_b1_att_02_procdump_lsass,ALERT,ALERT,TP (Bắt trúng),0.001,True,rule_baseline,N/A,0,DeepBlueCLI: ProcDump LSASS Memory Dumping,DeepBlueCLI: ProcDump LSASS Memory Dumping
 1,deepblue,case_b1_att_03_powershell_encoded_c2,ALERT,ALERT,TP (Bắt trúng),0.0018,True,rule_baseline,N/A,0,DeepBlueCLI: PowerShell Download Cradle Pattern (regexes.txt); DeepBlueCLI: Obfuscated Base64 Encoded Command,DeepBlueCLI: PowerShell Download Cradle Pattern (regexes.txt); DeepBlueCLI: Obfuscated Base64 Encoded Command

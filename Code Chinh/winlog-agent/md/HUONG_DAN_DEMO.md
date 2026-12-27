@@ -242,7 +242,7 @@ Bạn có thể chạy bằng 2 cách:
 | 9 | `demo9_schtasks_wmi.bat` | Tạo rồi xoá Scheduled Task `-enc …`, gọi WMI `Win32_Process Create` | T1053.005 / T1047 | ALERT |
 | 10 | `demo10_hard_negative_react.bat` | Ca biên khó: `certutil -hashfile … SHA256` và VS Code chạy PowerShell `-EncodedCommand` chứa `Get-Service` | Hợp lệ | NORMAL |
 
-Demo 10 là ca dễ báo nhầm nhất (DeepBlueCLI báo vì thấy `-EncodedCommand`). Qwen và Llama đều báo ALERT sai ở ca tương đương (Ca 2) trong bộ 5 ca đo local (xem báo cáo ReAct Tuần 8), nên khi trình bày **không nên nói ReAct đã xử lý được ca này**; chỉ nói đây là ca thử thách.
+Demo 10 là ca dễ báo nhầm nhất (DeepBlueCLI báo vì thấy `-EncodedCommand`). Trước 27/12/2026 luật mạnh luôn báo ALERT ở ca này. Nay luật giải mã Base64: nếu nội dung chỉ gồm lệnh đọc (`Get-Service | Select-Object …`) thì hạ xuống tín hiệu yếu để AI xét; mọi nội dung khác vẫn là luật mạnh. Đây là thay đổi của **luật**, không phải thành tích của ReAct. Cần chạy lại trên máy ảo trước khi trình diễn.
 
 ---
 
@@ -355,6 +355,7 @@ bat\run_scenarios.bat
 2. **Khử trùng lặp**: Pipeline áp dụng cơ chế Initial Watermark (`(Get-Date).AddSeconds(-2)`) và Post-Analysis XML Wipe nên tuyệt đối không gửi trùng lặp cảnh báo.
 3. **So sánh với công cụ không dùng AI (DeepBlueCLI & Sigma Rules)** (số đo ngày 05/12/2026, xem `results\BAO_CAO_KET_QUA_600_CA_NHL.md`):
    - DeepBlueCLI và Sigma (luật regex mô phỏng) chạy gần như tức thì nhưng **Recall chỉ 32,0% và 33,3%** (bỏ sót 102 và 100 trong 150 ca tấn công).
+   - **Chỉ luật của nhóm, không AI: Recall 89,3% (134/150), 0 báo giả, F1 0,944.** Đây là mốc phải nêu cùng với Qwen.
    - **Qwen 2.5 3B: Recall 90,0% (135/150), Precision 100%, 0 báo giả trên 450 ca bình thường, F1 0,947, Accuracy 97,5%**, 6,1 giây/ca.
    - **Llama 3.2 3B: Recall 89,3% nhưng báo giả 41 ca (Precision 76,6%) và 119 ca UNKNOWN**, Accuracy 70,2%, 12,3 giây/ca.
    - **Lưu ý khi trả lời:** luật LOLBin và 70 ca dữ liệu được điều chỉnh sau khi đã xem kết quả trên chính bộ này, và AI một mình chỉ bắt thêm đúng 1 ca (Qwen), nên phần lớn Recall đến từ luật. Lý do Qwen hơn Llama: xem mục 5A của báo cáo 600 ca.

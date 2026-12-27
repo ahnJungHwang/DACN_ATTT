@@ -46,35 +46,35 @@ goto RUN_ALL
 echo.
 echo [*] Dang chay toan bo 600 ca tren ca 3 Bai danh gia...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models qwen,llama,deepblue,sigma
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models qwen,llama,rules,deepblue,sigma
 goto FINISH
 
 :RUN_SC1
 echo.
 echo [*] Dang chay Bai 1: Tung su kien don le va Chu ky tinh (200 ca)...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario 1 --models qwen,llama,deepblue,sigma
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario 1 --models qwen,llama,rules,deepblue,sigma
 goto FINISH
 
 :RUN_SC2
 echo.
 echo [*] Dang chay Bai 2: Chuoi su kien da buoc va Tuong quan hanh vi (200 ca)...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario 2 --models qwen,llama,deepblue,sigma
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario 2 --models qwen,llama,rules,deepblue,sigma
 goto FINISH
 
 :RUN_SC3
 echo.
 echo [*] Dang chay Bai 3: Chong nhan dien nham do nguoi dung vo y (200 ca)...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario 3 --models qwen,llama,deepblue,sigma
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario 3 --models qwen,llama,rules,deepblue,sigma
 goto FINISH
 
 :RUN_FAST_RULES
 echo.
 echo [*] Dang chay sieu toc 2 cong cu Rule-based tren 600 ca...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models deepblue,sigma
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models rules,deepblue,sigma
 goto FINISH
 
 :RUN_LIVE_OLLAMA
@@ -82,7 +82,7 @@ echo.
 echo [*] Dang chay live truc tiep suy luan qua Ollama tren 600 ca...
 echo [*] Qua trinh nay se mat khoang 3.5-4 gio, GPU >= 80 do se tu dung doi nguoi...
 echo.
-.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models qwen,llama,deepblue,sigma --force-rerun --max-gpu-temp 80
+.\.venv\Scripts\python.exe core\run_scenario_benchmark.py --scenario all --models qwen,llama,rules,deepblue,sigma --force-rerun --max-gpu-temp 80
 goto FINISH
 
 :FINISH

@@ -1,0 +1,401 @@
+{
+ "_ghi_chu": "BO KIEM TRA DOC LAP. Chot nhan 27/12/2026 TRUOC khi chay luat / mo hinh. Moi file co su kien agent thu deu duoc lay, khong chon loc. Quy tac co hoc: con su kien khac 4624 / 1102 / 104 -> scored; chi con 4624 hoac xoa log -> insufficient_evidence (khong tinh diem). Nhan do cong cu gan theo quy tac, NHOM CAN KIEM CHEO.",
+ "max_events": 300,
+ "sources": {
+  "eas": {
+   "repository": "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES",
+   "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+   "evtx_dir": "../dataset/EVTX-ATTACK-SAMPLES",
+   "label_basis": "Thu muc chien thuat MITRE"
+  }
+ },
+ "cases": [
+  {
+   "case_id": "eas_de_rdp_tunnel_5156",
+   "source": "eas",
+   "file": "Command and Control/DE_RDP_Tunnel_5156.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Command and Control",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_de_rdp_tunneling_4624",
+   "source": "eas",
+   "file": "Command and Control/DE_RDP_Tunneling_4624.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Command and Control",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_acl_forcepwd_spnadd_user_computer_accounts",
+   "source": "eas",
+   "file": "Credential Access/ACL_ForcePwd_SPNAdd_User_Computer_Accounts.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_ca_4624_4625_logontype2_logonproc_chrome",
+   "source": "eas",
+   "file": "Credential Access/CA_4624_4625_LogonType2_LogonProc_chrome.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_ca_chrome_firefox_opera_4663",
+   "source": "eas",
+   "file": "Credential Access/CA_chrome_firefox_opera_4663.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_powershell_4104_minidumpwritedump_lsass",
+   "source": "eas",
+   "file": "Credential Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_zerologon_cve_2020_1472_dfir_system_netlogon_err",
+   "source": "eas",
+   "file": "Credential Access/Zerologon_CVE-2020-1472_DFIR_System_NetLogon_Error_EventID_5805.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_zerologon_voidsec_cve_2020_1472_4626_lt3_anonym_",
+   "source": "eas",
+   "file": "Credential Access/Zerologon_VoidSec_CVE-2020-1472_4626_LT3_Anonym_follwedby_4742_DC_Anony_DC.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_kerberos_pwd_spray_4771",
+   "source": "eas",
+   "file": "Credential Access/kerberos_pwd_spray_4771.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_phish_windows_credentials_powershell_scriptblock",
+   "source": "eas",
+   "file": "Credential Access/phish_windows_credentials_powershell_scriptblockLog_4104.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_remote_pwd_reset_rpc_mimikatz_postzerologon_targ",
+   "source": "eas",
+   "file": "Credential Access/remote_pwd_reset_rpc_mimikatz_postzerologon_target_DC.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_remote_sam_registry_access_via_backup_operator_p",
+   "source": "eas",
+   "file": "Credential Access/remote_sam_registry_access_via_backup_operator_priv.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_tutto_malseclogon",
+   "source": "eas",
+   "file": "Credential Access/tutto_malseclogon.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Credential Access",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_de_104_system_log_cleared",
+   "source": "eas",
+   "file": "Defense Evasion/DE_104_system_log_cleared.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Defense Evasion",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_de_1102_security_log_cleared",
+   "source": "eas",
+   "file": "Defense Evasion/DE_1102_security_log_cleared.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Defense Evasion",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_de_fake_computeraccount_4720",
+   "source": "eas",
+   "file": "Defense Evasion/DE_Fake_ComputerAccount_4720.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Defense Evasion",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_de_suspicious_remote_eventlog_svc_access_5145",
+   "source": "eas",
+   "file": "Defense Evasion/DE_suspicious_remote_eventlog_svc_access_5145.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Defense Evasion",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_dicovery_4661_net_group_domain_admins_target",
+   "source": "eas",
+   "file": "Discovery/dicovery_4661_net_group_domain_admins_target.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Discovery",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_discovery_bloodhound",
+   "source": "eas",
+   "file": "Discovery/discovery_bloodhound.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Discovery",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_discovery_psloggedon",
+   "source": "eas",
+   "file": "Discovery/discovery_psloggedon.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Discovery",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_temp_scheduled_task_4698_4699",
+   "source": "eas",
+   "file": "Execution/temp_scheduled_task_4698_4699.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Execution",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_impersonateuser_via_local_pass_the_hash_sysmon_a",
+   "source": "eas",
+   "file": "Lateral Movement/ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_lm_4624_mimikatz_sekurlsa_pth_source_machine",
+   "source": "eas",
+   "file": "Lateral Movement/LM_4624_mimikatz_sekurlsa_pth_source_machine.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_lm_remote_service02_7045",
+   "source": "eas",
+   "file": "Lateral Movement/LM_Remote_Service02_7045.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_lm_scheduledtask_atsvc_target_host",
+   "source": "eas",
+   "file": "Lateral Movement/LM_ScheduledTask_ATSVC_target_host.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_lm_wmic_4648_rpcss",
+   "source": "eas",
+   "file": "Lateral Movement/LM_WMIC_4648_rpcss.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_lm_wmi_4624_4688_targethost",
+   "source": "eas",
+   "file": "Lateral Movement/LM_WMI_4624_4688_TargetHost.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_net_share_drive_5142",
+   "source": "eas",
+   "file": "Lateral Movement/net_share_drive_5142.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_remote_task_update_4624_4702_same_logonid",
+   "source": "eas",
+   "file": "Lateral Movement/remote task update 4624 4702 same logonid.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Lateral Movement",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_exec_emotet_ps_4104",
+   "source": "eas",
+   "file": "Other/emotet/exec_emotet_ps_4104.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Other",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_dacl_dcsync_right_powerview_add_domainobjectacl",
+   "source": "eas",
+   "file": "Persistence/DACL_DCSync_Right_Powerview_ Add-DomainObjectAcl.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Persistence",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_network_service_guest_added_to_admins_4732",
+   "source": "eas",
+   "file": "Persistence/Network_Service_Guest_added_to_admins_4732.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Persistence",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_persistence_security_dcshadow_4742",
+   "source": "eas",
+   "file": "Persistence/persistence_security_dcshadow_4742.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Persistence",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_4624_lt3_anonymouslogon_localhost_juicypotato",
+   "source": "eas",
+   "file": "Privilege Escalation/4624 LT3 AnonymousLogon Localhost - JuicyPotato.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_invoke_tokenduplication_uac_bypass4624",
+   "source": "eas",
+   "file": "Privilege Escalation/Invoke_TokenDuplication_UAC_Bypass4624.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_ntlm2selfrelay_med0x2e_security_4624_4688",
+   "source": "eas",
+   "file": "Privilege Escalation/NTLM2SelfRelay-med0x2e-security_4624_4688.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_privesc_seimpersonatepriv_enabled_back_for_upnp_",
+   "source": "eas",
+   "file": "Privilege Escalation/PrivEsc_SeImpersonatePriv_enabled_back_for_upnp_localsvc_4698.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_runas_4624_4648_webshell_createprocessasusera",
+   "source": "eas",
+   "file": "Privilege Escalation/Runas_4624_4648_Webshell_CreateProcessAsUserA.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_system_7045_namedpipe_privesc",
+   "source": "eas",
+   "file": "Privilege Escalation/System_7045_namedpipe_privesc.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_privesc_krbrelayup_windows_4624",
+   "source": "eas",
+   "file": "Privilege Escalation/privesc_KrbRelayUp_windows_4624.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_privexchange_dirkjan",
+   "source": "eas",
+   "file": "Privilege Escalation/privexchange_dirkjan.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_samaccount_spoofing_cve_2021_42287_cve_2021_4227",
+   "source": "eas",
+   "file": "Privilege Escalation/samaccount_spoofing_CVE-2021-42287_CVE-2021-42278_DC_securitylogs.evtx",
+   "ground_truth": "ALERT",
+   "category": "insufficient_evidence",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  },
+  {
+   "case_id": "eas_security_4624_4673_token_manip",
+   "source": "eas",
+   "file": "Privilege Escalation/security_4624_4673_token_manip.evtx",
+   "ground_truth": "ALERT",
+   "category": "scored",
+   "technique": "Privilege Escalation",
+   "label_basis": "Thu muc chien thuat MITRE cua repository nguon"
+  }
+ ]
+}

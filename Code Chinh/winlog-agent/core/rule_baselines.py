@@ -10,7 +10,7 @@ import re
 import time
 from pathlib import Path
 
-from analyze import resolve_case_dir
+from analyze import correlate_security_events, is_benign_noise, read_events, resolve_case_dir
 
 
 def run_deepblue_rule_baseline(case_id: str, data_dir: Path | str | None = None) -> dict:
@@ -188,6 +188,24 @@ def run_sigma_rule_baseline(case_id: str, data_dir: Path | str | None = None) ->
         "stages": alerts,
         "evidence_count": len(alerts),
         "reason": reason[:140],
+        "json_valid": True,
+        "error": "",
+    }
+
+
+def run_team_rules(case_id: str, data_dir: Path | str | None = None) -> dict:
+    """Chỉ bộ luật của nhóm, bỏ AI: có luật mạnh -> ALERT, không -> NORMAL. Đây là mốc để biết AI thêm được gì."""
+    started = time.perf_counter()
+    raw = read_events(resolve_case_dir(case_id, data_dir))
+    findings = correlate_security_events([e for e in raw if not is_benign_noise(e)] or raw)
+    stages = findings["strong_stages"]
+    return {
+        "success": True,
+        "pred_label": "ALERT" if stages else "NORMAL",
+        "elapsed_seconds": round(time.perf_counter() - started, 4),
+        "stages": stages,
+        "evidence_count": len(findings["evidence_refs"]),
+        "reason": ("; ".join(stages) or "Không có luật mạnh nào khớp.")[:140],
         "json_valid": True,
         "error": "",
     }

@@ -166,6 +166,15 @@ class ReActLoopTests(unittest.TestCase):
         self.assertIn("nhóm soạn", out)
 
 
+class OutputLimitTests(unittest.TestCase):
+    def test_free_text_is_capped_in_schema_sent_to_ollama(self):
+        """Thiếu maxLength thì mô hình 3B viết thought đến hết num_predict và JSON bị cắt (5/25 cuộc điều tra ngày 27/12)."""
+        for model in (R.ReActStep, R.ReActFinalDecision):
+            props = model.model_json_schema()["properties"]
+            for field in ("thought", "final_reason"):
+                self.assertEqual(R.MAX_THOUGHT_CHARS, props[field].get("maxLength"), (model.__name__, field))
+
+
 class VerifyAlertTests(unittest.TestCase):
     def test_react_failure_is_recorded_then_self_check_runs(self):
         verdict = dict(ALERT)

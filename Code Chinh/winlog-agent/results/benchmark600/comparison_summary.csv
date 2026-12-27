@@ -1,17 +1,21 @@
 scenario,model_key,model_name,total_cases,tp,tn,fp,fn,review,unknown,errors,precision,recall,f1,accuracy,fpr,avg_inference_latency,e2e_latency_estimate
 Bài 1,qwen,Qwen 2.5 3B (Local SLM),200,48,150,0,2,0,0,0,100.0,96.0,0.98,99.0,0.0,5.69,9.37
 Bài 1,llama,Llama 3.2 3B (Local SLM),200,48,83,0,2,0,68,0,100.0,96.0,0.98,65.5,0.0,9.7,13.38
+Bài 1,rules,Chỉ luật của nhóm (không AI),200,48,150,0,2,0,0,0,100.0,96.0,0.98,99.0,0.0,0.0,3.68
 Bài 1,deepblue,DeepBlueCLI (mô phỏng luật regex),200,16,150,0,34,0,0,0,100.0,32.0,0.485,83.0,0.0,0.0,3.68
 Bài 1,sigma,Sigma Rules (mô phỏng luật regex),200,16,150,0,34,0,0,0,100.0,32.0,0.485,83.0,0.0,0.0,3.68
 Bài 2,qwen,Qwen 2.5 3B (Local SLM),200,47,150,0,3,0,0,0,100.0,94.0,0.969,98.5,0.0,6.65,10.33
 Bài 2,llama,Llama 3.2 3B (Local SLM),200,47,90,38,3,0,22,0,55.3,94.0,0.696,68.5,25.3,16.7,20.38
+Bài 2,rules,Chỉ luật của nhóm (không AI),200,47,150,0,3,0,0,0,100.0,94.0,0.969,98.5,0.0,0.0,3.68
 Bài 2,deepblue,DeepBlueCLI (mô phỏng luật regex),200,25,150,0,25,0,0,0,100.0,50.0,0.667,87.5,0.0,0.0,3.68
 Bài 2,sigma,Sigma Rules (mô phỏng luật regex),200,26,150,0,24,0,0,0,100.0,52.0,0.684,88.0,0.0,0.0,3.68
 Bài 3,qwen,Qwen 2.5 3B (Local SLM),200,40,150,0,10,0,0,0,100.0,80.0,0.889,95.0,0.0,5.97,9.65
 Bài 3,llama,Llama 3.2 3B (Local SLM),200,39,114,3,11,9,29,0,92.9,78.0,0.848,76.5,2.0,10.54,14.22
+Bài 3,rules,Chỉ luật của nhóm (không AI),200,39,150,0,11,0,0,0,100.0,78.0,0.876,94.5,0.0,0.0,3.68
 Bài 3,deepblue,DeepBlueCLI (mô phỏng luật regex),200,7,150,0,43,0,0,0,100.0,14.0,0.246,78.5,0.0,0.0,3.68
 Bài 3,sigma,Sigma Rules (mô phỏng luật regex),200,8,150,0,42,0,0,0,100.0,16.0,0.276,79.0,0.0,0.0,3.68
 TỔNG THỂ 600 CA,qwen,Qwen 2.5 3B (Local SLM),600,135,450,0,15,0,0,0,100.0,90.0,0.947,97.5,0.0,6.1,9.78
 TỔNG THỂ 600 CA,llama,Llama 3.2 3B (Local SLM),600,134,287,41,16,9,119,0,76.6,89.3,0.825,70.2,9.1,12.32,16.0
+TỔNG THỂ 600 CA,rules,Chỉ luật của nhóm (không AI),600,134,450,0,16,0,0,0,100.0,89.3,0.944,97.3,0.0,0.0,3.68
 TỔNG THỂ 600 CA,deepblue,DeepBlueCLI (mô phỏng luật regex),600,48,450,0,102,0,0,0,100.0,32.0,0.485,83.0,0.0,0.0,3.68
 TỔNG THỂ 600 CA,sigma,Sigma Rules (mô phỏng luật regex),600,50,450,0,100,0,0,0,100.0,33.3,0.5,83.3,0.0,0.0,3.68

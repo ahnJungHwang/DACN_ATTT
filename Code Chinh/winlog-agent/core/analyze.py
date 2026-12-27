@@ -1,4 +1,5 @@
 import argparse
+import base64
 import json
 import os
 import re
@@ -151,6 +152,7 @@ STAGE_RISK_WEIGHTS = {
     "Backdoor Creation / Privilege Escalation (MITRE T1136 / T1098)": 90,
     "Account Creation Command (MITRE T1136)": 30,
     "PowerShell / Command and Scripting Interpreter (MITRE T1059.001)": 75,
+    "Encoded PowerShell, Read-Only Content (MITRE T1027.010)": 20,
     "OS Credential Dumping (MITRE T1003)": 100,
     "Impair Defenses (MITRE T1562.001)": 95,
     "Indicator Removal: Clear Windows Event Logs (MITRE T1070.001)": 95,
@@ -474,6 +476,33 @@ def _norm_cmd(raw: str | None) -> str:
     return _EXE_SUFFIX_RE.sub("", f"{exe} {rest.strip()}".strip())
 
 
+# PowerShell gọi trực tiếp, chỉ kèm tuỳ chọn thông thường và kết thúc ngay sau chuỗi Base64 (không nối thêm lệnh nào)
+_ENCODED_PS_RE = re.compile(
+    r'^\s*(?:"?[a-z]:\\windows\\(?:system32|syswow64)\\windowspowershell\\v1\.0\\powershell\.exe"?|powershell(?:\.exe)?)'
+    r"(?:\s+-(?:nop(?:rofile)?|noni(?:nteractive)?|nologo|sta|(?:w|windowstyle)\s+hidden"
+    r"|(?:ep|exec|executionpolicy)\s+\w+))*"
+    r"\s+-(?:enc|encodedcommand)\s+([A-Za-z0-9+/]+={0,2})\s*$", re.IGNORECASE)
+# Danh sách CHO PHÉP (không phải danh sách cấm): chỉ cmdlet đọc thông tin và định dạng, tham số là chữ / số đơn giản.
+# Có dấu ngoặc, $, &, dấu nháy, đường dẫn, URL... là không khớp -> vẫn là tín hiệu mạnh.
+_READ_ONLY_PS_RE = re.compile(
+    r"^(?:get-(?:service|process|date|host|hotfix|culture|timezone|module|psdrive|volume|netadapter|netipaddress)"
+    r"|select-object|sort-object|measure-object|format-(?:table|list)|out-string|convertto-(?:json|csv))"
+    r"(?:\s+-?[a-z0-9_.,*]+)*$", re.IGNORECASE)
+
+
+def encoded_command_is_read_only(raw_cmd: str | None) -> bool:
+    """True khi -EncodedCommand giải mã trọn vẹn và mọi lệnh bên trong đều thuộc danh sách chỉ đọc.
+    Không giải mã được, bị cắt cụt hoặc có bất kỳ lệnh lạ nào -> False (giữ mức mạnh)."""
+    match = _ENCODED_PS_RE.match(raw_cmd or "")
+    if not match:
+        return False
+    try:
+        script = base64.b64decode(match.group(1), validate=True).decode("utf-16-le").strip()
+    except ValueError:  # gồm binascii.Error và UnicodeDecodeError
+        return False
+    return bool(script) and all(_READ_ONLY_PS_RE.match(part.strip()) for part in re.split(r"[|;\n]", script))
+
+
 # Thư mục mọi người dùng đều ghi được: file thực thi chạy từ đây là dấu hiệu quen thuộc của mã độc
 _WRITABLE_DIRS = ("\\users\\public\\", "\\windows\\temp\\", "\\appdata\\local\\temp\\", "c:\\temp\\", "\\downloads\\")
 # Như _WRITABLE_DIRS nhưng bỏ Downloads: nhà phát triển build dự án tải về bằng MSBuild là bình thường
@@ -635,6 +664,7 @@ def correlate_security_events(events: list[dict]) -> dict:
         "Reverse Shell / Protocol Tunneling (MITRE T1095 / T1572)",
     )}
     log_clear_cmds = []
+    read_only_encoded = []
     for e in events:
         raw_cmd = (e["data"].get("CommandLine") or "").lower()
         # Bỏ đường dẫn + đuôi .exe để khớp cả "C:\...\wevtutil.exe cl" lẫn "wevtutil cl" như log thật
@@ -647,6 +677,9 @@ def correlate_security_events(events: list[dict]) -> dict:
             any(flag in cmd for flag in ("-encodedcommand", " -enc "))
             and any(flag in cmd for flag in ("powershell", "-w hidden", "-windowstyle hidden", "-nop", "-noni", "bypass"))
         )
+        if encoded_powershell and encoded_command_is_read_only(e["data"].get("CommandLine")):
+            encoded_powershell = False
+            read_only_encoded.append(e)
         # Tải từ URL ngoài mạng nội bộ (tải file cấu hình từ intranet *.local / 192.168.x là bình thường)
         download_cradle = _has_external_url(combined) and any(token in combined for token in (
             "downloadstring", "downloadfile", "net.webclient", "invoke-webrequest", "start-bitstransfer",
@@ -799,6 +832,10 @@ def correlate_security_events(events: list[dict]) -> dict:
         if stage_events:
             malware_events.extend(stage_events)
             add(stage, stage_events, f"Phát hiện {stage} từ chữ ký có độ tin cậy cao.", strong=True)
+
+    if read_only_encoded:
+        add("Encoded PowerShell, Read-Only Content (MITRE T1027.010)", read_only_encoded,
+            "PowerShell -EncodedCommand giải mã ra chỉ gồm lệnh đọc thông tin - cần xét ngữ cảnh.", strong=False)
 
     # 5. Trinh sát (MITRE T1033) - tín hiệu YẾU: whoami/net user đơn lẻ là lệnh quản trị bình thường.
     #    Chỉ ghi nhận khi đi kèm chuỗi tấn công khác hoặc >= 3 lệnh trinh sát trong cùng lô.

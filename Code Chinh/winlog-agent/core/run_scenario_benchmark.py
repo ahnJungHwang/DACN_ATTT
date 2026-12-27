@@ -225,8 +225,8 @@ def summary_row(scenario: str, m: str, met: dict) -> dict:
 def main():
     parser = argparse.ArgumentParser(description="Đánh giá phân tầng 3 kịch bản trên benchmark 600 ca (200 ca mỗi bài).")
     parser.add_argument("--scenario", default="all", choices=["1", "2", "3", "all"])
-    parser.add_argument("--models", default="qwen,llama,deepblue,sigma",
-                        help="qwen, llama, deepblue, sigma, non_ai_baseline (deepblue/sigma = mô phỏng luật regex)")
+    parser.add_argument("--models", default="qwen,llama,rules,deepblue,sigma",
+                        help="qwen, llama, rules (chỉ luật của nhóm), deepblue, sigma, non_ai_baseline (deepblue/sigma = mô phỏng luật regex)")
     parser.add_argument("--data-dir", default="data_benchmark", help="Thư mục dữ liệu (tương đối với thư mục gốc)")
     parser.add_argument("--output-dir", default="results/benchmark600", help="Thư mục xuất kết quả + cache")
     parser.add_argument("--force-rerun", action="store_true", help="Bỏ qua cache, suy luận lại toàn bộ")

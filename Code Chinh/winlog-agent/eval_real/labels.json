@@ -12,13 +12,13 @@
       "repository": "https://github.com/sans-blue-team/DeepBlueCLI",
       "commit": "2eecc65698e8666408ece67525577c895676d579",
       "license": "GPL-3.0",
-      "evtx_dir": "../../../CodeThuNghiem/winlog-agent/data/external/deepbluecli/2eecc65698e8666408ece67525577c895676d579/evtx",
+      "evtx_dir": "../tools_rule_baseline/DeepBlueCLI/evtx",
       "label_basis": "Bang 'Sample EVTX files' trong README cua DeepBlueCLI"
     },
     "evtx_to_mitre": {
       "repository": "https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack",
       "commit": "474856008f037ccd42753f02a631b42690195829",
-      "evtx_dir": "../../../CodeThuNghiem/winlog-agent/data/external/evtx-to-mitre/474856008f037ccd42753f02a631b42690195829",
+      "evtx_dir": "../tools_rule_baseline/EVTX-to-MITRE-Attack",
       "label_basis": "Ten file / thu muc ky thuat MITRE ATT&CK trong repository nguon"
     }
   },

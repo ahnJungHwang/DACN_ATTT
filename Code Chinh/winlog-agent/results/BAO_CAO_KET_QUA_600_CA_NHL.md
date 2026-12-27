@@ -7,6 +7,7 @@
 
 - Trên 600 ca (150 tấn công, 450 bình thường), **Qwen 2.5 3B** có recall **90,0%**, F1 **0,947**, báo giả **0/450**, accuracy 97,5%.
 - **Llama 3.2 3B**: recall 89,3%, F1 0,825, báo giả **41/450**, và **128 ca** bị chuyển UNKNOWN/REVIEW (122 ca bình thường và 6 ca tấn công; AI không đủ căn cứ để kết luận).
+- **Chỉ dùng luật của nhóm, bỏ hẳn AI** (thêm 27/12/2026): recall 89,3%, F1 **0,944**, báo giả 0/450. Qwen chỉ bắt thêm đúng **1 ca** (F1 +0,003) và làm mỗi ca chậm đi khoảng 6 giây. Trên bộ này, AI gần như không cải thiện khả năng phát hiện.
 - Hai baseline luật (mô phỏng DeepBlueCLI và Sigma) đạt recall 32,0% và 33,3%.
 - Qwen vượt Llama về F1 và về báo giả, và nhanh hơn khoảng 2 lần (6,1 so với 12,3 giây/ca).
 - **Điểm cần đọc kỹ (phần 5):** số liệu này **cao hơn nhiều** lần chạy 2 ngày 18/11 (Qwen recall 48,0%), nhưng phần lớn chênh lệch đến từ việc **thay 70 ca tấn công trong bộ dữ liệu** và **thêm luật LOLBin sau khi đã thấy kết quả trên chính bộ test này**, không phải từ việc mô hình tốt lên. Không nên trình bày như một cải tiến của mô hình.
@@ -24,19 +25,19 @@
 
 ## 3. Kết quả tổng hợp 600 ca
 
-| Chỉ số | Qwen 2.5 3B | Llama 3.2 3B | DeepBlueCLI (mô phỏng) | Sigma (mô phỏng) |
-|---|---:|---:|---:|---:|
-| Bắt trúng (TP) | 135 | 134 | 48 | 50 |
-| Bỏ sót (FN) | 15 | 16 | 102 | 100 |
-| Đúng bình thường (TN) | 450 | 287 | 450 | 450 |
-| Báo giả (FP) | 0 | 41 | 0 | 0 |
-| Chuyển UNKNOWN / REVIEW | 0 / 0 | 119 / 9 | 0 | 0 |
-| Precision | 100,0% | 76,6% | 100,0% | 100,0% |
-| **Recall** | 90,0% | 89,3% | 32,0% | 33,3% |
-| **F1** | 0,947 | 0,825 | 0,485 | 0,5 |
-| Accuracy | 97,5% | 70,2% | 83,0% | 83,3% |
-| FPR | 0,0% | 9,1% | 0,0% | 0,0% |
-| Thời gian suy luận TB (giây/ca) | 6,1 | 12,3 | ~0 | ~0 |
+| Chỉ số | Qwen 2.5 3B | Llama 3.2 3B | Chỉ luật của nhóm | DeepBlueCLI (mô phỏng) | Sigma (mô phỏng) |
+|---|---:|---:|---:|---:|---:|
+| Bắt trúng (TP) | 135 | 134 | 134 | 48 | 50 |
+| Bỏ sót (FN) | 15 | 16 | 16 | 102 | 100 |
+| Đúng bình thường (TN) | 450 | 287 | 450 | 450 | 450 |
+| Báo giả (FP) | 0 | 41 | 0 | 0 | 0 |
+| Chuyển UNKNOWN / REVIEW | 0 / 0 | 119 / 9 | 0 | 0 | 0 |
+| Precision | 100,0% | 76,6% | 100,0% | 100,0% | 100,0% |
+| **Recall** | 90,0% | 89,3% | 89,3% | 32,0% | 33,3% |
+| **F1** | 0,947 | 0,825 | **0,944** | 0,485 | 0,5 |
+| Accuracy | 97,5% | 70,2% | 97,3% | 83,0% | 83,3% |
+| FPR | 0,0% | 9,1% | 0,0% | 0,0% | 0,0% |
+| Thời gian suy luận TB (giây/ca) | 6,1 | 12,3 | ~0 | ~0 | ~0 |
 
 **Khoảng tin cậy Wilson 95%** (xem các ca là độc lập; dữ liệu tự sinh nên có thể chưa hoàn toàn độc lập):
 
@@ -194,7 +195,7 @@ Kết quả quét log thật của 3 máy (149.363 sự kiện) đã tách thàn
 3. **Chỉnh theo bộ test:** 70 ca dữ liệu được thay và 6 mẫu luật LOLBin được thêm sau khi đã xem kết quả trên chính bộ 600 ca này. Cần một bộ ca mới, chưa từng dùng để chỉnh, để ước lượng độc lập; và cần thí nghiệm riêng để tách tác động của luật với tác động của prompt.
 4. **DeepBlueCLI và Sigma ở bảng 600 ca là mô phỏng**, chưa chạy công cụ thật trên cùng dữ liệu; Sigma chưa chạy thật ở bất kỳ bộ nào.
 5. **Mỗi cấu hình chạy một lần** (nhiệt độ sinh 0), chưa lặp để đo độ biến thiên.
-6. **Chưa đo riêng tác dụng của ReAct trên 600 ca.** ReAct (`verify_alert`) được bật mặc định (`ENABLE_REACT_AGENT=1`) khi chạy, nhưng `comparison_details.csv` không ghi ca nào đã gọi ReAct, gọi công cụ nào, hay ReAct có hạ cảnh báo không; chưa chạy so sánh bật/tắt ReAct. Do đó không có số lô bị ReAct hạ cảnh báo và chưa biết ReAct đóng góp bao nhiêu vào kết quả. Các số về ReAct chỉ có ở bộ 5 ca local và log máy thật (xem `log_mat_that.md`).
+6. **Chưa đo riêng tác dụng của ReAct trên 600 ca.** (Đã đo bật/tắt trên log thật, xem `eval_real/KET_QUA_BAT_TAT_REACT.md`.) ReAct (`verify_alert`) được bật mặc định (`ENABLE_REACT_AGENT=1`) khi chạy, nhưng `comparison_details.csv` không ghi ca nào đã gọi ReAct, gọi công cụ nào, hay ReAct có hạ cảnh báo không; chưa chạy so sánh bật/tắt ReAct. Do đó không có số lô bị ReAct hạ cảnh báo và chưa biết ReAct đóng góp bao nhiêu vào kết quả. Các số về ReAct chỉ có ở bộ 5 ca local và log máy thật (xem `log_mat_that.md`).
 
 ## 10. File dữ liệu trong repo
 
